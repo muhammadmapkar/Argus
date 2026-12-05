@@ -24,7 +24,7 @@ Status key: ✅ done · 🟡 in progress · ⬜ not started · ⛔ blocked.
 | A2 | Fix unseen-condition grid (SNR 1.5–2.5; bias 20–60%; combined) | Muhammad | 🟡 | Draft in DEC-J02. Freeze with A1. |
 | A3 | Reconcile M0 worst median WT error: 21.9% (Python) vs 25.8% (MATLAB) | Muhammad | 🟡 | **Cause found.** Python WT = WT channel. MATLAB WT = union of WT, TC, ET channels in saved label map. Augmented models match exactly (nested channels). Only M0 under noise differs. Text added to draft. Left: confirm on one M0 seed-0 label map. |
 | A4 | Add 3–5 low-field papers; position vs Alijani et al. | – | ✅ | Added Islam 2023, Ayde 2025, Oh 2024, Hsu 2025, Muthusivarajan 2024. Alijani positioned. |
-| A5 | Add conformal-in-medical-imaging refs | – | ✅ | Added Lambert 2024 (MICCAI), Mossina 2025 (MICCAI), Gaillochet 2026, Alijani 2026. Guennoun 2026 **not added**: no verified reference found. |
+| A5 | Add conformal-in-medical-imaging refs | – | ✅ | Added Lambert 2024 (MICCAI), Mossina 2025 (MICCAI), Gaillochet 2026, Alijani 2026. Guennoun 2026 **not added**: it is meningioma, not glioma. |
 | A6 | Cite AICCONF companion paper | – | ✅ | `mapkar2027aicconf` (submitted). Update to accepted citation 15 Feb 2027. |
 | A7 | Label conformal numbers "exploratory, 37/37 test split" | – | ✅ | Already in abstract, footnote and Results. |
 | A8 | CRediT roles per author | each author | ⬜ | Each person sends their roles to Muhammad. |
