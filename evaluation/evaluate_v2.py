@@ -237,7 +237,7 @@ def run(args) -> None:
         raise SystemExit(f"No checkpoints found under {args.ckpt_root}/<model>/seed_<k>/best_model.pt")
     keys = set(models)
     print(f"Loaded {len(models)} checkpoints: " + ", ".join(f"{m}/s{s}" for m, s in sorted(models)), flush=True)
-    if args.split == "test":
+    if args.split == "test" and not args.allow_partial:
         missing = [(m, s) for m in MODELS for s in SEEDS if (m, s) not in keys]
         if missing:
             raise SystemExit(f"Test set is run once, with all 15 checkpoints. Missing: {missing}")
@@ -303,6 +303,8 @@ def main(argv: Optional[List[str]] = None):
     ap.add_argument("--raw_dir", required=True, help="MICCAI_BraTS2020_TrainingData folder (with name_mapping.csv)")
     ap.add_argument("--split", choices=["val", "test"], default="val")
     ap.add_argument("--confirm_test", action="store_true", help="required for --split test (run it once)")
+    ap.add_argument("--allow_partial", action="store_true",
+                    help="journal add-on runs only (e.g. seeds 3-4): allow a test run without all 15 paper-1 checkpoints")
     ap.add_argument("--ckpt_root", default="results/train_v3")
     ap.add_argument("--splits", default="data/splits/split_v1.json")
     ap.add_argument("--out_csv", default=None, help="default: results/raw_metrics_v2.csv (test) or "

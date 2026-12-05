@@ -13,6 +13,7 @@ Usage (from the repo root):
   python -m paper2_scripts.stress_test --raw_dir <...> --split val  --out_csv <OUT>/stress_val.csv  --out_dir <OUT>
   python -m paper2_scripts.stress_test --raw_dir <...> --split test --confirm_test \
          --out_csv <OUT>/stress_test.csv --out_dir <OUT>                          # run ONCE
+  Journal DEC-J02 grid: add  --grid fine  (7 conditions) or  --grid all  (7 base + 7 grid).
 """
 import math
 import sys
@@ -34,6 +35,21 @@ STRESS = [
     dict(id="stress_bias40_snr3_r0.5_t5", noise="kspace", snr=3, r=0.5, thick=5, bias=0.4),   # uneven brightness
     dict(id="stress_all",                noise="kspace", snr=2, r=0.35, thick=7, bias=0.4),   # everything at once
 ]
+
+
+# Journal unseen grid, DEC-J02 (journal/DECISIONS_JOURNAL.md on branch remaining-tasks).
+# If the frozen DEC-J02 differs, edit this list BEFORE any test run.
+STRESS_FINE = [
+    dict(id="grid_snr1.5_r1.0_t1", noise="kspace", snr=1.5, r=1.0, thick=1),
+    dict(id="grid_snr2_r1.0_t1",   noise="kspace", snr=2,   r=1.0, thick=1),
+    dict(id="grid_snr2.5_r1.0_t1", noise="kspace", snr=2.5, r=1.0, thick=1),
+    dict(id="grid_bias20", noise="none", snr=None, r=1.0, thick=1, bias=0.2),
+    dict(id="grid_bias40", noise="none", snr=None, r=1.0, thick=1, bias=0.4),
+    dict(id="grid_bias60", noise="none", snr=None, r=1.0, thick=1, bias=0.6),
+    dict(id="grid_combined_snr2_r0.5_t5_bias40", noise="kspace", snr=2, r=0.5, thick=5, bias=0.4),
+]
+GRIDS = {"base": STRESS, "fine": STRESS_FINE, "j02": STRESS_FINE, "all": STRESS + STRESS_FINE}
+ALL_CONDS = {c["id"]: c for c in ev.DEC005 + STRESS + STRESS_FINE}   # every condition id, for nnunet_prepare
 
 
 def bias_field(Z: int, H: int, W: int, strength: float, gen: torch.Generator, device) -> torch.Tensor:
@@ -60,13 +76,20 @@ def degraded_volume(P, cond):
     return normalise(degrade_volume(x, P["mu"], cond, gen), P["brain"])
 
 
-def patch():
-    ev.DEC005 = STRESS                                     # the condition list evaluate_v2.run() loops over
+def patch(grid: str = "base"):
+    conds = GRIDS[grid]
+    ev.DEC005 = conds                                      # the condition list evaluate_v2.run() loops over
     ev.degraded_volume = degraded_volume
-    ev.HD95_CONDS = [c["id"] for c in STRESS]              # HD95 for every stress condition
+    ev.HD95_CONDS = [c["id"] for c in conds]               # HD95 for every stress condition
     ev.NIFTI_CONDS = ["clean", WORST["id"], "stress_all"]  # seed-0 masks saved for failure figures
 
 
 if __name__ == "__main__":
-    patch()
-    ev.main(sys.argv[1:])
+    argv = sys.argv[1:]
+    grid = "base"
+    if "--grid" in argv:                                   # --grid base|fine|all (default base = paper-1 stress set)
+        i = argv.index("--grid")
+        grid = argv[i + 1]
+        del argv[i:i + 2]
+    patch(grid)
+    ev.main(argv)

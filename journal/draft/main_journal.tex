@@ -1,0 +1,714 @@
+% ARGUS journal extension. DRAFT for internal co-author review, 4 Dec 2026.
+% Builds with pdflatex: latexmk -pdf main_journal.tex
+% Red [TEAM: ...] = needs an author decision or a check.
+% Blue boxes = PLANNED work. No numbers exist yet for these; do not fill them in until the runs are done.
+\documentclass[journal]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{multirow}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\newcommand{\team}[1]{{\color{red}\footnotesize[TEAM: #1]}}
+\definecolor{planblue}{RGB}{31,95,168}
+\newcommand{\planned}[1]{\par\smallskip\noindent\fcolorbox{planblue}{planblue!6}{\parbox{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}{\footnotesize\color{planblue}\textbf{PLANNED (no results yet).} #1}}\par\smallskip}
+\newcommand{\TBD}{{\color{planblue}\textbf{TBD}}}
+
+\begin{document}
+
+\title{Trustworthy Brain Tumor Volumetry Under Simulated Low-Field MRI: Degradation-Aware Training, Frequency-Band Architectures and Calibrated Volume Ranges}
+
+\author{Muhammad~Mapkar,
+        Joshua~Koshy,
+        Mayank~Tadepalli,
+        Safwaan~Syed,
+        Ayesha~Wasim~Qureshi,
+        and~Abeer~Elkhouly$^{*}$%
+\thanks{All authors are with the School of Engineering, University of Wollongong in Dubai, Dubai, United Arab Emirates.
+$^{*}$Corresponding author: Abeer Elkhouly (abeerelkhouly@uowdubai.ac.ae).}%
+\thanks{This paper extends our conference paper ``Degradation-Aware Training Keeps Brain Tumor Segmentation and Volumetry Reliable Under Simulated Low-Field MRI'', submitted to AICCONF 2027 \team{replace with citation once accepted, 15 Feb 2027}.}%
+\thanks{\color{red}DRAFT 0.1, 4 December 2026. Internal review copy. Blue boxes mark experiments not yet run. Results marked exploratory use half of the test set for calibration and will be replaced by validation-calibrated results.}}
+
+\markboth{Draft for co-author review, December 2026}{Mapkar \MakeLowercase{\textit{et al.}}: Trustworthy Tumor Volumetry Under Low-Field MRI}
+
+\maketitle
+
+\begin{abstract}
+Low-field MRI could widen access to brain imaging, but its scans are noisier and blurrier than the high-field data
+that tumor segmentation networks learn from. A clinician using such a scanner needs two things: a segmentation that
+holds up, and an honest statement of how far each predicted tumor volume can be trusted. On BraTS 2020 (369
+patients) we simulated low-field acquisition in k-space at 13 conditions (SNR 8, 5 and 3, halved in-plane
+resolution, 5~mm slices) and five harsher unseen ones. Five capacity-matched 2D U-Nets, three seeds each, were
+compared under pre-registered hypotheses. Degradation-aware training raised worst-condition mean Dice from 0.549 to
+0.763--0.769, kept a gain of $+0.22$ to $+0.27$ on unseen degradations, and kept whole-tumor volume agreement near
+clean-scan levels (ICC 0.93--0.95 over three seeds, against 0.82 $\pm$ 0.08 for the clean-trained model).
+Frequency-band decomposition added nothing beyond training noise at any of the 13 conditions. We then attach a
+split-conformal 90\% range to every predicted volume. In an exploratory analysis, ranges for the augmented models
+kept 87--91\% coverage at every condition, including when calibrated without the noisiest scans, with a mean
+width of about 47--53~cm$^3$; ranges for the clean-trained model fell to 80\% coverage while being 50\% wider.
+\textcolor{planblue}{[PLANNED: quality-conditioned ranges, a do-not-trust flag, an nnU-Net baseline, five seeds, and
+validation-calibrated coverage on unseen degradations.]}
+\end{abstract}
+
+\begin{IEEEkeywords}
+low-field MRI, brain tumor segmentation, tumor volumetry, conformal prediction, uncertainty, robustness, data
+augmentation, frequency decomposition, U-Net, BraTS
+\end{IEEEkeywords}
+
+% =================================================================================================
+\section{Introduction}
+\IEEEPARstart{M}{agnetic} resonance imaging is the reference modality for brain tumor diagnosis, treatment planning
+and follow-up, but conventional 1.5--3~T scanners are expensive to buy, site and run, which concentrates them in
+large hospitals in high-income settings~\cite{arnold2022lowfield,ogbole2018westafrica,anazodo2023camera,murali2023lmic}.
+In West Africa, a survey found 84 MRI units for about 373 million people, most of Nigeria's being low-field
+systems~\cite{ogbole2018westafrica}. Low-field systems (0.25--1~T~\cite{marques2019lowfield}; recent portable
+scanners operate near 0.064~T~\cite{iglesias2023superres}) cost a fraction as much and can be brought to the
+bedside~\cite{sheth2021portable}. The price is image quality: signal grows roughly with field strength, so a
+low-field image has a lower signal-to-noise ratio (SNR), and scanners compensate with larger voxels, i.e.\ lower
+resolution~\cite{marques2019lowfield}.
+
+Tumor segmentation networks, typically U-Net variants~\cite{ronneberger2015unet}, are trained and benchmarked
+almost entirely on high-field data such as BraTS~\cite{menze2015brats,bakas2017tcga}. Their accuracy must hold up
+when SNR and resolution fall, and not only in overlap scores. Tumor volumes derived from the segmentation inform
+clinical decisions, such as response assessment~\cite{wen2010rano,kickingereder2019automated}. A model that keeps its
+Dice but mis-sizes tumors would still fail clinically. A model that sizes tumors well on average but gives no
+warning when a single scan is unreliable is also hard to use.
+
+In a companion conference paper \team{cite AICCONF 2027} we asked whether a frequency-band architecture helps under
+low-field degradation. It does not: training on degraded data is the effect, and splitting the input into low and
+high bands adds nothing. That paper left two practical questions open. First, how far can a single predicted volume
+be trusted on a low-field scan? Second, does the conclusion hold for stronger baselines, more seeds and real
+low-field data? This paper addresses both.
+
+Our contributions are:
+\begin{enumerate}
+\item A controlled, pre-registered study of glioma segmentation under 13 simulated low-field conditions and five
+harsher unseen ones, showing that degradation-aware training with a physics-based k-space simulator keeps
+segmentation accurate and removes the spurious tumor a clean-trained network produces (extended from the conference
+paper with effect sizes at all 13 conditions and per-grade results).
+\item A three-seed agreement analysis of tumor volume under controlled degradation. It shows that volumes from
+augmented models stay within the range of expert raters at every condition, that a near-zero mean bias can hide large
+per-patient errors, and that a single seed can misstate a clean-trained model's reliability.
+\item A capacity-matched test showing that frequency-band decomposition, as two streams or as extra channels, is
+unnecessary once training data match the target domain.
+\item Calibrated, distribution-free 90\% ranges for each predicted tumor volume using split conformal
+prediction~\cite{vovk2005algorithmic,lei2018distribution}, with a test of coverage when the scan is worse than any
+calibration scan. \textcolor{planblue}{[PLANNED: quality-conditioned ranges and a do-not-trust flag.]}
+\item \textcolor{planblue}{[PLANNED] An nnU-Net~\cite{isensee2021nnunet} baseline trained with and without the same
+degradations, and two extra seeds for the closest architectural comparison.}
+\item A reproducible protocol: hypotheses fixed in a dated decision log before each analysis, a pre-specified
+training-noise rule, and an independent MATLAB re-implementation of the physics.
+\end{enumerate}
+
+% =================================================================================================
+\section{Related Work}
+
+\subsection{Low-Field MRI}
+Most computational work on low-field images repairs the image before analysis. Iglesias et al.\ synthesised 1~mm
+images from 0.064~T scans with a super-resolution network so that standard morphometry tools could be
+applied~\cite{iglesias2023superres}. That work concerns brain anatomy, not tumors. BraTS-Africa~\cite{adewole2023bratsafrica}
+evaluates glioma segmentation on lower-quality clinical scans from Sub-Saharan Africa, but without control over the
+acquisition. To our knowledge no study isolates the effect of controlled low-field degradation on glioma
+segmentation and volumetry. \team{Add 3--5 recent low-field segmentation papers (2024--2026). Position against
+Alijani et al.\ (arXiv 2610.09392): state in one sentence what they do and what we add.}
+
+\subsection{Tumor Segmentation}
+BraTS~\cite{menze2015brats,bakas2017tcga,bakas2018brats} underpins glioma segmentation. Inter-rater Dice for tumor
+sub-regions lies between 74\% and 85\%~\cite{menze2015brats}. The self-configuring nnU-Net~\cite{isensee2021nnunet}
+won BraTS 2020 with region-based training and heavier augmentation~\cite{isensee2020bratsnnunet}.
+
+\subsection{Robustness to Acquisition Shift}
+Performance loss under acquisition shift is well documented~\cite{karani2021testtime}. Remedies include simulating the
+expected shift by augmentation~\cite{zhang2020bigaug}, test-time adaptation~\cite{karani2021testtime} and image
+restoration~\cite{iglesias2023superres}. In natural images, Gaussian-noise augmentation improves robustness to
+high-frequency corruptions but can reduce it for low-frequency ones~\cite{yin2019fourier}. Our degradation is mostly
+of the first kind.
+
+\subsection{Frequency-Aware Networks}
+CNN generalisation has been linked to high-frequency image content~\cite{wang2020highfreq}, frequency-domain inputs
+can improve classification~\cite{xu2020frequency}, and medical segmentation networks add spatial-frequency
+attention~\cite{zhou2024sfunet} or, closest to our design, split brain MRI into low- and high-frequency components
+processed separately~\cite{shao2025hffnet}. These are evaluated on standard-quality data. None tests whether the
+decomposition helps under controlled degradation.
+
+\subsection{Uncertainty and Volumetric Agreement}
+Segmentation networks are often over-confident, and their softmax or sigmoid outputs are poorly
+calibrated~\cite{mehrtash2020confidence}. Bayesian approximations~\cite{kendall2017uncertainties} and deep
+ensembles~\cite{lakshminarayanan2017ensembles} give uncertainty estimates, but these carry no coverage guarantee.
+Conformal prediction gives a finite-sample guarantee that a range covers the truth at a chosen rate, as long as
+calibration and test cases are exchangeable~\cite{vovk2005algorithmic,lei2018distribution,angelopoulos2023gentle}.
+That assumption breaks when a test scan is worse than the calibration scans, which is exactly the low-field case.
+Weighted conformal prediction under covariate shift~\cite{tibshirani2019covariate} and conformalized quantile
+regression~\cite{romano2019cqr} relax it. \team{Add conformal papers in medical imaging, incl.\ robust conformal
+volume estimation (arXiv 2407.19938) and Guennoun et al.\ 2026 on brain tumor volume intervals.} Agreement of
+volumes should be judged with limits of agreement~\cite{bland1986agreement} and an ICC form matched to the
+design~\cite{shrout1979icc}, not correlation alone.
+
+% =================================================================================================
+\section{Methods}
+
+\subsection{Data}
+We used the BraTS 2020 training set~\cite{menze2015brats,bakas2017tcga,bakas2018brats}: 369 pre-operative glioma
+patients (293 HGG, 76 LGG), four co-registered skull-stripped sequences (T1, T1ce, T2, FLAIR) at 1~mm isotropic on a
+$240\times240\times155$ grid, with labels for necrotic core, edema and enhancing tumor, evaluated as whole tumor (WT),
+tumor core (TC) and enhancing tumor (ET). Patients were split once, stratified by grade, into training (258),
+validation (37) and test (74; 59 HGG, 15 LGG). All development used validation patients. The test set was evaluated
+once for the pre-registered tests, after all models were trained. Slices were cropped to $192\times192$. No test
+patient has tumor outside the crop.
+
+\subsection{Simulated Low-Field Degradation}
+No public low-field glioma dataset with expert labels exists, so we simulate. Simulation also gives what real data
+cannot: the same patient and the same expert label at every degradation level, so each change in accuracy can be
+attributed to a known change in SNR or resolution. Degradation is applied to raw intensities of each sequence in
+three steps. \emph{Slice thickness:} a $t$~mm slice is the mean of $t$ consecutive 1~mm slices (centred, edges
+replicated), kept on the 1~mm grid. \emph{In-plane resolution:} each slice is Fourier transformed and only the
+central fraction $r$ of k-space along each axis is kept. \emph{Thermal noise inside the acquired band:} complex
+Gaussian noise $n$ is restricted to the same k-space mask $M_r$ and rescaled by $1/\sqrt{f}$ ($f$ the kept fraction)
+so its per-pixel SD stays $\sigma$. The degraded image is
+\begin{equation}
+x_{\mathrm{deg}} = \left|\,\mathcal{F}^{-1}(M_r\cdot\mathcal{F}x) + \sigma\, n_{\mathrm{band}}\right|,
+\qquad \sigma = \mu_{\mathrm{brain}}/\mathrm{SNR},
+\end{equation}
+which gives Rician tissue and Rayleigh background statistics~\cite{gudbjartsson1995rician}. Here
+$\mu_{\mathrm{brain}}$ is the mean clean brain intensity of that patient and sequence. The 13 conditions are
+SNR $\in\{8,5,3\}\times r\in\{1.0,0.5\}\times t\in\{1,5\}$~mm plus clean. The worst is SNR~3, $r$~0.5, 5~mm. The
+range was fixed in a validation pilot before training. For validation and test, noise is seeded per (patient,
+condition) by SHA-256 hashing, so every model sees identical degraded volumes.
+
+\subsection{Unseen Degradations (Stress Test)}
+To probe generalisation beyond the training range, the trained checkpoints were run, without retraining, on five
+unseen conditions derived from the worst one: SNR~2; $r$~0.35; 7~mm slices; a smooth multiplicative bias field of
+$\pm40\%$ (a stand-in for field inhomogeneity, never used in training); and all four combined. This analysis was
+added after the pre-registered tests and is reported as post hoc.
+\planned{A finer grid of unseen conditions (SNR 1.5--2.5; bias field 20--60\%; combined), fixed in the decision
+log before running. Used for RQ2 (coverage under shift).}
+
+\subsection{Frequency-Band Decomposition}
+Each degraded, brain-z-scored slice is split with complementary Gaussian filters in the centred Fourier domain,
+$H_{\mathrm{lp}} = \exp(-D^2/2D_0^2)$ and $H_{\mathrm{hp}} = 1 - H_{\mathrm{lp}}$, with $D$ the radius normalised to
+Nyquist and $D_0 = 0.20$. The bands sum exactly to the input (reconstruction error $5\times10^{-7}$), so the split
+discards no information. $D_0$ was fixed as a design choice motivated by the spectral analysis
+(Section~\ref{sec:spectral}), where 92--97\% of clean-image power lies below it.
+
+\subsection{Models and Training}
+All models are 2D U-Nets with five levels, instance normalisation and LeakyReLU, outputting sigmoid WT, TC and ET
+channels, with parameter counts matched within 5\% (Table~\ref{tab:models}). We used one fixed backbone, rather than a
+self-configuring framework, for the architectural comparison, because nnU-Net would change capacity, preprocessing and
+augmentation together. Absolute Dice is therefore below the BraTS state of the art, and our architectural claims
+concern differences between models. M1 vs M0 isolates training data. M4 vs M1 isolates the band-split architecture
+with data held fixed. M4 vs M6 compares two streams with one, given the same bands. M5 vs M4 measures the contribution
+of the high band.
+
+Every model was trained for 20 epochs on all brain slices of the training patients (12{,}000 random slices per epoch,
+batch 32, AdamW $3\times10^{-4}$ with warm-up and cosine decay, BCE plus batch soft Dice, flips, mixed precision),
+with seeds 0, 1 and 2. M1, M4, M5 and M6 draw one of the 13 conditions uniformly per training slice. M0 sees clean
+slices. The checkpoint with the highest mean full-volume validation Dice over three conditions (clean; SNR~5; worst)
+was kept. Inference thresholds sigmoid outputs at 0.5 on full volumes.
+
+\begin{table}[t]
+\caption{Models}
+\label{tab:models}
+\centering\footnotesize
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}llll@{}}
+\toprule
+Model & Design & Training data & Params \\
+\midrule
+M0 & U-Net & clean & 4.37\,M \\
+M1 & U-Net & degraded & 4.37\,M \\
+M4 & dual-stream U-Net (low/high encoders) & degraded & 4.17\,M \\
+M5 & U-Net on low band only & degraded & 4.37\,M \\
+M6 & U-Net, low + high as 8 channels & degraded & 4.37\,M \\
+\textcolor{planblue}{N0} & \textcolor{planblue}{2D nnU-Net} & \textcolor{planblue}{clean} & \TBD \\
+\textcolor{planblue}{N1} & \textcolor{planblue}{2D nnU-Net} & \textcolor{planblue}{degraded} & \TBD \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\planned{\textbf{nnU-Net baseline (WP4).} 2D nnU-Net (Dataset520), trained once on clean data (N0) and once with the
+same 13-condition degradation (N1), same splits, about 100 epochs on Kaggle T4. Scripts exist
+(\texttt{nnunet\_prepare.py}, \texttt{nnunet\_eval.py}). Tests RQ4. \textbf{Extra seeds (WP5).} Seeds 3 and 4 for
+M1 and M4, then re-run the stress test. Tests RQ5.}
+
+\subsection{Hypotheses and Statistics}
+\textit{Conference hypotheses (pre-registered).} Tests use full-volume 3D Dice averaged over WT, TC and ET,
+seed-averaged per patient, on the 74 test patients. \textbf{H1} (primary): at the worst condition, M4 $>$ M1.
+\textbf{H2}: M4's clean-to-worst drop is smaller than M1's. \textbf{H3}: at the worst condition, M4 $>$ M6. Each is a
+two-sided paired Wilcoxon signed-rank test~\cite{wilcoxon1945ranking} with Holm correction~\cite{holm1979sequential},
+$\alpha = 0.05$. A hypothesis is supported only if the difference is significant, in the predicted direction and at
+least twice the seed-to-seed SD. Effect sizes use 95\% percentile bootstrap intervals over patients (10{,}000
+resamples), paired Cohen's $d_z$, and the share of patients improved. In the extended analysis
+(Table~\ref{tab:effects}) Holm correction runs over all 65 comparisons.
+
+\textit{Journal research questions.} \team{Write RQ1--RQ5 into the dated decision log before running anything.}
+\textbf{RQ1} (coverage): do split-conformal 90\% volume ranges, calibrated on the 37 validation patients, cover at
+least 88\% of test patients for each model and condition? \textbf{RQ2} (quality conditioning): do ranges whose width
+depends on estimated scan quality keep coverage on unseen degradations, where plain ranges fall below 85\%?
+\textbf{RQ3} (flag): does a quality-based flag catch the patients whose WT volume error exceeds 20\% with sensitivity
+of at least 0.8, while flagging under 20\% of clean scans? \textbf{RQ4} (baseline): does degradation-aware training
+help nnU-Net by more than its training-noise threshold at the worst condition? \textbf{RQ5} (architecture): does the
+small M4 gain under combined stress hold with five seeds?
+
+\subsection{Morphometrics and Agreement}
+Per patient, region, model, seed and condition we compute predicted and true volume. Agreement is reported as mean
+absolute error, Bland-Altman bias and 95\% limits~\cite{bland1986agreement}, and ICC for absolute agreement, single
+measure~\cite{mcgraw1996icc,shrout1979icc}. The conference paper reported seed 0 at three conditions with an
+independent MATLAB pipeline that also computes surface area, sphericity~\cite{wadell1935volume} and component counts,
+cross-checked with marching cubes~\cite{lorensen1987marching}. Here we extend volume agreement to all three seeds and
+all 13 conditions, computed from the evaluation pipeline's voxel counts. \team{Seed-0 ICCs match the MATLAB values;
+the M0 worst-condition median \% error differs (21.9\% here vs 25.8\% in MATLAB). Reconcile before submission.}
+\planned{Shape descriptors (surface area, sphericity, elongation) for all seeds and conditions (WP7).}
+
+\subsection{Calibrated Volume Ranges}
+\label{sec:conformal}
+For a patient with predicted volume $\hat v$ and true volume $v$ in one region, we use the normalised nonconformity
+score $s = |\hat v - v| / \max(\hat v, 1~\mathrm{cm}^3)$. On a calibration set of $n$ scores, let $\hat q$ be the
+$\lceil (n+1)(1-\alpha)\rceil$-th smallest score. The range for a new patient is
+\begin{equation}
+C(\hat v) = \left[\hat v - \hat q\,\max(\hat v,1),\; \hat v + \hat q\,\max(\hat v,1)\right],
+\end{equation}
+which covers the true volume with probability at least $1-\alpha$ when calibration and test patients are
+exchangeable~\cite{lei2018distribution,angelopoulos2023gentle}. We use $\alpha = 0.10$ and the WT region. The range
+needs only the predicted mask at test time. Three variants are compared:
+\begin{itemize}
+\item \emph{Pooled:} one $\hat q$ from all 13 conditions.
+\item \emph{Per condition:} one $\hat q$ per condition. This needs the condition (scan quality) at test time and is an
+upper reference for what quality information could give.
+\item \emph{Shifted calibration:} one $\hat q$ from clean, SNR~8 and SNR~5 scans only, tested on all conditions. The
+four SNR~3 conditions are then worse than any calibration scan, a controlled version of the low-field shift.
+\end{itemize}
+\textit{Exploratory protocol used here.} The per-patient volumes needed for calibration are not yet computed on the
+validation set. For this draft, the 74 test patients were split once into two halves by sorted ID (37 calibration,
+37 evaluation), separately for each seed. These results are exploratory, because the test set was already used for
+the pre-registered tests.
+\planned{\textbf{Validation calibration (WP1).} Recompute with the 37 validation patients as the calibration set
+(\texttt{val\_full.csv}) and all 74 test patients for evaluation, for WT, TC and ET, and on the unseen conditions.
+\textbf{Quality-conditioned ranges (WP2).} Estimate SNR and blur from each input without labels (background noise
+SD; high-frequency energy), check that the estimate tracks the true condition, then bin or regress $\hat q$ on it.}
+
+\subsection{Do-Not-Trust Flag}
+\label{sec:flag}
+A range is only useful if a clinician also knows when the scan is outside what the model was calibrated on. We
+define a large error as a WT volume error above 20\% of the true volume. As a label-free pilot signal we tested the
+number of connected components in the predicted WT mask, flagging a scan above the 90th percentile of clean
+calibration scans.
+\planned{\textbf{Quality-based flag (WP2).} Flag when estimated quality falls outside the calibration range, or the
+quality-conditioned range width passes a cutoff fixed on validation. Report sensitivity, specificity and ROC for
+large errors (RQ3).}
+
+\subsection{Implementation Verification and Spectral Analysis}
+\label{sec:spectral}
+The degradation was re-implemented independently in MATLAB and compared with the Python function on identical inputs
+and noise for all 13 conditions. The largest difference was $1.1\times10^{-6}$ of the mean brain intensity. The
+MATLAB decomposition matched the PyTorch code with a maximum absolute difference of $4.8\times10^{-7}$. On the
+largest-tumor slice of 12 test patients, 95.1\% (FLAIR) and 91.9\% (T1ce) of clean spectral power lies below
+$D_0 = 0.20$. Under degradation (Fig.~\ref{fig:spectral}) the low band keeps more anatomy than error at every
+condition (6--16~dB), while the high band falls below 0~dB from SNR~5 on. Noise sets the band SNR almost entirely;
+resolution loss costs the high band at most about 2~dB.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{spectral_band_snr.png}
+\caption{Band SNR (clean anatomy power over degradation-error power, dB) in the low ($D<0.20$, solid) and high
+(dashed) band for the 12 noisy conditions, FLAIR and T1ce, 12 test slices.}
+\label{fig:spectral}
+\end{figure}
+
+% =================================================================================================
+\section{Results}
+
+\subsection{Accuracy Across Conditions}
+Fig.~\ref{fig:dice} and Table~\ref{tab:dice} show mean 3D Dice per condition. The clean-trained M0 lost accuracy
+under every degradation, and noise dominated: SNR~8 alone cost 0.099 Dice, and clean to worst cost 0.237. The
+augmented models were almost insensitive to noise; most of their remaining loss came from resolution at the highest
+noise (clean to worst: 0.055--0.061). The four augmented models were within 0.012 of each other at every condition.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{dice_curves.png}
+\caption{Mean 3D Dice (WT, TC, ET) per model across the 13 conditions, 74 test patients, seed-averaged; bands are 95\%
+bootstrap CIs over patients.}
+\label{fig:dice}
+\end{figure}
+
+\begin{table}[t]
+\caption{Mean 3D Dice at selected conditions}
+\label{tab:dice}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+SNR / $r$ / mm & M0 & M1 & M4 & M5 & M6 & \textcolor{planblue}{N0} & \textcolor{planblue}{N1} \\
+\midrule
+clean & 0.786 & 0.830 & 0.822 & 0.819 & 0.826 & \TBD & \TBD \\
+8 / 1.0 / 1 & 0.687 & 0.825 & 0.820 & 0.813 & 0.823 & \TBD & \TBD \\
+5 / 1.0 / 1 & 0.674 & 0.822 & 0.816 & 0.811 & 0.820 & \TBD & \TBD \\
+3 / 1.0 / 1 & 0.635 & 0.814 & 0.806 & 0.802 & 0.812 & \TBD & \TBD \\
+3 / 0.5 / 1 & 0.558 & 0.779 & 0.774 & 0.773 & 0.779 & \TBD & \TBD \\
+3 / 0.5 / 5 & \textbf{0.549} & \textbf{0.768} & \textbf{0.765} & \textbf{0.763} & \textbf{0.769} & \TBD & \TBD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Pre-registered Hypotheses}
+None of the hypotheses was supported (Table~\ref{tab:hyp}). For H1 and H3 the test was significant after correction
+but in the opposite direction, and the differences of about 0.004 are below a third of the training-noise threshold.
+We read them as no detectable difference.
+
+\begin{table}[t]
+\caption{Pre-registered tests at the worst condition (positive = M4 better)}
+\label{tab:hyp}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}llcccc@{}}
+\toprule
+& Test & Mean diff (95\% CI) & Holm $p$ & 2$\times$seed SD & Verdict \\
+\midrule
+H1 & M4 $>$ M1 & $-0.0037$ ($-0.0086$, $0.0004$) & 0.043 & 0.014 & not supp. \\
+H2 & drop M4 $<$ M1 & $+0.0041$ ($-0.0008$, $0.0096$) & 0.70 & 0.005 & not supp. \\
+H3 & M4 $>$ M6 & $-0.0044$ ($-0.0098$, $0.0001$) & 0.0017 & 0.014 & not supp. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Effect Sizes at All Conditions (New)}
+Table~\ref{tab:effects} extends the comparison to all 13 conditions. M1 beat M0 for every one of the 74 patients at
+every noisy condition, with $d_z$ rising from 1.68 at SNR~8 to 2.27 at the worst condition. On clean scans M1 still
+beat M0 by $+0.044$ (97\% of patients). The architectural difference M4 $-$ M1 was negative at all 13 conditions
+($-0.004$ to $-0.008$), significant after correction at only three, and M4 was better for 27--47\% of patients. The
+low-band-only M5 was slightly but consistently worse than M1 ($-0.005$ to $-0.013$, significant at 11 conditions),
+and the eight-channel M6 matched M1 everywhere ($-0.004$ to $+0.001$, none significant). All architectural
+differences are below the worst-condition training-noise threshold (0.014).
+
+\begin{table*}[t]
+\caption{Paired differences in mean 3D Dice per condition (74 test patients, seed-averaged). $d_z$: paired Cohen's
+$d$. \% better: share of patients where M1 beats M0. Holm correction over all 65 tests.}
+\label{tab:effects}
+\centering\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{3}{c}{M1 $-$ M0 (training data)} & \multicolumn{2}{c}{M4 $-$ M1 (architecture)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+SNR / $r$ / mm & Mean (95\% CI) & $d_z$ & \% better & Mean (95\% CI) & Holm $p$ \\
+\midrule
+clean & $+0.044$ (0.036, 0.053) & 1.16 & 97 & $-0.0077$ ($-0.0149$, $-0.0015$) & 0.16 \\
+8 / 1.0 / 1 & $+0.138$ (0.121, 0.158) & 1.68 & 100 & $-0.0058$ ($-0.0115$, $-0.0010$) & 0.37 \\
+8 / 1.0 / 5 & $+0.137$ (0.120, 0.155) & 1.76 & 100 & $-0.0041$ ($-0.0093$, $+0.0005$) & 1.00 \\
+8 / 0.5 / 1 & $+0.158$ (0.138, 0.179) & 1.78 & 100 & $-0.0047$ ($-0.0099$, $-0.0002$) & 0.16 \\
+8 / 0.5 / 5 & $+0.159$ (0.140, 0.180) & 1.85 & 100 & $-0.0036$ ($-0.0087$, $+0.0007$) & 1.00 \\
+5 / 1.0 / 1 & $+0.149$ (0.130, 0.168) & 1.77 & 100 & $-0.0064$ ($-0.0123$, $-0.0016$) & 0.16 \\
+5 / 1.0 / 5 & $+0.154$ (0.136, 0.173) & 1.86 & 100 & $-0.0052$ ($-0.0107$, $-0.0006$) & 1.00 \\
+5 / 0.5 / 1 & $+0.175$ (0.155, 0.196) & 1.96 & 100 & $-0.0047$ ($-0.0093$, $-0.0008$) & 0.03 \\
+5 / 0.5 / 5 & $+0.178$ (0.158, 0.198) & 2.04 & 100 & $-0.0043$ ($-0.0093$, $-0.0001$) & 0.06 \\
+3 / 1.0 / 1 & $+0.179$ (0.160, 0.200) & 2.01 & 100 & $-0.0081$ ($-0.0147$, $-0.0027$) & 0.02 \\
+3 / 1.0 / 5 & $+0.181$ (0.162, 0.201) & 2.05 & 100 & $-0.0078$ ($-0.0139$, $-0.0028$) & 0.03 \\
+3 / 0.5 / 1 & $+0.221$ (0.199, 0.244) & 2.24 & 100 & $-0.0048$ ($-0.0100$, $-0.0006$) & 0.12 \\
+3 / 0.5 / 5 & $+0.219$ (0.198, 0.242) & 2.27 & 100 & $-0.0037$ ($-0.0087$, $+0.0004$) & 0.37 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Results by Tumor Grade (New)}
+Gains held in both grades (Table~\ref{tab:grade}). LGG patients were harder for every model, partly because ET is
+absent or small in LGG and ET Dice is then 0 or near 0. At the worst condition, augmentation raised mean Dice by
+$+0.23$ in HGG and $+0.20$ in LGG.
+
+\begin{table}[t]
+\caption{Mean 3D Dice by grade (59 HGG, 15 LGG; seed-averaged)}
+\label{tab:grade}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Condition & Grade & M0 & M1 & M4 & M5 & M6 \\
+\midrule
+clean & HGG & 0.832 & 0.873 & 0.866 & 0.861 & 0.871 \\
+      & LGG & 0.601 & 0.660 & 0.648 & 0.651 & 0.649 \\
+worst & HGG & 0.588 & 0.813 & 0.808 & 0.808 & 0.815 \\
+      & LGG & 0.396 & 0.591 & 0.594 & 0.587 & 0.590 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{False Tumor and Brain Masking}
+Under noise M0 predicted 13--20~cm$^3$ of tumor on tumor-free slices, against 0.3--0.5~cm$^3$ for every augmented
+model. At the worst condition, 24\% of M0's predicted WT volume (seed 0) lay outside the brain mask, against under
+1\% for the augmented models (Figs.~\ref{fig:viz3dA}--\ref{fig:viz3dB}). As a post hoc sensitivity analysis, masking
+predictions to the brain left M4 ahead of M0 by $+0.126$ mean Dice at the worst condition (95\% CI 0.112--0.142),
+against $+0.216$ unmasked. About 40\% of the unmasked gain is thus tumor drawn outside the brain; the remaining
+$+0.13$ is robust. Counting patients with mean Dice below 0.5, M0 had 3 at clean, 10 at SNR~5 and 25 at the worst
+condition, against 1--2, 2 and 3--4 for each augmented model. The median number of WT components per predicted
+volume rose from 8 to about 800 for M0 at the worst condition, and from 3--4 to 42--62 for the augmented models.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{viz3d_case1_BraTS20_Training_008.png}\\[2pt]
+\includegraphics[width=\textwidth]{viz3d_case2_BraTS20_Training_167.png}\\[2pt]
+\includegraphics[width=\textwidth]{viz3d_case3_BraTS20_Training_236.png}
+\caption{3D comparison at the worst condition, cases 1--3 (HGG small, typical, large), seed 0. Left: ground truth (WT
+blue, TC orange, ET red) in a faint brain surface. Middle and right: predicted WT surface of M0 and M4, coloured by
+signed distance to the true WT boundary (red outside, blue inside, $\pm5$~mm).}
+\label{fig:viz3dA}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{viz3d_case4_BraTS20_Training_292.png}\\[2pt]
+\includegraphics[width=\textwidth]{viz3d_case5_BraTS20_Training_281.png}
+\caption{As Fig.~\ref{fig:viz3dA}, cases 4 and 5 (LGG with ET, LGG without ET).}
+\label{fig:viz3dB}
+\end{figure*}
+
+\subsection{Unseen Degradations (Post Hoc)}
+\label{sec:stress}
+Beyond the training range the gain from degradation-aware training held (Table~\ref{tab:stress}). M1 exceeded M0 by
+$+0.22$ to $+0.27$ Dice on every unseen condition, and M0's false tumor rose to 20--27~cm$^3$ against
+0.4--0.7~cm$^3$ for the augmented models. The bias field and 7~mm slices cost the augmented models under 0.01 Dice
+relative to the worst trained condition. Under the combined stress, 49 of 74 patients fell below 0.5 Dice with M0 and
+17--19 with each augmented model, and mean absolute WT volume error was 32.7~cm$^3$ for M0 against
+19.7--22.1~cm$^3$. M4 $-$ M1 ranged from $-0.006$ to $+0.011$. The only positive difference, $+0.011$ (95\% CI
+0.004--0.018) under the combined stress, stays below that condition's training-noise threshold (0.014).
+\planned{Five seeds for M1 and M4 under combined stress (RQ5). nnU-Net (N0, N1) on all unseen conditions.}
+
+\begin{table}[t]
+\caption{Unseen degradations: mean 3D Dice (74 test patients, 3 seeds). Last column: M1 $-$ M0, 95\% bootstrap CI.}
+\label{tab:stress}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Condition & M0 & M1 & M4 & M5 & M6 & M1 $-$ M0 \\
+\midrule
+worst trained & 0.549 & 0.768 & 0.765 & 0.763 & 0.769 & $+0.219$ (0.198, 0.242) \\
+SNR 2 & 0.454 & 0.720 & 0.719 & 0.718 & 0.724 & $+0.266$ (0.244, 0.290) \\
+$r$ 0.35 & 0.495 & 0.734 & 0.731 & 0.730 & 0.734 & $+0.239$ (0.217, 0.262) \\
+7 mm slices & 0.542 & 0.759 & 0.754 & 0.754 & 0.759 & $+0.217$ (0.196, 0.240) \\
+bias field $\pm$40\% & 0.545 & 0.767 & 0.761 & 0.762 & 0.768 & $+0.222$ (0.201, 0.244) \\
+all combined & \textbf{0.376} & \textbf{0.629} & \textbf{0.640} & \textbf{0.630} & \textbf{0.636} & $+0.253$ (0.232, 0.275) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Volume Agreement Over Three Seeds (New)}
+With all three seeds, the augmented models kept WT volume agreement almost unchanged from clean to worst
+(Table~\ref{tab:morpho}, Fig.~\ref{fig:icc}): mean absolute error rose from about 9.6 to 10.4~cm$^3$ and ICC stayed
+at 0.93--0.95, with seed-to-seed SD below 0.01. For scale, the median true WT volume in the test set is 81~cm$^3$, and
+expert raters agree on glioma volume with ICC of 0.92--0.99~\cite{visser2019interrater}. M0 was both worse and
+unstable: its worst-condition WT ICC was 0.818 $\pm$ 0.079 over seeds (range 0.74--0.90), and its TC and ET ICCs fell
+to 0.55 and 0.57. The seed-0 ICC of 0.74 reported in the conference paper is therefore M0's worst seed, not its
+typical one. Mean bias stayed small for all models while per-patient errors did not (Fig.~\ref{fig:agree}), so bias
+alone would again have called M0 accurate.
+
+\begin{table*}[t]
+\caption{Volume agreement, mean $\pm$ SD over 3 seeds, 74 test patients. MAE: mean absolute error.}
+\label{tab:morpho}
+\centering\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{2}{c}{WT, clean} & \multicolumn{2}{c}{WT, worst} & TC, worst & ET, worst \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-6}\cmidrule(lr){7-7}
+Model & MAE (cm$^3$) & ICC(A,1) & MAE (cm$^3$) & ICC(A,1) & ICC(A,1) & ICC(A,1) \\
+\midrule
+M0 & 11.9 $\pm$ 2.4 & 0.942 $\pm$ 0.013 & 23.7 $\pm$ 4.8 & 0.818 $\pm$ 0.079 & 0.55 $\pm$ 0.04 & 0.57 $\pm$ 0.14 \\
+M1 & 9.7 $\pm$ 0.5 & 0.956 $\pm$ 0.007 & 10.4 $\pm$ 0.3 & 0.941 $\pm$ 0.007 & 0.88 $\pm$ 0.01 & 0.90 $\pm$ 0.00 \\
+M4 & 9.6 $\pm$ 0.5 & 0.958 $\pm$ 0.009 & 10.4 $\pm$ 0.1 & 0.947 $\pm$ 0.004 & 0.88 $\pm$ 0.01 & 0.91 $\pm$ 0.01 \\
+M5 & 9.7 $\pm$ 0.1 & 0.950 $\pm$ 0.003 & 10.8 $\pm$ 0.5 & 0.934 $\pm$ 0.008 & 0.85 $\pm$ 0.01 & 0.90 $\pm$ 0.00 \\
+M6 & 9.5 $\pm$ 0.6 & 0.961 $\pm$ 0.007 & 10.2 $\pm$ 0.1 & 0.946 $\pm$ 0.006 & 0.86 $\pm$ 0.02 & 0.91 $\pm$ 0.01 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{icc_3seed.png}
+\caption{Volume ICC(A,1) per region across the 13 conditions, mean $\pm$ SD over three seeds. Condition labels:
+SNR / $r$ / slice thickness (mm).}
+\label{fig:icc}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{agreement_stage3_volume_error.png}\hfill
+\includegraphics[width=0.49\textwidth]{agreement_stage3_bland_altman.png}
+\caption{Left: median and IQR of volume error per region, model and condition (seed 0, MATLAB pipeline). Right:
+Bland-Altman plots for M0 and M4, clean and worst condition, WT (top) and ET (bottom).}
+\label{fig:agree}
+\end{figure*}
+
+\subsection{False Enhancing Tumor in LGG (New)}
+Five test patients (all LGG) have no ET. Every model predicted some ET in them in nearly every seed and condition
+(Table~\ref{tab:fet}). The augmented models predicted 1.5--4.2~cm$^3$ of false ET on average; M0 predicted 11--23~cm$^3$.
+WT Dice in these patients stayed at about 0.90 for the augmented models. A size gate that calls predicted ET below a
+threshold absent, with the threshold chosen on half the test set, did not raise ET Dice for any model, because false
+ET volumes overlap the volumes of small true ET. ET presence from these models should not be trusted in LGG.
+
+\begin{table}[t]
+\caption{False ET in the 5 test patients without ET (rows pooled over seeds). Gate: exploratory size threshold and
+mean change in ET Dice.}
+\label{tab:fet}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & \% with false ET & Mean (cm$^3$) & Max (cm$^3$) & Gate $T$ & $\Delta$ET Dice \\
+ & clean / worst & clean / worst & any cond. & (cm$^3$) & \\
+\midrule
+M0 & 100 / 100 & 10.8 / 22.9 & 80.3 & 1.5 & $-0.0008$ \\
+M1 & 93 / 100 & 1.5 / 2.9 & 10.2 & 1.0 & $-0.0007$ \\
+M4 & 100 / 100 & 4.0 / 4.2 & 15.5 & 1.5 & $-0.0187$ \\
+M5 & 100 / 100 & 1.9 / 2.8 & 11.4 & 1.5 & $-0.0057$ \\
+M6 & 100 / 100 & 1.8 / 2.5 & 8.3 & 1.0 & $-0.0027$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Calibrated Volume Ranges (New, Exploratory)}
+\label{sec:res_conformal}
+Table~\ref{tab:conf} and Fig.~\ref{fig:conformal} report WT range coverage, averaged over three seeds. For the four
+augmented models, pooled ranges covered 87--91\% of patients even at their worst condition, close to the 90\% target,
+with a mean width of 47--53~cm$^3$. Calibrating without the four SNR~3 conditions changed this by at most one
+patient, so ranges for augmented models survived a shift to scans noisier than any calibration scan. For M0, pooled
+coverage fell to 83\% at the worst condition, and the shifted calibration to 80\%, with ranges about 50\% wider
+(75~cm$^3$). Per-condition calibration restored M0's coverage to 93\%, but only by widening its worst-condition range
+to about 200~cm$^3$, more than twice the median tumor volume. Ranges are wide for every model: a 47~cm$^3$ range
+around an 81~cm$^3$ tumor is useful for screening, not for detecting small changes.
+
+Read together, coverage fails where the model fails. Degradation-aware training is the larger part of trustworthy
+volumetry, and the range is cheap insurance on top. Quality conditioning matters most for a model that degrades.
+\team{Main caveat: calibration and evaluation patients both come from the test set here (37/37 split). Replace with
+validation calibration before submission.}
+
+\begin{table}[t]
+\caption{WT 90\% conformal ranges, exploratory 37/37 split of the test set, mean over 3 seeds. Coverage in \%; min =
+lowest coverage over the 13 conditions. Width in cm$^3$ at the worst condition.}
+\label{tab:conf}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& \multicolumn{3}{c}{Pooled} & Per cond. & \multicolumn{2}{c}{Shifted calib.} & Width \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-5}\cmidrule(lr){6-7}
+Model & clean & worst & min & worst & worst & min & worst \\
+\midrule
+M0 & 93.7 & 82.9 & 81.1 & 92.8 & 80.2 & 79.3 & 74.9 \\
+M1 & 92.8 & 90.1 & 89.2 & 93.7 & 90.1 & 89.2 & 48.8 \\
+M4 & 90.1 & 90.1 & 88.3 & 92.8 & 89.2 & 88.3 & 46.9 \\
+M5 & 92.8 & 91.0 & 91.0 & 96.4 & 91.0 & 91.0 & 53.2 \\
+M6 & 91.9 & 90.1 & 87.4 & 94.6 & 90.1 & 87.4 & 46.8 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{conformal_coverage.png}
+\caption{WT 90\% conformal ranges for M0 (red) and M1 (blue), mean $\pm$ SD over three seeds. Solid: calibrated on
+all conditions. Dashed: calibrated without SNR~3 (grey band = conditions worse than any calibration scan). Left:
+coverage; dotted line = 90\% target. Right: mean range width. Exploratory 37/37 split of the test set.}
+\label{fig:conformal}
+\end{figure*}
+
+\planned{\textbf{Table: validation-calibrated coverage (RQ1)} for WT, TC, ET, per model, on all 13 trained and all
+unseen conditions. \textbf{Figure: range width vs estimated quality (RQ2).} \textbf{Table: coverage of
+quality-conditioned vs pooled ranges on unseen conditions (RQ2).}}
+
+\subsection{Do-Not-Trust Flag (Pilot)}
+The label-free component-count signal failed as a flag. Its threshold, set at the 90th percentile of clean
+calibration scans, flagged 90--100\% of degraded scans for every model, because noise adds small specks even to
+augmented predictions. Yet only 12--17\% of those scans had a WT error above 20\% for the augmented models (64\% for
+M0 at the worst condition). The flag therefore separates noisy from clean scans, not wrong from right volumes. A
+useful flag needs a signal tied to error, not to noise alone.
+\planned{\textbf{Figure: flag ROC} for large WT errors using estimated scan quality and range width (RQ3).
+\textbf{Table:} sensitivity and specificity at the validation-fixed cutoff, trained and unseen conditions.}
+
+\subsection{nnU-Net Baseline}
+\planned{\textbf{Table: N0 vs N1 vs M1}, mean Dice at clean, SNR~5, worst and combined stress; N1 $-$ N0 with CI and
+training-noise threshold (RQ4); WT volume ICC; false tumor. Either outcome is reportable: if N1 beats M1, the
+augmentation finding holds on a stronger model; if not, the fixed backbone is sufficient for the comparison.}
+
+\subsection{Real Low-Field Scans}
+\planned{\textbf{WP6.} Search for a public low-field ($<$1~T) brain tumor set with labels, or paired high/low-field
+scans. Even 10--20 patients would test transfer of M0, M1 and the conformal ranges. If none exist, state this and
+keep the simulation framing. \team{Who owns the dataset search?}}
+
+\subsection{Qualitative Cases}
+\label{sec:qual}
+Five test patients were selected before any prediction was inspected, from ground truth only (HGG at the 10th, 50th
+and 90th volume percentile, LGG with and without ET). Fig.~\ref{fig:diag} shows the second. In every case M0's
+predicted surface is dominated by scattered islands, many outside the brain (mean surface distance 35--78~mm), while
+M4's follows the true boundary (4--8~mm) apart from a few small specks.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{diagnostic_2_BraTS20_Training_167.png}
+\caption{Case 2 (typical HGG). (1) clean FLAIR; (2) worst condition (SNR 3, $r$ 0.5, 5~mm); (3) ground truth; (4a,b)
+M0 and M4 predictions on input 2 (WT blue, TC orange, ET red); (5a--c) low and high band of input 2 and high band of
+the clean input.}
+\label{fig:diag}
+\end{figure*}
+
+% =================================================================================================
+\section{Discussion}
+
+\subsection{Training Data Is the Effect; the Architecture Is Not}
+Training on simulated low-field data raised worst-condition Dice from 0.55 to 0.76--0.77, helped all 74 patients at
+every noisy condition, held on five unseen degradations, and removed spurious tumor. Given that training data,
+splitting the input into bands gave nothing measurable at any of the 13 conditions. The split is a fixed, linear,
+invertible filter, so it offers no information a plain U-Net lacks; a CNN can learn equivalent filtering in its first
+layers. Once the network has seen degraded scans, it learns to discount unreliable fine detail, which is the job the
+split was meant to do. Frequency-aware segmentation networks are an active line of
+work~\cite{zhou2024sfunet,shao2025hffnet}. Their benefit for acquisition degradation should be tested against a
+baseline trained on the same degraded data.
+
+\subsection{From Accuracy to Trust}
+Three-seed agreement shows that the augmented models' volumes are both accurate and stable, while M0's reliability
+depends on the seed. Calibrated ranges add a per-patient statement of trust. For models trained on degraded data,
+pooled ranges held their 90\% target even on scans noisier than any calibration scan. For the clean-trained model,
+ranges failed exactly where the model failed. This suggests an order of priority for low-field deployment: first
+match training data to the scanner, then attach calibrated ranges, then add a flag for scans outside the calibration
+range. Our pilot flag shows that simple mask statistics are not enough for the last step.
+\planned{Discuss quality-conditioned ranges, flag performance, and nnU-Net once results exist.}
+
+\subsection{Clinical Reading}
+Part of M0's failure, tumor drawn outside the brain, would be removed by brain masking; the rest would not. Augmented
+models kept WT ICC at 0.93--0.95 at the worst condition, at the lower end of the expert range of 0.92--0.99, while
+M0's ranged from novice level (0.74) to 0.90 depending on the seed~\cite{visser2019interrater}. ET was least robust
+for every model, and every model predicted ET in patients without ET. A near-zero bias can coexist with large
+per-patient error, so bias, limits of agreement and ICC must be reported together.
+
+\subsection{Limitations}
+The degradation is simulated on magnitude images of high-field data and omits low-field contrast changes and
+realistic field inhomogeneity. No labelled low-field tumor scans were available. Networks were 2D, about 4~M
+parameters, 20 epochs, one dataset, one cutoff and three seeds. Conformal results in this draft are exploratory: they
+calibrate on half the test set, cover only WT, and assume exchangeability within a condition. Pre-registration is an
+internal dated log, not a public registry. Predictions were evaluated without post-processing.
+
+% =================================================================================================
+\section{Conclusion}
+Under simulated low-field degradation, training on degraded scans made a U-Net far more robust, kept tumor volumes
+about as reliable as on clean scans over three seeds, and held on harsher unseen degradations. Frequency-band
+decomposition added nothing measurable. Calibrated 90\% volume ranges kept their coverage for augmented models even
+when scans were noisier than any calibration scan, but failed for the clean-trained model. For segmentation on
+low-field scanners, effort is better spent on realistic degradation during training and on calibrated uncertainty
+than on frequency-specific architectures.
+\planned{Update with RQ1--RQ5 outcomes.}
+
+\section*{Compliance with Ethical Standards}
+This is a retrospective study of the public, de-identified BraTS 2020
+dataset~\cite{menze2015brats,bakas2017tcga,bakas2018brats}, used under its data-use terms. No new data were acquired,
+and ethical approval was not required.
+
+\section*{Author Contributions}
+\team{CRediT roles per author.}
+
+\section*{Acknowledgment}
+\team{Funding source and compute (Kaggle).}
+
+\section*{Code and Data Availability}
+Code, trained checkpoints and the decision log will be released upon acceptance.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
