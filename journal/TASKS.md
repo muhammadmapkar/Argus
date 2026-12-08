@@ -22,7 +22,7 @@ Status key: ✅ done · 🟡 in progress · ⬜ not started · ⛔ blocked.
 |---|------|-------|--------|------|
 | A1 | Freeze RQ1–RQ5 in decision log **before any run** | Muhammad | ✅ | Draft in `journal/DECISIONS_JOURNAL.md` (DEC-J01). Muhammad approves, then freeze. |
 | A2 | Fix unseen-condition grid (SNR 1.5–2.5; bias 20–60%; combined) | Muhammad | ✅ | Draft in DEC-J02. Freeze with A1. |
-| A3 | Reconcile M0 worst median WT error: 21.9% (Python) vs 25.8% (MATLAB) | Muhammad | 🟡 | **Cause found.** Python WT = WT channel. MATLAB WT = union of WT, TC, ET channels in saved label map. Augmented models match exactly (nested channels). Only M0 under noise differs. Text added to draft. Left: confirm on one M0 seed-0 label map. |
+| A3 | Reconcile M0 worst median WT error: 21.9% (Python) vs 25.8% (MATLAB) | Muhammad | ✅ | **Confirmed 8 Dec** on all 74 M0 seed-0 label maps: 21.9% (channel) vs 25.8% (union). **Cause found.** Python WT = WT channel. MATLAB WT = union of WT, TC, ET channels in saved label map. Augmented models match exactly (nested channels). Only M0 under noise differs. Text added to draft. Left: confirm on one M0 seed-0 label map. |
 | A4 | Add 3–5 low-field papers; position vs Alijani et al. | – | ✅ | Added Islam 2023, Ayde 2025, Oh 2024, Hsu 2025, Muthusivarajan 2024. Alijani positioned. |
 | A5 | Add conformal-in-medical-imaging refs | – | ✅ | Added Lambert 2024 (MICCAI), Mossina 2025 (MICCAI), Gaillochet 2026, Alijani 2026. Guennoun 2026 **not added**: it is meningioma, not glioma. |
 | A6 | Cite AICCONF companion paper | – | ✅ | `mapkar2027aicconf` (submitted). Update to accepted citation 15 Feb 2027. |
@@ -45,7 +45,7 @@ Status key: ✅ done · 🟡 in progress · ⬜ not started · ⛔ blocked.
 | B2 | Label-free quality score (SNR, blur) + quality-conditioned ranges | Mayank | no | ⬜ | Quality score can start now on clean/degraded inputs. Ranges need B0. |
 | B3 | Do-not-trust flag: sens/spec/ROC for >20% WT error | Mayank | no | ⛔ B0 | ROC figure, cutoff fixed on validation. |
 | B8 | Shape descriptors, all seeds + conditions | Mayank | no | ⬜ | Uses saved masks or `morphometrics.py`. |
-| B9 | Search public low-field (<1 T) labelled tumor data | Mayank | no | ⬜ | Short list with links, licence, n, labels. "None found" is a valid result. |
+| B9 | Search public low-field (<1 T) labelled tumor data | Mayank | no | ✅ 8 Dec (Claude): none labelled; healthy 64 mT sets only. In draft. | Short list with links, licence, n, labels. "None found" is a valid result. |
 
 GPU order of priority: B0 → B4/B5 → B7 → B6.
 Kaggle quota: 30 h/week per account. Log hours used.

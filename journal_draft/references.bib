@@ -457,3 +457,424 @@
   volume    = {30},
   year      = {2017}
 }
+
+% ---- Added 5 Dec 2026 (v0.2) ----
+@misc{mapkar2027aicconf,
+  author = {Mapkar, Muhammad and Koshy, Joshua and Tadepalli, Mayank and Syed, Safwaan and Qureshi, Ayesha Wasim and Elkhouly, Abeer},
+  title  = {Degradation-Aware Training Keeps Brain Tumor Segmentation and Volumetry Reliable Under Simulated Low-Field {MRI}},
+  note   = {Submitted to AICCONF 2027},
+  year   = {2026}
+}
+@article{islam2023portable,
+  author  = {Islam, Kh Tohidul and Zhong, Shenjun and Zakavi, Parisa and Chen, Zhifeng and Kavnoudias, Helen and Farquharson, Shawna and Durbridge, Gail and Barth, Markus and others},
+  title   = {Improving portable low-field {MRI} image quality through image-to-image translation using paired low- and high-field images},
+  journal = {Scientific Reports},
+  volume  = {13},
+  pages   = {21183},
+  year    = {2023},
+  doi     = {10.1038/s41598-023-48438-1}
+}
+@article{ayde2024lowfieldsnr,
+  author  = {Ayde, Reina and Vornehm, Marc and Zhao, Yujiao and Knoll, Florian and Wu, Ed X. and Sarracanie, Mathieu},
+  title   = {{MRI} at low field: A review of software solutions for improving {SNR}},
+  journal = {NMR in Biomedicine},
+  pages   = {e5268},
+  year    = {2025},
+  doi     = {10.1002/nbm.5268}
+}
+@misc{oh2024uhf,
+  author = {Oh, Kwanseok and Lee, Jieun and Heo, Da-Woon and Shen, Dinggang and Suk, Heung-Il},
+  title  = {Transferring Ultrahigh-Field Representations for Intensity-Guided Brain Segmentation of Low-Field Magnetic Resonance Imaging},
+  howpublished = {arXiv:2402.08409},
+  year   = {2024}
+}
+@article{hsu2025ulfmorph,
+  author  = {Hsu, Peter and Marchetto, Elisa and Sodickson, Daniel K. and Johnson, Patricia M. and Veraart, Jelle},
+  title   = {Morphological Brain Analysis Using Ultra Low-Field {MRI}},
+  journal = {Human Brain Mapping},
+  year    = {2025},
+  doi     = {10.1002/hbm.70232}
+}
+@article{muthusivarajan2024iqm,
+  author  = {Muthusivarajan, Rajarajeswari and Celaya, Adrian and Yung, Joshua P. and Long, James P. and Viswanath, Satish E. and Marcus, Daniel S. and Chung, Caroline and Fuentes, David},
+  title   = {Evaluating the relationship between magnetic resonance image quality metrics and deep learning-based segmentation accuracy of brain tumors},
+  journal = {Medical Physics},
+  year    = {2024},
+  doi     = {10.1002/mp.17059}
+}
+@inproceedings{lambert2024robust,
+  author    = {Lambert, Benjamin and Forbes, Florence and Doyle, Senan and Dojat, Michel},
+  title     = {Robust Conformal Volume Estimation in {3D} Medical Images},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention (MICCAI)},
+  year      = {2024},
+  note      = {arXiv:2407.19938}
+}
+@inproceedings{mossina2025morph,
+  author    = {Mossina, Luca and Friedrich, Corentin},
+  title     = {Conformal Prediction for Image Segmentation Using Morphological Prediction Sets},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention (MICCAI)},
+  year      = {2025},
+  note      = {arXiv:2503.05618}
+}
+@misc{gaillochet2026anatomical,
+  author = {Gaillochet, M. and others},
+  title  = {Anatomically-aware conformal prediction for medical image segmentation with random walks},
+  howpublished = {arXiv:2601.18997},
+  year   = {2026}
+}
+@misc{alijani2026cawcp,
+  author = {Alijani, Shadi and Meibodi, Fereshteh Aghaee and Najjaran, Homayoun},
+  title  = {Quantifying Volumetric Risk: Class-Aware Asymmetric Weighted Conformal Prediction for {3D} Medical Image Segmentation},
+  howpublished = {arXiv:2610.09392},
+  year   = {2026}
+}
+
+% ---- literature review (lit-review branch, 5 Dec 2026)
+@misc{lambert2024robustcp,
+  author        = {Lambert, Benjamin and Forbes, Florence and Doyle, Senan and Dojat, Michel},
+  title         = {Robust Conformal Volume Estimation in {3D} Medical Images},
+  year          = {2024},
+  eprint        = {2407.19938},
+  archiveprefix = {arXiv},
+  howpublished  = {arXiv:2407.19938},
+  verified      = {abstract read; weighted CP with density ratio from segmentation-model latents; code github.com/benolmbrt/wcpmiccai (MICCAI 2024 per repo name, venue not confirmed)}
+}
+
+@misc{elyassirad2025conseg,
+  author        = {Elyassirad, Danial and Gheiji, Benyamin and Vatanparast, Mahsa and Ahmadzadeh, Amir Mahmoud and Faghani, Shahriar},
+  title         = {{CONSeg}: Voxelwise Glioma Conformal Segmentation},
+  year          = {2025},
+  eprint        = {2502.21158},
+  archiveprefix = {arXiv},
+  howpublished  = {arXiv:2502.21158},
+  verified      = {abstract read; UCSF + UPenn glioma; voxelwise CP; uncertainty ratio vs Dice. Published version: AJNR, doi 10.3174/ajnr.A8914 (index record seen, full text not opened)}
+}
+
+@article{gade2024prostatecp,
+  author   = {Gade, Marius and Mekhaphan Nguyen, Kevin and Gedde, Sol and Fernandez-Quilez, Alvaro},
+  title    = {Impact of uncertainty quantification through conformal prediction on volume assessment from deep learning-based {MRI} prostate segmentation},
+  journal  = {Insights into Imaging},
+  year     = {2024},
+  doi      = {10.1186/s13244-024-01863-w},
+  verified = {abstract read (PMC11607187); volume, ICC and Bland-Altman after CP filtering}
+}
+
+@misc{cheung2025compass,
+  author        = {Cheung, Matt Y. and Veeraraghavan, Ashok and Balakrishnan, Guha},
+  title         = {{COMPASS}: Robust Feature Conformal Prediction for Medical Segmentation Metrics},
+  year          = {2025},
+  eprint        = {2509.22240},
+  archiveprefix = {arXiv},
+  howpublished  = {arXiv:2509.22240},
+  verified      = {abstract read; metric-level CP in feature space; covariate-shift weights}
+}
+
+@misc{cheung2026convolt,
+  author        = {Cheung, Matt Y. and Veeraraghavan, Ashok and Balakrishnan, Guha},
+  title         = {Efficient Conformal Volumetry for Template-Based Segmentation},
+  year          = {2026},
+  eprint        = {2603.00798},
+  archiveprefix = {arXiv},
+  howpublished  = {arXiv:2603.00798},
+  verified      = {abstract read}
+}
+
+@misc{wundram2024perfrange,
+  author        = {Wundram, Anna M. and Fischer, Paul and Muehlebach, Michael and Koch, Lisa M. and Baumgartner, Christian F.},
+  title         = {Conformal Performance Range Prediction for Segmentation Output Quality Control},
+  year          = {2024},
+  eprint        = {2407.13307},
+  archiveprefix = {arXiv},
+  howpublished  = {arXiv:2407.13307},
+  verified      = {abstract read; conformal Dice ranges for QC, retinal vessels}
+}
+
+@misc{davenport2024confsets,
+  author        = {Davenport, Samuel},
+  title         = {Conformal confidence sets for biomedical image segmentation},
+  year          = {2024},
+  eprint        = {2410.03406},
+  archiveprefix = {arXiv},
+  howpublished  = {arXiv:2410.03406},
+  verified      = {abstract read}
+}
+
+@misc{gibbs2023conditional,
+  author        = {Gibbs, Isaac and Cherian, John J. and Cand{\`e}s, Emmanuel J.},
+  title         = {Conformal Prediction With Conditional Guarantees},
+  year          = {2023},
+  eprint        = {2305.12616},
+  archiveprefix = {arXiv},
+  howpublished  = {arXiv:2305.12616},
+  verified      = {abstract read; group-conditional coverage = basis for SNR-stratified ranges. Later journal version exists (JRSS-B); confirm details before citing it}
+}
+
+% ---------- Uncertainty in brain tumour segmentation ----------
+@article{mehta2022qubrats,
+  author   = {Mehta, Raghav and Filos, Angelos and Baid, Ujjwal and others},
+  title    = {{QU-BraTS}: {MICCAI} {BraTS} 2020 Challenge on Quantifying Uncertainty in Brain Tumor Segmentation -- Analysis of Ranking Scores and Benchmarking Results},
+  journal  = {Machine Learning for Biomedical Imaging},
+  year     = {2022},
+  note     = {PMC10060060, PMID 36998700},
+  verified = {index record (PMC10060060); journal name from memory of MELBA listing; add volume/pages from journal page}
+}
+
+@article{jungo2020uncertainty,
+  author   = {Jungo, Alain and Balsiger, Fabian and Reyes, Mauricio},
+  title    = {Analyzing the Quality and Challenges of Uncertainty Estimations for Brain Tumor Segmentation},
+  journal  = {Frontiers in Neuroscience},
+  year     = {2020},
+  volume   = {14},
+  pages    = {282},
+  doi      = {10.3389/fnins.2020.00282},
+  verified = {abstract read (PMC7156850); subject-level miscalibration; aggregated uncertainty detects failures}
+}
+
+@article{guennoun2026confidence,
+  author   = {Guennoun, Yassine and Nedelec, Pierre and McArthur, Mark and Bloch, Evan and Wei, Jinchi and Sugrue, Leo and Calabrese, Evan and Rauschecker, Andreas M.},
+  title    = {Segmenting with confidence through uncertainty quantification for brain tumor imaging},
+  journal  = {npj Digital Medicine},
+  year     = {2026},
+  doi      = {10.1038/s41746-026-02902-0},
+  verified = {abstract + passage read (PMC13639024); MENINGIOMA, evidential ensembles, volumetric credible intervals, simulated motion blur / low resolution}
+}
+
+% ---------- Robustness of tumour segmentation to degradation ----------
+@article{wang2022simartifacts,
+  author   = {Wang, Nicholas C. and Noll, Douglas C. and Srinivasan, Ashok and Gagnon-Bartsch, Johann and Kim, Michelle M. and Rao, Arvind},
+  title    = {Simulated {MRI} Artifacts: Testing Machine Learning Failure Modes},
+  journal  = {BME Frontiers},
+  year     = {2022},
+  doi      = {10.34133/2022/9807590},
+  verified = {abstract read (PMC10521705); 7 simulated artifacts on pretrained brain tumour model}
+}
+
+@misc{kaliaperumal2026trustworthy,
+  author        = {Kaliaperumal, Pranav and Kaliaperumal, Manisha},
+  title         = {Trustworthy Medical Segmentation: Uncertainty-Aware {U-Net} Evaluation Under Clinical Image Degradation},
+  year          = {2026},
+  eprint        = {2607.22727},
+  archiveprefix = {arXiv},
+  howpublished  = {arXiv:2607.22727},
+  verified      = {abstract read; synthetic phantom BraTS-like cohort, 8 corruptions x 5 severities, MC dropout, failure AUROC 0.843}
+}
+
+@misc{wang2026dabseg,
+  author        = {Wang, Yuchun and Li, Xiaosong and Liang, Gefei and Liu, Yang},
+  title         = {Degradation-Aware Blur-Segmentation of Brain Tumor},
+  year          = {2026},
+  eprint        = {2605.15671},
+  archiveprefix = {arXiv},
+  howpublished  = {arXiv:2605.15671},
+  verified      = {abstract read; BraTS 2020 with motion blur; joint deblur + segment; code repo says ICPR}
+}
+
+@article{kuang2025roxsi,
+  author   = {Kuang, Zhuo and Yan, Zengqiang and Abayazeed, Aly and Wagner, Franca and Yu, Li and Reyes, Mauricio},
+  title    = {{ROXSI}: Robust Cross-Sequence Semantic Interaction for Brain Tumor Segmentation on Multi-Sequence {MR} Images},
+  journal  = {IEEE Journal of Biomedical and Health Informatics},
+  year     = {2025},
+  doi      = {10.1109/JBHI.2024.3513479},
+  verified = {index record (PMID 40030420); abstract snippet only: robustness to noise and artifacts}
+}
+
+@article{pemberton2023missing,
+  author   = {Pemberton, Hugh G. and Wu, Jiaming and Kommers, Ivar and others},
+  title    = {Multi-class glioma segmentation on real-world data with missing {MRI} sequences: comparison of three deep learning algorithms},
+  journal  = {Scientific Reports},
+  year     = {2023},
+  doi      = {10.1038/s41598-023-44794-0},
+  verified = {abstract read (PMC10622563)}
+}
+
+% ---------- MRI artifact simulation and augmentation ----------
+@article{perezgarcia2021torchio,
+  author   = {P{\'e}rez-Garc{\'i}a, Fernando and Sparks, Rachel and Ourselin, S{\'e}bastien},
+  title    = {{TorchIO}: A {Python} library for efficient loading, preprocessing, augmentation and patch-based sampling of medical images in deep learning},
+  journal  = {Computer Methods and Programs in Biomedicine},
+  year     = {2021},
+  volume   = {208},
+  pages    = {106236},
+  doi      = {10.1016/j.cmpb.2021.106236},
+  verified = {DOI resolved in index (PMC8542803)}
+}
+
+@article{shaw2020kspace,
+  author   = {Shaw, Richard and Sudre, Carole H. and Varsavsky, Thomas and Ourselin, Sebastien and Cardoso, M. Jorge},
+  title    = {A k-Space Model of Movement Artefacts: Application to Segmentation Augmentation and Artefact Removal},
+  journal  = {IEEE Transactions on Medical Imaging},
+  year     = {2020},
+  doi      = {10.1109/TMI.2020.2972547},
+  verified = {index record (PMC7116018)}
+}
+
+@article{westfechtel2025motion,
+  author   = {Westfechtel, Simon D. and Ku{\ss}mann, Kristoffer and A{\ss}mann, Cederic and others},
+  title    = {{AI} in motion: the impact of data augmentation strategies on mitigating {MRI} motion artifacts},
+  journal  = {European Radiology},
+  year     = {2025},
+  doi      = {10.1007/s00330-025-11670-6},
+  verified = {abstract read (PMC12559149); MRI-specific aug gives minimal benefit over default nnU-Net aug}
+}
+
+@inproceedings{chen2020adversarialbias,
+  author        = {Chen, Chen and Qin, Chen and Qiu, Huaqi and others},
+  title         = {Realistic Adversarial Data Augmentation for {MR} Image Segmentation},
+  booktitle     = {Medical Image Computing and Computer Assisted Intervention (MICCAI)},
+  year          = {2020},
+  eprint        = {2006.13322},
+  archiveprefix = {arXiv},
+  verified      = {abstract read; MICCAI 2020 venue from memory, confirm}
+}
+
+@article{billot2023synthseg,
+  author   = {Billot, Benjamin and Greve, Douglas N. and Puonti, Oula and Thielscher, Axel and Van Leemput, Koen and Fischl, Bruce and Dalca, Adrian V. and Iglesias, Juan Eugenio},
+  title    = {{SynthSeg}: Segmentation of brain {MRI} scans of any contrast and resolution without retraining},
+  journal  = {Medical Image Analysis},
+  year     = {2023},
+  volume   = {86},
+  pages    = {102789},
+  doi      = {10.1016/j.media.2023.102789},
+  verified = {DOI resolved in index (PMC10154424)}
+}
+
+@article{billot2023synthsegplus,
+  author   = {Billot, Benjamin and Magdamo, Colin and Cheng, You and Arnold, Steven E. and Das, Sudeshna and Iglesias, Juan Eugenio},
+  title    = {Robust machine learning segmentation for large-scale analysis of heterogeneous clinical brain {MRI} datasets},
+  journal  = {Proceedings of the National Academy of Sciences},
+  year     = {2023},
+  doi      = {10.1073/pnas.2216399120},
+  verified = {abstract read (PMC9992854); includes automated detection of faulty segmentations}
+}
+
+% ---------- Low-field simulation and real low-field analysis ----------
+@misc{lin2019iqt,
+  author        = {Lin, Hongxiang and Figini, Matteo and Tanno, Ryutaro and others},
+  title         = {Deep Learning for Low-Field to High-Field {MR}: Image Quality Transfer with Probabilistic Decimation Simulator},
+  year          = {2019},
+  eprint        = {1909.06763},
+  archiveprefix = {arXiv},
+  howpublished  = {arXiv:1909.06763},
+  verified      = {abstract read; simulates 0.36T from high field; Sub-Saharan Africa use case}
+}
+
+@article{wu2016minfield,
+  author   = {Wu, Ziyue and Chen, Weiyi and Nayak, Krishna S.},
+  title    = {Minimum Field Strength Simulator for Proton Density Weighted {MRI}},
+  journal  = {PLoS ONE},
+  year     = {2016},
+  doi      = {10.1371/journal.pone.0154711},
+  verified = {abstract read (PMC4852924); SNR scaling with B0 and bandwidth}
+}
+
+@misc{laso2023wmhsynthseg,
+  author        = {Laso, Pablo and Cerri, Stefano and Sorby-Adams, Annabel and others},
+  title         = {Quantifying white matter hyperintensity and brain volumes in heterogeneous clinical and low-field portable {MRI}},
+  year          = {2023},
+  eprint        = {2312.05119},
+  archiveprefix = {arXiv},
+  howpublished  = {arXiv:2312.05119},
+  verified      = {abstract read; paired 3T / 64mT}
+}
+
+@article{arnold2022ms64mt,
+  author   = {Arnold, T. C. and Tu, D. and Okar, S. and others},
+  title    = {Portable, Low-Field Magnetic Resonance Imaging Sensitively Detects and Accurately Quantifies Multiple Sclerosis Lesions},
+  journal  = {NeuroImage: Clinical},
+  year     = {2022},
+  doi      = {10.1016/j.nicl.2022.103101},
+  verified = {abstract read (PMC9421456); Bland-Altman LoA -19.0 to 15.9 ml for lesion volume 64mT vs 3T}
+}
+
+@article{islam2023lohiresgan,
+  author   = {Islam, Kh Tohidul and Zhong, Shenjun and Zakavi, Parisa and others},
+  title    = {Improving portable low-field {MRI} image quality through image-to-image translation using paired low- and high-field images},
+  journal  = {Scientific Reports},
+  year     = {2023},
+  doi      = {10.1038/s41598-023-48438-1},
+  verified = {abstract read (PMC10692211)}
+}
+
+% ---------- Real low-quality tumour data (BraTS-Africa) ----------
+@misc{amod2023bridging,
+  author        = {Amod, Alyssa R. and Smith, Alexandra and Joubert, Pearly and others},
+  title         = {Bridging the Gap: Generalising State-of-the-Art {U-Net} Models to {Sub-Saharan African} Populations},
+  year          = {2023},
+  eprint        = {2312.11770},
+  archiveprefix = {arXiv},
+  howpublished  = {arXiv:2312.11770},
+  verified      = {abstract read}
+}
+
+@misc{parida2024bratsssa,
+  author        = {Parida, Abhijeet and Capell{\'a}n-Mart{\'i}n, Daniel and Jiang, Zhifan and others},
+  title         = {Adult Glioma Segmentation in {Sub-Saharan Africa} using Transfer Learning on Stratified Finetuning Data},
+  year          = {2024},
+  eprint        = {2412.04111},
+  archiveprefix = {arXiv},
+  howpublished  = {arXiv:2412.04111},
+  verified      = {abstract read; BraTS-Africa 2024 winner}
+}
+
+% ---------- Frequency-domain robustness ----------
+@inproceedings{yang2020fda,
+  author        = {Yang, Yanchao and Soatto, Stefano},
+  title         = {{FDA}: Fourier Domain Adaptation for Semantic Segmentation},
+  booktitle     = {IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year          = {2020},
+  eprint        = {2004.05498},
+  archiveprefix = {arXiv},
+  verified      = {abstract read; CVPR 2020 venue from memory, confirm}
+}
+
+@misc{oh2024fiesta,
+  author        = {Oh, Kwanseok and Jeon, Eunjin and Heo, Da-Woon and Shin, Yooseung and Suk, Heung-Il},
+  title         = {{FIESTA}: Fourier-Based Semantic Augmentation with Uncertainty Guidance for Enhanced Domain Generalizability in Medical Image Segmentation},
+  year          = {2024},
+  eprint        = {2406.14308},
+  archiveprefix = {arXiv},
+  howpublished  = {arXiv:2406.14308},
+  verified      = {abstract read}
+}
+
+% ---------- Segmentation failure detection / QC ----------
+@misc{zenk2024failure,
+  author        = {Zenk, Maximilian and Zimmerer, David and Isensee, Fabian and Traub, Jeremias and Norajitra, Tobias and J{\"a}ger, Paul F. and Maier-Hein, Klaus},
+  title         = {Comparative Benchmarking of Failure Detection Methods in Medical Image Segmentation: Unveiling the Role of Confidence Aggregation},
+  year          = {2024},
+  eprint        = {2406.03323},
+  archiveprefix = {arXiv},
+  howpublished  = {arXiv:2406.03323},
+  verified      = {abstract read; pairwise ensemble Dice is strong baseline}
+}
+
+@inproceedings{robinson2018realtimeqc,
+  author        = {Robinson, Robert and Oktay, Ozan and Bai, Wenjia and others},
+  title         = {Real-time Prediction of Segmentation Quality},
+  booktitle     = {Medical Image Computing and Computer Assisted Intervention (MICCAI)},
+  year          = {2018},
+  eprint        = {1806.06244},
+  archiveprefix = {arXiv},
+  verified      = {abstract read; MICCAI 2018 venue from memory, confirm}
+}
+
+@misc{liu2019alarm,
+  author        = {Liu, Fengze and Xia, Yingda and Yang, Dong and Yuille, Alan and Xu, Daguang},
+  title         = {An Alarm System For Segmentation Algorithm Based On Shape Model},
+  year          = {2019},
+  eprint        = {1903.10645},
+  archiveprefix = {arXiv},
+  howpublished  = {arXiv:1903.10645},
+  verified      = {abstract read (ICCV 2019 per common citation, confirm)}
+}
+
+@misc{joham2026fmradiomics,
+  author        = {Joham, Simon Johannes and Guglielmo, Gianluca and Kozinski, Mateusz and Urschler, Martin},
+  title         = {Foundation Model and Radiomics Distance Scores for Post-Hoc Segmentation Failure Detection},
+  year          = {2026},
+  eprint        = {2611.30582},
+  archiveprefix = {arXiv},
+  howpublished  = {arXiv:2611.30582},
+  verified      = {abstract read; warns pooled ranking rewards site ordering, report within-site too}
+}
+

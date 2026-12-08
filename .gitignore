@@ -19,3 +19,4 @@ figures/interactive/*.html
 # Step D outputs (large / validation scratch)
 predictions/
 results/val_check/
+journal_draft/main_journal.pdf

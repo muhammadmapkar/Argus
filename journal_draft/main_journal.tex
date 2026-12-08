@@ -1,11 +1,11 @@
-% ARGUS journal extension. DRAFT for internal co-author review, 4 Dec 2026.
+% ARGUS journal extension. DRAFT 0.3 for internal co-author review, 8 Dec 2026.
 % Builds with pdflatex: latexmk -pdf main_journal.tex
 % Red [TEAM: ...] = needs an author decision or a check.
 % Blue boxes = PLANNED work. No numbers exist yet for these; do not fill them in until the runs are done.
 \documentclass[journal]{IEEEtran}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{amsmath}
+\usepackage{amsmath,amssymb}
 \usepackage{xcolor}
 \usepackage{url}
 \usepackage{multirow}
@@ -29,7 +29,7 @@
 \thanks{All authors are with the School of Engineering, University of Wollongong in Dubai, Dubai, United Arab Emirates.
 $^{*}$Corresponding author: Abeer Elkhouly (abeerelkhouly@uowdubai.ac.ae).}%
 \thanks{This paper extends our conference paper ``Degradation-Aware Training Keeps Brain Tumor Segmentation and Volumetry Reliable Under Simulated Low-Field MRI'', submitted to AICCONF 2027 \team{replace with citation once accepted, 15 Feb 2027}.}%
-\thanks{\color{red}DRAFT 0.2, 5 December 2026. Internal review copy. Blue boxes mark experiments not yet run. Results marked exploratory use half of the test set for calibration and will be replaced by validation-calibrated results.}}
+\thanks{\color{red}DRAFT 0.3, 8 December 2026. Internal review copy. Blue boxes mark experiments not yet run. Results marked exploratory use half of the test set for calibration and will be replaced by validation-calibrated results.}}
 
 \markboth{Draft for co-author review, December 2026}{Mapkar \MakeLowercase{\textit{et al.}}: Trustworthy Tumor Volumetry Under Low-Field MRI}
 
@@ -103,60 +103,159 @@ training-noise rule, and an independent MATLAB re-implementation of the physics.
 \end{enumerate}
 
 % =================================================================================================
+% =====================================================================
+% ARGUS journal: Related Work (literature review), v1, 5 Dec 2026.
+% Drop-in replacement for \section{Related Work} in main_journal.tex.
+% Uses keys from journal_draft/references.bib (v0.1) plus
+% references_litreview.bib (new). Merge both .bib files before building.
+% Needs \usepackage{booktabs} and \usepackage{multirow} (optional).
+% =====================================================================
 \section{Related Work}
+\label{sec:related}
 
-\subsection{Low-Field MRI}
-Most computational work on low-field images repairs the image before analysis. Iglesias et al.\ synthesised 1~mm
-images from 0.064~T scans with a super-resolution network so that standard morphometry tools could be
-applied~\cite{iglesias2023superres}. That work concerns brain anatomy, not tumors. BraTS-Africa~\cite{adewole2023bratsafrica}
-evaluates glioma segmentation on lower-quality clinical scans from Sub-Saharan Africa, but without control over the
-acquisition. To our knowledge no study isolates the effect of controlled low-field degradation on glioma
-segmentation and volumetry. Recent work on portable and ultra-low-field scanners also focuses on the image:
-paired low/high-field translation~\cite{islam2023portable}, software SNR recovery~\cite{ayde2024lowfieldsnr},
-transfer of 7~T representations to low-field brain segmentation~\cite{oh2024uhf}, and morphometry on
-ultra-low-field scans~\cite{hsu2025ulfmorph}. On conventional scans, Muthusivarajan et al.\ found that image-quality metrics
-relate to brain tumor segmentation accuracy~\cite{muthusivarajan2024iqm}. None of these trains a tumor model on
-controlled low-field degradation and asks how far its volumes can be trusted.
+We group prior work into six themes. Each ends with the gap this study fills.
+Table~\ref{tab:gap} sets the closest studies side by side.
 
-\subsection{Tumor Segmentation}
-BraTS~\cite{menze2015brats,bakas2017tcga,bakas2018brats} underpins glioma segmentation. Inter-rater Dice for tumor
-sub-regions lies between 74\% and 85\%~\cite{menze2015brats}. The self-configuring nnU-Net~\cite{isensee2021nnunet}
-won BraTS 2020 with region-based training and heavier augmentation~\cite{isensee2020bratsnnunet}.
+\subsection{Low-Field MRI and Its Image Quality}
+Low-field and portable scanners cost less, need less infrastructure and can reach the
+bedside~\cite{marques2019lowfield,arnold2022lowfield,sheth2021portable}. They matter most where high-field
+MRI is scarce, such as much of Sub-Saharan Africa~\cite{ogbole2018westafrica,anazodo2023camera,murali2023lmic}.
+The cost is lower signal-to-noise ratio (SNR) and coarser resolution~\cite{marques2019lowfield}. Software
+remedies include better reconstruction, denoising and super-resolution~\cite{ayde2024lowfieldsnr}. Learned
+super-resolution makes 64~mT brain morphometry usable~\cite{iglesias2023superres}, and paired 64~mT/3~T
+translation improves image quality~\cite{islam2023lohiresgan}.
 
-\subsection{Robustness to Acquisition Shift}
-Performance loss under acquisition shift is well documented~\cite{karani2021testtime}. Remedies include simulating the
-expected shift by augmentation~\cite{zhang2020bigaug}, test-time adaptation~\cite{karani2021testtime} and image
-restoration~\cite{iglesias2023superres}. In natural images, Gaussian-noise augmentation improves robustness to
-high-frequency corruptions but can reduce it for low-frequency ones~\cite{yin2019fourier}. Our degradation is mostly
-of the first kind.
+Quantitative work at low field has so far focused on anatomy and white-matter lesions. Contrast- and
+resolution-agnostic networks segment 64~mT scans without retraining~\cite{laso2023wmhsynthseg}.
+Multiple sclerosis lesion volumes at 64~mT correlate with 3~T ($r=0.89$), but Bland-Altman limits of agreement
+span roughly $-19$ to $+16$~ml~\cite{arnold2022ms64mt}. Good correlation can therefore hide errors that matter
+clinically. Brain tumours at low field have no public paired dataset. BraTS-Africa~\cite{adewole2023bratsafrica}
+offers real lower-quality glioma scans. Top entries pre-train on high-quality BraTS and fine-tune on African
+data~\cite{amod2023bridging,parida2024bratsssa}. These studies report accuracy only. They give no volume
+ranges or quality flags.
 
-\subsection{Frequency-Aware Networks}
-CNN generalisation has been linked to high-frequency image content~\cite{wang2020highfreq}, frequency-domain inputs
-can improve classification~\cite{xu2020frequency}, and medical segmentation networks add spatial-frequency
-attention~\cite{zhou2024sfunet} or, closest to our design, split brain MRI into low- and high-frequency components
-processed separately~\cite{shao2025hffnet}. These are evaluated on standard-quality data. None tests whether the
-decomposition helps under controlled degradation.
+\textbf{Gap.} No study measures how tumour \emph{volume} error grows with low-field degradation, or gives a
+calibrated range for it.
 
-\subsection{Uncertainty and Volumetric Agreement}
-Segmentation networks are often over-confident, and their softmax or sigmoid outputs are poorly
-calibrated~\cite{mehrtash2020confidence}. Bayesian approximations~\cite{kendall2017uncertainties} and deep
-ensembles~\cite{lakshminarayanan2017ensembles} give uncertainty estimates, but these carry no coverage guarantee.
-Conformal prediction gives a finite-sample guarantee that a range covers the truth at a chosen rate, as long as
-calibration and test cases are exchangeable~\cite{vovk2005algorithmic,lei2018distribution,angelopoulos2023gentle}.
-That assumption breaks when a test scan is worse than the calibration scans, which is exactly the low-field case.
-Weighted conformal prediction under covariate shift~\cite{tibshirani2019covariate} and conformalized quantile
-regression~\cite{romano2019cqr} relax it. In medical imaging, Lambert et al.\ weighted conformal volume intervals
-by a density ratio estimated in the segmentation model's latent space to restore coverage under covariate
-shift~\cite{lambert2024robust}. Other work builds conformal sets on the mask itself, by morphological
-dilation~\cite{mossina2025morph} or anatomically aware random walks~\cite{gaillochet2026anatomical}. Closest to us,
-Alijani et al.\ combine latent density-ratio weighting with class-specific asymmetric bounds for 3D tumor volumes on
-BraTS 2020~\cite{alijani2026cawcp}. Their shift is uncontrolled and the segmentation model is fixed. We control the
-acquisition shift, vary the training of the model, and ask how much of the coverage problem training alone
-removes. Agreement of
-volumes should be judged with limits of agreement~\cite{bland1986agreement} and an ICC form matched to the
-design~\cite{shrout1979icc}, not correlation alone.
+\subsection{Simulating Low-Field Acquisition}
+Without paired data, low-field images are simulated from high-field ones. Physics-based simulators scale noise
+with field strength and bandwidth in k-space~\cite{wu2016minfield}. Image Quality Transfer adds a probabilistic
+decimation model fitted to tissue SNR at 0.36~T~\cite{lin2019iqt}. Magnitude images carry Rician noise, so
+Gaussian noise added in image space is a poor model~\cite{gudbjartsson1995rician}. Our simulator adds complex
+Gaussian noise before the magnitude, so it keeps Rician statistics, and reduces resolution in k-space.
 
-% =================================================================================================
+\textbf{Gap.} Simulators have been used mainly to train enhancement networks. They have rarely been used to
+stress-test tumour segmentation and its downstream volume.
+
+\subsection{Robustness of Tumour Segmentation to Acquisition Degradation}
+U-Net variants~\cite{ronneberger2015unet} and nnU-Net~\cite{isensee2021nnunet,isensee2020bratsnnunet} lead
+BraTS~\cite{menze2015brats,bakas2017tcga,bakas2018brats}. Their accuracy falls under acquisition
+shift~\cite{karani2021testtime}. Wang et~al.\ simulated seven artifacts on a pretrained glioma model and found
+motion, field inhomogeneity and sequence misalignment caused significant drops~\cite{wang2022simartifacts}.
+Pemberton et~al.\ tested BraTS models on multi-centre clinical data of varying quality~\cite{pemberton2023missing}.
+Kaliaperumal and Kaliaperumal applied eight corruptions at five severities to a synthetic BraTS-style phantom
+cohort; whole-tumour Dice fell from 0.99 to 0.09 under severe noise~\cite{kaliaperumal2026trustworthy}. Their data
+are phantoms, not patients.
+
+Two main remedies exist. The first changes the training data. Simulating the expected shift during
+training helps~\cite{zhang2020bigaug}. TorchIO~\cite{perezgarcia2021torchio} and k-space motion
+models~\cite{shaw2020kspace} make MRI-specific artifacts easy to add. Adversarial bias-field augmentation improves
+cardiac MRI robustness~\cite{chen2020adversarialbias}. Domain randomisation, as in SynthSeg, goes
+further~\cite{billot2023synthseg,billot2023synthsegplus}. Yet the extra gain from MRI-specific augmentation over
+standard augmentation can be small: in lower-limb MRI with real motion it was not significant~\cite{westfechtel2025motion}.
+The second remedy changes the architecture. DABSeg joins deblurring and segmentation for blurred BraTS 2020
+scans~\cite{wang2026dabseg}. ROXSI adds cross-sequence interaction for robustness to noise and
+artifacts~\cite{kuang2025roxsi}.
+
+\textbf{Gap.} Data and architecture are rarely compared under matched conditions. Few studies separate the
+effect of a robustness-motivated architecture from the effect of training on degraded data, with parameter
+counts held equal and the same degradation used for both.
+
+\subsection{Frequency-Aware Networks and Augmentation}
+CNNs rely on high-frequency content~\cite{wang2020highfreq}, and Gaussian-noise augmentation trades high- for
+low-frequency robustness~\cite{yin2019fourier}. Frequency-domain inputs can help
+classification~\cite{xu2020frequency}. In segmentation, Fourier tools mostly serve domain generalisation:
+low-frequency amplitude swapping~\cite{yang2020fda} and Fourier-based augmentation~\cite{oh2024fiesta}.
+Spatial-frequency attention~\cite{zhou2024sfunet} and explicit low/high-frequency branches for brain
+tumours~\cite{shao2025hffnet} report gains on standard-quality data.
+
+\textbf{Gap.} Low-field degradation removes high frequencies and adds broadband noise. Whether a band-split
+architecture helps \emph{beyond} degradation-aware training has not been tested. Our conference
+study~\cite{mapkar2027aicconf} found it does not; this paper checks the result over more conditions, seeds and
+unseen degradations.
+
+\subsection{Uncertainty and Conformal Ranges for Segmentation and Volume}
+Segmentation softmax outputs are poorly calibrated~\cite{mehrtash2020confidence}. Bayesian
+approximations~\cite{kendall2017uncertainties} and ensembles~\cite{lakshminarayanan2017ensembles} give uncertainty,
+but no coverage guarantee. For brain tumours, QU-BraTS benchmarked voxel-wise uncertainty~\cite{mehta2022qubrats}.
+Jungo et~al.\ found these estimates calibrated at dataset level but miscalibrated per subject~\cite{jungo2020uncertainty}.
+Guennoun et~al.\ produced well-calibrated volumetric credible intervals for meningioma using evidential ensembles,
+and showed uncertainty rising under simulated blur and low resolution~\cite{guennoun2026confidence}. Their intervals
+are Bayesian, not conformal, and the tumour type differs.
+
+Conformal prediction gives finite-sample coverage if calibration and test cases are
+exchangeable~\cite{vovk2005algorithmic,lei2018distribution,angelopoulos2023gentle}. Weighted
+conformal~\cite{tibshirani2019covariate} and conformalized quantile regression~\cite{romano2019cqr} relax this.
+Group-conditional methods give coverage within each pre-set group~\cite{gibbs2023conditional}, which
+justifies stratifying by image quality. In medical segmentation, conformal methods give voxel-wise sets for
+glioma~\cite{elyassirad2025conseg}, spatial confidence sets~\cite{davenport2024confsets} and Dice ranges for
+quality control~\cite{wundram2024perfrange}. For scalar metrics, Lambert et~al.\ weight conformal volume intervals
+by a density ratio estimated in the network's latent space, reducing coverage error under covariate
+shift~\cite{lambert2024robustcp}. COMPASS calibrates in feature space~\cite{cheung2025compass}, and ConVOLT does so
+for template-based volumetry~\cite{cheung2026convolt}. Closest to us, Alijani et~al.\ add class-wise asymmetric
+volume bounds to weighted conformal prediction and evaluate on BraTS 2020 and a synthetic CT benchmark under
+covariate shift~\cite{alijani2026cawcp}. Conformal filtering of uncertain voxels also improved prostate volume
+agreement~\cite{gade2024prostatecp}.
+
+\textbf{Gap.} Prior conformal volume work models shift through feature-space weights. None calibrates per
+\emph{acquisition-quality level}, tests coverage at degradations worse than any seen in calibration, or compares
+how coverage and width differ between a model trained on clean data and one trained on degraded data.
+
+\subsection{Agreement Statistics and Segmentation Quality Control}
+Volume agreement should use limits of agreement~\cite{bland1986agreement} and an ICC form matched to the
+design~\cite{shrout1979icc,mcgraw1996icc}. Expert raters agree on glioma volume with ICC
+0.92--0.99~\cite{visser2019interrater}, a useful clinical yardstick. Automated quality control predicts Dice
+without ground truth~\cite{robinson2018realtimeqc}, uses shape priors~\cite{liu2019alarm}, or flags faulty
+segmentations on low-quality scans~\cite{billot2023synthsegplus}. A benchmark under realistic shift found
+pairwise Dice between ensemble members a strong, simple failure detector~\cite{zenk2024failure}. Recent work warns
+that pooled rankings can reward ordering sites by difficulty, so per-site results should also be
+reported~\cite{joham2026fmradiomics}. Uncertainty-based flags reached AUROC 0.84 on degraded phantoms~\cite{kaliaperumal2026trustworthy}.
+
+\textbf{Gap.} Quality flags are seldom tied to the volume range itself, or tested on the specific failure that
+low-field noise causes, such as false enhancing tumour in low-grade glioma.
+
+\subsection{Summary and Position of This Work}
+Table~\ref{tab:gap} compares the closest studies. To our knowledge, no prior study combines, for glioma:
+(i) a matched test of degradation-aware training against a frequency-band architecture,
+(ii) evaluation on unseen degradations,
+(iii) conformal volume ranges whose coverage and width are reported per degradation level, and
+(iv) a do-not-trust flag evaluated against the same degradations.
+
+\begin{table*}[t]
+\centering
+\caption{Closest prior work. \checkmark{} = addressed; $\circ$ = partly; -- = not addressed.}
+\label{tab:gap}
+\footnotesize
+\begin{tabular}{lccccccc}
+\toprule
+Study & Glioma & Low-field / acq.\ degradation & Data vs.\ arch.\ (matched) & Unseen degr.\ test & Volume range w/ coverage & Coverage vs.\ quality level & QC flag \\
+\midrule
+Wang 2022~\cite{wang2022simartifacts} & \checkmark & \checkmark & -- & \checkmark & -- & -- & -- \\
+Kaliaperumal 2026~\cite{kaliaperumal2026trustworthy} & $\circ$ (phantom) & \checkmark & -- & \checkmark & -- & -- & \checkmark \\
+DABSeg 2026~\cite{wang2026dabseg} & \checkmark & $\circ$ (blur) & -- & -- & -- & -- & -- \\
+Shao 2025~\cite{shao2025hffnet} & \checkmark & -- & -- & -- & -- & -- & -- \\
+BraTS-Africa~\cite{amod2023bridging,parida2024bratsssa} & \checkmark & $\circ$ (real, unlabelled quality) & -- & -- & -- & -- & -- \\
+Guennoun 2026~\cite{guennoun2026confidence} & -- (meningioma) & $\circ$ & -- & $\circ$ & $\circ$ (Bayesian) & -- & -- \\
+CONSeg 2025~\cite{elyassirad2025conseg} & \checkmark & -- (site shift) & -- & -- & -- (voxel sets) & -- & $\circ$ \\
+Lambert 2024~\cite{lambert2024robustcp} & -- & $\circ$ (covariate shift) & -- & -- & \checkmark & $\circ$ & -- \\
+Alijani 2026~\cite{alijani2026cawcp} & \checkmark & $\circ$ (covariate shift) & -- & -- & \checkmark & $\circ$ & -- \\
+Zenk 2024~\cite{zenk2024failure} & -- & $\circ$ & -- & \checkmark & -- & -- & \checkmark \\
+\midrule
+\textbf{This work} & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & $\circ$ (pilot) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
 \section{Methods}
 
 \subsection{Data}
@@ -251,8 +350,8 @@ least twice the seed-to-seed SD. Effect sizes use 95\% percentile bootstrap inte
 resamples), paired Cohen's $d_z$, and the share of patients improved. In the extended analysis
 (Table~\ref{tab:effects}) Holm correction runs over all 65 comparisons.
 
-\textit{Journal research questions.} \team{RQ1--RQ5 drafted in the decision log (DEC-J01, 5 Dec 2026). Muhammad to
-freeze before any journal run.}
+\textit{Journal research questions.} RQ1--RQ5 and the unseen-condition grid were fixed in the decision log
+(DEC-J01, DEC-J02) and frozen on 8 Dec 2026, before any journal test-set run.
 \textbf{RQ1} (coverage): do split-conformal 90\% volume ranges, calibrated on the 37 validation patients, cover at
 least 88\% of test patients for each model and condition? \textbf{RQ2} (quality conditioning): do ranges whose width
 depends on estimated scan quality keep coverage on unseen degradations, where plain ranges fall below 85\%?
@@ -272,7 +371,9 @@ network's WT output channel, the same mask used for WT Dice. The MATLAB pipeline
 is the union of the WT, TC and ET channels. The two agree exactly for the augmented models, whose channels are
 nested. They differ only for M0 under noise, where TC and ET voxels fall outside its WT channel: at the worst
 condition (seed 0) the median WT error is 21.9\% here and 25.8\% in MATLAB, with similar ICC (0.738 vs 0.737).
-\team{Confirm on one M0 seed-0 label map that union minus WT channel explains the gap (about 5~cm$^3$ mean).}
+Recomputing the union from all 74 saved M0 seed-0 label maps reproduces both numbers exactly (21.9\% from the WT
+channel, 25.8\% from the union). The union adds 4.9~cm$^3$ on average for M0 at the worst condition and under
+0.1~cm$^3$ for M1 and M4.
 \planned{Shape descriptors (surface area, sphericity, elongation) for all seeds and conditions (WP7).}
 
 \subsection{Calibrated Volume Ranges}
@@ -643,9 +744,11 @@ training-noise threshold (RQ4); WT volume ICC; false tumor. Either outcome is re
 augmentation finding holds on a stronger model; if not, the fixed backbone is sufficient for the comparison.}
 
 \subsection{Real Low-Field Scans}
-\planned{\textbf{WP6.} Search for a public low-field ($<$1~T) brain tumor set with labels, or paired high/low-field
-scans. Even 10--20 patients would test transfer of M0, M1 and the conformal ranges. If none exist, state this and
-keep the simulation framing. Owner: M.~Tadepalli.}
+A search on 8~Dec~2026 found no public low-field ($<$1~T) brain tumor set with tumor labels. Public low-field brain
+data exist, but only for healthy volunteers: paired 64~mT and 3~T scans with T1, T2 and FLAIR (Zenodo record
+15862148, MIT licence) and the ULF-EnC paired set (OpenNeuro ds006557, 50 subjects). Neither has tumors or
+post-contrast T1, which our four-channel models need. We therefore keep the simulation framing. Running FLAIR-based
+models on healthy 64~mT scans would measure false tumor on real low-field data; we leave this to future work.
 
 \subsection{Qualitative Cases}
 \label{sec:qual}
