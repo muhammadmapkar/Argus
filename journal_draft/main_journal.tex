@@ -725,17 +725,34 @@ superseded by the validation-calibrated Table~\ref{tab:conf}.}
 
 \subsection{Quality-Conditioned Ranges (RQ2)}
 \label{sec:res_quality}
-\planned{Label-free quality score (B2) is running. Then: coverage of quality-conditioned vs pooled ranges on the
-unseen conditions, and range width vs estimated quality.}
+A label-free quality estimate was computed from each degraded image before normalisation: background-noise SNR
+(Rayleigh), in-plane high-frequency energy and adjacent-slice correlation. The SNR estimate tracked the nominal SNR
+closely (median 3.1--3.2 at SNR~3, 5.0--5.1 at SNR~5, 7.8--8.1 at SNR~8, 1.9 at SNR~1.5). Ranges were then scaled by
+$g(\text{quality})$, a log-linear fit of the conformity score on the three estimates, fitted on validation only.
+RQ2 was not met. On the conference stress set, the lowest unseen-condition WT coverage of the augmented models rose
+only from 70.7--74.8\% (pooled) to 73.4--77.0\% (quality-conditioned), well below 88\%, and for M0 it fell from
+66.2\% to 61.3\% (Fig.~\ref{fig:rq2}). Range width barely changed with estimated SNR (Fig.~\ref{fig:rq2}, right):
+across validation patients, volume error depends more on the patient than on scan quality, so a quality term
+explains little of it. Results on the DEC-J02 grid follow when that run finishes.
 
-\subsection{Do-Not-Trust Flag (Pilot)}
-The label-free component-count signal failed as a flag. Its threshold, set at the 90th percentile of clean
-calibration scans, flagged 90--100\% of degraded scans for every model, because noise adds small specks even to
-augmented predictions. Yet only 12--17\% of those scans had a WT error above 20\% for the augmented models (64\% for
-M0 at the worst condition). The flag therefore separates noisy from clean scans, not wrong from right volumes. A
-useful flag needs a signal tied to error, not to noise alone.
-\planned{\textbf{Figure: flag ROC} for large WT errors using estimated scan quality and range width (RQ3).
-\textbf{Table:} sensitivity and specificity at the validation-fixed cutoff, trained and unseen conditions.}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{rq2_quality_ranges.png}
+\caption{RQ2. Left: WT coverage of pooled (dashed) and quality-conditioned (solid) 90\% ranges, M0 (red) and M1
+(blue), conditions ordered by estimated SNR; grey = unseen; dotted = 90\% target. Right: median range width against
+median estimated SNR per condition. Calibration on validation, evaluation on 74 test patients, 3 seeds pooled.}
+\label{fig:rq2}
+\end{figure*}
+
+\subsection{Do-Not-Trust Flag (RQ3)}
+The flag fires when the quality-conditioned WT range, relative to the predicted volume, exceeds its 80th percentile
+on clean validation scans, so about 20\% of clean scans are flagged by design (observed on test: 17--30\%). RQ3 was
+not met. For the augmented models the flag caught only 11--41\% of WT errors above 20\% at trained conditions and
+32--71\% at unseen conditions, with AUC 0.52--0.62. For M0 it caught 95\% and 81\%, but flagged almost every scan
+(specificity 0.11--0.17). The main reason is that large errors are not rare on clean scans: 14--17\% of clean test
+scans already had a WT error above 20\% for the augmented models (24\% for M0). These are not small tumors: their
+median true volume (85~cm$^3$) matches the rest (81~cm$^3$). A scan-quality signal cannot separate them. The earlier component-count pilot failed for the opposite reason: it flagged almost
+every degraded scan.
 
 \subsection{nnU-Net Baseline}
 \planned{\textbf{Table: N0 vs N1 vs M1}, mean Dice at clean, SNR~5, worst and combined stress; N1 $-$ N0 with CI and

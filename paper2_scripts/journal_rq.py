@@ -3,8 +3,10 @@ RQ1-RQ3 (DEC-J01, frozen 8 Dec 2026). Calibration on the 37 validation patients 
 
 RQ1 pooled split-conformal 90% volume range:   v +- q * max(v, 1)            (one q per model/seed/region)
 RQ2 quality-conditioned range:                 v +- q' * g(quality) * max(v, 1)
-    g = exp(OLS fit of log score on log snr_est, blur_est, thick_est), fitted on validation, trained conditions.
-RQ3 flag: "do not trust" when the quality-conditioned WT range is wider than +-20% (no tuning on test).
+    g = exp(OLS fit of log score on log snr_est (clipped to 0.1-50: clean scans have no background noise), blur_est,
+    thick_est), fitted on validation, trained conditions.
+RQ3 flag: "do not trust" when the quality-conditioned WT relative range exceeds its 80th percentile on clean
+    validation scans (cutoff fixed on validation, so about 20% of clean scans are flagged by design).
 Coverage: Clopper-Pearson 95% CI. Rows of one patient under different conditions are not independent; the
 conformal guarantee is per (patient, condition) draw and is reported as such.
 Usage:
@@ -36,7 +38,7 @@ def cp(k, n, a=0.05):
 
 def design(df):
     q = df[QCOLS].to_numpy(float)
-    return np.column_stack([np.ones(len(df)), np.log(np.maximum(q[:, 0], 0.1)), q[:, 1], q[:, 2]])
+    return np.column_stack([np.ones(len(df)), np.log(np.clip(q[:, 0], 0.1, 50.0)), q[:, 1], q[:, 2]])
 
 
 def fit_ranges(cal, reg):
@@ -90,7 +92,11 @@ def run(val, tests, quality, out_dir, trained_ids):
         te = tests[(tests.model == m) & (tests.seed == s)]
         for reg in ["wt", "tc", "et"]:
             fit = fit_ranges(cal, reg)
-            rows.append(apply_ranges(te, fit, reg))
+            rt = apply_ranges(te, fit, reg)
+            if "rel_half_qual" in rt:                                # RQ3 cutoff: 80th pct on validation clean scans
+                rv = apply_ranges(cal[cal.condition_id == "clean"], fit, reg)
+                rt["flag_cut"] = np.quantile(rv.rel_half_qual, 0.8)
+            rows.append(rt)
     r = pd.concat(rows, ignore_index=True)
     r["seen"] = r.condition_id.isin(trained_ids)
     r.to_csv(out / "rq_rows.csv", index=False)
@@ -103,7 +109,7 @@ def run(val, tests, quality, out_dir, trained_ids):
     flag = None
     if "rel_half_qual" in r:
         w = r[r.region == "wt"].copy()
-        w["bad"], w["flag"] = w.rel_err > 0.20, w.rel_half_qual > 0.20
+        w["bad"], w["flag"] = w.rel_err > 0.20, w.rel_half_qual > w.flag_cut
         f = []
         for (m, seen), g in w.groupby(["model", "seen"]):
             f.append(dict(model=m, seen=seen, n=len(g), bad=int(g.bad.sum()),
