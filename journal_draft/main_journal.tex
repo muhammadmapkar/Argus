@@ -29,7 +29,7 @@
 \thanks{All authors are with the School of Engineering, University of Wollongong in Dubai, Dubai, United Arab Emirates.
 $^{*}$Corresponding author: Abeer Elkhouly (abeerelkhouly@uowdubai.ac.ae).}%
 \thanks{This paper extends our conference paper ``Degradation-Aware Training Keeps Brain Tumor Segmentation and Volumetry Reliable Under Simulated Low-Field MRI'', submitted to AICCONF 2027 \team{replace with citation once accepted, 15 Feb 2027}.}%
-\thanks{\color{red}DRAFT 0.3, 8 December 2026. Internal review copy. Blue boxes mark experiments not yet run. Results marked exploratory use half of the test set for calibration and will be replaced by validation-calibrated results.}}
+\thanks{\color{red}DRAFT 0.3, 8 December 2026. Internal review copy. Blue boxes mark experiments not yet run. Conformal ranges are now calibrated on validation patients. Results marked post hoc or exploratory were not pre-registered.}}
 
 \markboth{Draft for co-author review, December 2026}{Mapkar \MakeLowercase{\textit{et al.}}: Trustworthy Tumor Volumetry Under Low-Field MRI}
 
@@ -45,11 +45,11 @@ compared under pre-registered hypotheses. Degradation-aware training raised wors
 0.763--0.769, kept a gain of $+0.22$ to $+0.27$ on unseen degradations, and kept whole-tumor volume agreement near
 clean-scan levels (ICC 0.93--0.95 over three seeds, against 0.82 $\pm$ 0.08 for the clean-trained model).
 Frequency-band decomposition added nothing beyond training noise at any of the 13 conditions. We then attach a
-split-conformal 90\% range to every predicted volume. In an exploratory analysis, ranges for the augmented models
-kept 87--91\% coverage at every condition, including when calibrated without the noisiest scans, with a mean
-width of about 47--53~cm$^3$; ranges for the clean-trained model fell to 80\% coverage while being 50\% wider.
-\textcolor{planblue}{[PLANNED: quality-conditioned ranges, a do-not-trust flag, an nnU-Net baseline, five seeds, and
-validation-calibrated coverage on unseen degradations.]}
+split-conformal 90\% range to every predicted volume, calibrated on validation patients. For the augmented
+models, whole-tumor ranges covered at least 91.9\% of test patients at every trained condition, but were about as
+wide as the median tumor; the clean-trained model fell to 83.8\%. On unseen degradations pooled coverage dropped
+to 66--75\%. \textcolor{planblue}{[PLANNED: quality-conditioned ranges, a do-not-trust flag, an nnU-Net baseline,
+and five seeds.]}
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -394,14 +394,10 @@ upper reference for what quality information could give.
 \item \emph{Shifted calibration:} one $\hat q$ from clean, SNR~8 and SNR~5 scans only, tested on all conditions. The
 four SNR~3 conditions are then worse than any calibration scan, a controlled version of the low-field shift.
 \end{itemize}
-\textit{Exploratory protocol used here.} The per-patient volumes needed for calibration are not yet computed on the
-validation set. For this draft, the 74 test patients were split once into two halves by sorted ID (37 calibration,
-37 evaluation), separately for each seed. These results are exploratory, because the test set was already used for
-the pre-registered tests.
-\planned{\textbf{Validation calibration (WP1).} Recompute with the 37 validation patients as the calibration set
-(\texttt{val\_full.csv}) and all 74 test patients for evaluation, for WT, TC and ET, and on the unseen conditions.
-\textbf{Quality-conditioned ranges (WP2).} Estimate SNR and blur from each input without labels (background noise
-SD; high-frequency energy), check that the estimate tracks the true condition, then bin or regress $\hat q$ on it.}
+\textit{Protocol.} Calibration uses the 37 validation patients under the 13 trained conditions
+(\texttt{val\_full.csv}, all 15 checkpoints); evaluation uses all 74 test patients once, for WT, TC and ET, on the
+trained and unseen conditions. Coverage is reported per (patient, condition) with Clopper--Pearson 95\% intervals.
+The v0.2 draft used an exploratory 37/37 split of the test set; those numbers are superseded.
 
 \subsection{Do-Not-Trust Flag}
 \label{sec:flag}
@@ -679,39 +675,40 @@ M6 & 100 / 100 & 1.8 / 2.5 & 8.3 & 1.0 & $-0.0027$ \\
 \end{tabular}}
 \end{table}
 
-\subsection{Calibrated Volume Ranges (New, Exploratory)}
+\subsection{Calibrated Volume Ranges (RQ1, Validation-Calibrated)}
 \label{sec:res_conformal}
-Table~\ref{tab:conf} and Fig.~\ref{fig:conformal} report WT range coverage, averaged over three seeds. For the four
-augmented models, pooled ranges covered 87--91\% of patients even at their worst condition, close to the 90\% target,
-with a mean width of 47--53~cm$^3$. Calibrating without the four SNR~3 conditions changed this by at most one
-patient, so ranges for augmented models survived a shift to scans noisier than any calibration scan. For M0, pooled
-coverage fell to 83\% at the worst condition, and the shifted calibration to 80\%, with ranges about 50\% wider
-(75~cm$^3$). Per-condition calibration restored M0's coverage to 93\%, but only by widening its worst-condition range
-to about 200~cm$^3$, more than twice the median tumor volume. Ranges are wide for every model: a 47~cm$^3$ range
-around an 81~cm$^3$ tumor is useful for screening, not for detecting small changes.
+Ranges were calibrated on the 37 validation patients under the 13 trained conditions (DEC-J03) and evaluated once
+on the 74 test patients (Table~\ref{tab:conf}). For WT, the four augmented models met RQ1: their lowest coverage over the 13 trained
+conditions was 91.9--94.1\% (mean over three seeds). M0 did not: its coverage fell to 83.8\% at
+the worst condition. The price is width. Validation-calibrated WT ranges were 83--95~cm$^3$ wide for the augmented
+models, about the size of the median tumor (81~cm$^3$), and almost twice as wide as in the earlier exploratory
+test-set split (47--53~cm$^3$). A few validation patients with large relative errors set the 90th percentile. RQ1
+failed for TC (minimum 85.1--87.8\% for the augmented models) and ET (80.6--85.6\%), the regions with the smallest
+volumes. Beyond the training range, pooled ranges lost coverage: under the combined stress WT coverage was
+70.7--74.8\% for the augmented models and 66.2\% for M0. Quality-conditioned ranges (RQ2) are computed in
+Section~\ref{sec:res_quality}.
 
-Read together, coverage fails where the model fails. Degradation-aware training is the larger part of trustworthy
-volumetry, and the range is cheap insurance on top. Quality conditioning matters most for a model that degrades.
-\team{Main caveat: calibration and evaluation patients both come from the test set here (37/37 split). Replace with
-validation calibration before submission.}
+Read together, coverage fails where the model fails, and a pooled range does not follow the scan beyond the
+calibration range. Degradation-aware training is the larger part of trustworthy volumetry.
 
 \begin{table}[t]
-\caption{WT 90\% conformal ranges, exploratory 37/37 split of the test set, mean over 3 seeds. Coverage in \%; min =
-lowest coverage over the 13 conditions. Width in cm$^3$ at the worst condition.}
+\caption{RQ1: WT 90\% split-conformal ranges calibrated on the 37 validation patients (13 trained conditions),
+evaluated on the 74 test patients, mean over 3 seeds. Coverage in \%; min = lowest over the 13 trained conditions.
+Unseen = conference stress set. Width = mean range width (cm$^3$) at the worst trained condition.}
 \label{tab:conf}
 \centering\footnotesize
-\setlength{\tabcolsep}{2.5pt}
-\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lccccccc@{}}
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lcccccc@{}}
 \toprule
-& \multicolumn{3}{c}{Pooled} & Per cond. & \multicolumn{2}{c}{Shifted calib.} & Width \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-5}\cmidrule(lr){6-7}
-Model & clean & worst & min & worst & worst & min & worst \\
+& \multicolumn{3}{c}{Trained conditions} & \multicolumn{2}{c}{Unseen} & Width \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Model & clean & worst & min & all comb. & min & worst \\
 \midrule
-M0 & 93.7 & 82.9 & 81.1 & 92.8 & 80.2 & 79.3 & 74.9 \\
-M1 & 92.8 & 90.1 & 89.2 & 93.7 & 90.1 & 89.2 & 48.8 \\
-M4 & 90.1 & 90.1 & 88.3 & 92.8 & 89.2 & 88.3 & 46.9 \\
-M5 & 92.8 & 91.0 & 91.0 & 96.4 & 91.0 & 91.0 & 53.2 \\
-M6 & 91.9 & 90.1 & 87.4 & 94.6 & 90.1 & 87.4 & 46.8 \\
+M0 & 93.2 & \textbf{83.8} & \textbf{83.8} & 66.2 & 66.2 & 85 \\
+M1 & 95.0 & 95.0 & 94.1 & 70.7 & 70.7 & 94 \\
+M4 & 96.4 & 95.0 & 93.7 & 74.8 & 74.8 & 90 \\
+M5 & 94.1 & 93.2 & 92.8 & 72.1 & 72.1 & 83 \\
+M6 & 95.0 & 93.7 & 91.9 & 71.2 & 71.2 & 87 \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -721,13 +718,15 @@ M6 & 91.9 & 90.1 & 87.4 & 94.6 & 90.1 & 87.4 & 46.8 \\
 \includegraphics[width=0.9\textwidth]{conformal_coverage.png}
 \caption{WT 90\% conformal ranges for M0 (red) and M1 (blue), mean $\pm$ SD over three seeds. Solid: calibrated on
 all conditions. Dashed: calibrated without SNR~3 (grey band = conditions worse than any calibration scan). Left:
-coverage; dotted line = 90\% target. Right: mean range width. Exploratory 37/37 split of the test set.}
+coverage; dotted line = 90\% target. Right: mean range width. Exploratory 37/37 split of the test set (v0.2);
+superseded by the validation-calibrated Table~\ref{tab:conf}.}
 \label{fig:conformal}
 \end{figure*}
 
-\planned{\textbf{Table: validation-calibrated coverage (RQ1)} for WT, TC, ET, per model, on all 13 trained and all
-unseen conditions. \textbf{Figure: range width vs estimated quality (RQ2).} \textbf{Table: coverage of
-quality-conditioned vs pooled ranges on unseen conditions (RQ2).}}
+\subsection{Quality-Conditioned Ranges (RQ2)}
+\label{sec:res_quality}
+\planned{Label-free quality score (B2) is running. Then: coverage of quality-conditioned vs pooled ranges on the
+unseen conditions, and range width vs estimated quality.}
 
 \subsection{Do-Not-Trust Flag (Pilot)}
 The label-free component-count signal failed as a flag. Its threshold, set at the 90th percentile of clean
@@ -798,8 +797,8 @@ per-patient error, so bias, limits of agreement and ICC must be reported togethe
 \subsection{Limitations}
 The degradation is simulated on magnitude images of high-field data and omits low-field contrast changes and
 realistic field inhomogeneity. No labelled low-field tumor scans were available. Networks were 2D, about 4~M
-parameters, 20 epochs, one dataset, one cutoff and three seeds. Conformal results in this draft are exploratory: they
-calibrate on half the test set, cover only WT, and assume exchangeability within a condition. Pre-registration is an
+parameters, 20 epochs, one dataset, one cutoff and three seeds. Conformal ranges assume exchangeability between validation and
+test patients, and rows of one patient under different conditions are not independent. Pre-registration is an
 internal dated log, not a public registry. Predictions were evaluated without post-processing.
 
 % =================================================================================================

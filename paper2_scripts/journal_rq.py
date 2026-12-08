@@ -148,8 +148,8 @@ def main():
     a = ap.parse_args()
     self_check()
     val = pd.concat([pd.read_csv(f) for f in a.val], ignore_index=True)
-    import evaluation.evaluate_v2 as ev
-    trained = [c["id"] for c in ev.DEC005]
+    trained = sorted(c for c in val.condition_id.unique() if c == "clean" or c.startswith("kspace_"))
+    assert len(trained) == 13, trained                              # DEC-005 trained conditions only
     val = val[val.condition_id.isin(trained)]                       # calibrate on trained conditions only
     tests = pd.concat([pd.read_csv(f) for f in a.test], ignore_index=True).drop_duplicates(
         ["model", "seed", "patient_id", "condition_id"])

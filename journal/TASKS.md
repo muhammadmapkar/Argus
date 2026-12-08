@@ -36,12 +36,12 @@ Status key: ✅ done · 🟡 in progress · ⬜ not started · ⛔ blocked.
 
 | # | Task | Owner | GPU | Status | Output to deliver |
 |---|------|-------|-----|--------|-------------------|
-| B0 | Inference of all 15 checkpoints (5 models × 3 seeds) on 37 **validation** patients, 13 trained conditions + DEC-J02 grid | Safwaan | yes | ⬜ | `val_full.csv`, same columns as `raw_metrics_v2.csv`. Unblocks B1–B3. |
+| B0 | Inference of all 15 checkpoints (5 models × 3 seeds) on 37 **validation** patients, 13 trained conditions + DEC-J02 grid | Safwaan | yes | 🟡 val_full.csv ✅ 8 Dec (Claude, Kaggle T4, 1.6 h); stress_val running | `val_full.csv`, same columns as `raw_metrics_v2.csv`. Unblocks B1–B3. |
 | B7 | Same inference on 74 **test** patients for DEC-J02 grid | Safwaan | yes | ⬜ | `stress_grid.csv`. |
 | B6 | Train seeds 3 and 4 for M1 and M4 (4 runs × 20 epochs); rerun stress test | Safwaan | yes | ⬜ | 4 checkpoints; stress CSV rows for seeds 3–4. |
 | B4 | nnU-Net 2D N0 (clean training) | Joshua | yes | ⬜ | Checkpoint + test CSV, all 13 conditions + grid. |
 | B5 | nnU-Net 2D N1 (degraded training, same pipeline) | Joshua | yes | ⬜ | Same as B4. |
-| B1 | Validation-calibrated conformal ranges, WT/TC/ET | Mayank | no | ⛔ B0 | Coverage + width table, coverage-vs-condition figure. |
+| B1 | Validation-calibrated conformal ranges, WT/TC/ET | Mayank | no | ✅ 8 Dec (Claude), `paper2_scripts/journal_rq.py`, in draft | Coverage + width table, coverage-vs-condition figure. |
 | B2 | Label-free quality score (SNR, blur) + quality-conditioned ranges | Mayank | no | ⬜ | Quality score can start now on clean/degraded inputs. Ranges need B0. |
 | B3 | Do-not-trust flag: sens/spec/ROC for >20% WT error | Mayank | no | ⛔ B0 | ROC figure, cutoff fixed on validation. |
 | B8 | Shape descriptors, all seeds + conditions | Mayank | no | ⬜ | Uses saved masks or `morphometrics.py`. |
