@@ -291,8 +291,9 @@ To probe generalisation beyond the training range, the trained checkpoints were 
 unseen conditions derived from the worst one: SNR~2; $r$~0.35; 7~mm slices; a smooth multiplicative bias field of
 $\pm40\%$ (a stand-in for field inhomogeneity, never used in training); and all four combined. This analysis was
 added after the pre-registered tests and is reported as post hoc.
-\planned{A finer grid of unseen conditions (SNR 1.5--2.5; bias field 20--60\%; combined), fixed in the decision
-log before running. Used for RQ2 (coverage under shift).}
+A finer grid of unseen conditions was fixed in the decision log (DEC-J02) before it was run: SNR 1.5, 2 and 2.5 at
+full resolution and 1~mm; bias field 20, 40 and 60\% on otherwise clean scans; and SNR~2, $r$~0.5, 5~mm with a 40\%
+bias field. It was run once on the 74 test patients with all 15 checkpoints.
 
 \subsection{Frequency-Band Decomposition}
 Each degraded, brain-z-scored slice is split with complementary Gaussian filters in the centred Fourier domain,
@@ -405,9 +406,9 @@ A range is only useful if a clinician also knows when the scan is outside what t
 define a large error as a WT volume error above 20\% of the true volume. As a label-free pilot signal we tested the
 number of connected components in the predicted WT mask, flagging a scan above the 90th percentile of clean
 calibration scans.
-\planned{\textbf{Quality-based flag (WP2).} Flag when estimated quality falls outside the calibration range, or the
-quality-conditioned range width passes a cutoff fixed on validation. Report sensitivity, specificity and ROC for
-large errors (RQ3).}
+For RQ3 the flag fires when the quality-conditioned WT range width, relative to the predicted volume, exceeds its
+80th percentile on clean validation scans. This cutoff is fixed on validation and was not changed after the test
+run. We report sensitivity, specificity and AUC for large errors.
 
 \subsection{Implementation Verification and Spectral Analysis}
 \label{sec:spectral}
@@ -581,7 +582,33 @@ relative to the worst trained condition. Under the combined stress, 49 of 74 pat
 17--19 with each augmented model, and mean absolute WT volume error was 32.7~cm$^3$ for M0 against
 19.7--22.1~cm$^3$. M4 $-$ M1 ranged from $-0.006$ to $+0.011$. The only positive difference, $+0.011$ (95\% CI
 0.004--0.018) under the combined stress, stays below that condition's training-noise threshold (0.014).
+On the pre-registered DEC-J02 grid (Table~\ref{tab:grid}) the pattern held. Dice fell in order with SNR for every
+model (M1: 0.807, 0.796, 0.764 at SNR 2.5, 2, 1.5), and M1 exceeded M0 by $+0.20$ to $+0.27$ on every noisy grid
+condition. A bias field alone cost little: M1 lost at most 0.008 Dice even at 60\%, and M0 lost 0.007. M0's false
+tumor rose to 16--22~cm$^3$ under grid noise against 0.3--0.5~cm$^3$ for the augmented models. M4 $-$ M1 ranged from
+$-0.009$ to $0.000$; no grid condition favoured the frequency-band model.
 \planned{Five seeds for M1 and M4 under combined stress (RQ5). nnU-Net (N0, N1) on all unseen conditions.}
+
+\begin{table}[t]
+\caption{DEC-J02 unseen grid (pre-registered, run once): mean 3D Dice, 74 test patients, 3 seeds. Last column: M1
+$-$ M0, 95\% bootstrap CI over patients.}
+\label{tab:grid}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Condition & M0 & M1 & M4 & M5 & M6 & M1 $-$ M0 \\
+\midrule
+SNR 2.5 & 0.612 & 0.807 & 0.799 & 0.795 & 0.805 & $+0.195$ (0.175, 0.216) \\
+SNR 2 & 0.574 & 0.796 & 0.787 & 0.786 & 0.795 & $+0.222$ (0.199, 0.245) \\
+SNR 1.5 & 0.502 & 0.764 & 0.763 & 0.762 & 0.764 & $+0.262$ (0.237, 0.287) \\
+bias 20\% & 0.785 & 0.828 & 0.822 & 0.818 & 0.825 & $+0.043$ (0.035, 0.051) \\
+bias 40\% & 0.784 & 0.827 & 0.821 & 0.817 & 0.823 & $+0.043$ (0.034, 0.052) \\
+bias 60\% & 0.779 & 0.822 & 0.816 & 0.814 & 0.823 & $+0.043$ (0.034, 0.053) \\
+combined & \textbf{0.443} & \textbf{0.711} & \textbf{0.712} & \textbf{0.710} & \textbf{0.716} & $+0.268$ (0.245, 0.293) \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \begin{table}[t]
 \caption{Unseen degradations: mean 3D Dice (74 test patients, 3 seeds). Last column: M1 $-$ M0, 95\% bootstrap CI.}
@@ -733,7 +760,10 @@ RQ2 was not met. On the conference stress set, the lowest unseen-condition WT co
 only from 70.7--74.8\% (pooled) to 73.4--77.0\% (quality-conditioned), well below 88\%, and for M0 it fell from
 66.2\% to 61.3\% (Fig.~\ref{fig:rq2}). Range width barely changed with estimated SNR (Fig.~\ref{fig:rq2}, right):
 across validation patients, volume error depends more on the patient than on scan quality, so a quality term
-explains little of it. Results on the DEC-J02 grid follow when that run finishes.
+explains little of it. On the DEC-J02 grid, pooled WT coverage for the augmented models stayed at 86.9--96.4\%
+except under the combined condition (83.8--88.7\%); quality conditioning raised that to 86.5--91.0\%. M1 is the only
+augmented model with a grid cell below 85\% pooled (83.8\%), and quality conditioning brought it to 86.5\%, still
+below the 88\% target. M0 stayed below 80\% at SNR~1.5 and under the combined condition with either range.
 
 \begin{figure*}[t]
 \centering

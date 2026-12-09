@@ -36,8 +36,8 @@ Status key: ✅ done · 🟡 in progress · ⬜ not started · ⛔ blocked.
 
 | # | Task | Owner | GPU | Status | Output to deliver |
 |---|------|-------|-----|--------|-------------------|
-| B0 | Inference of all 15 checkpoints (5 models × 3 seeds) on 37 **validation** patients, 13 trained conditions + DEC-J02 grid | Safwaan | yes | 🟡 val_full.csv ✅ 8 Dec (Claude, Kaggle T4, 1.6 h); stress_val running | `val_full.csv`, same columns as `raw_metrics_v2.csv`. Unblocks B1–B3. |
-| B7 | Same inference on 74 **test** patients for DEC-J02 grid | Safwaan | yes | ⬜ | `stress_grid.csv`. |
+| B0 | Inference of all 15 checkpoints (5 models × 3 seeds) on 37 **validation** patients, 13 trained conditions + DEC-J02 grid | Safwaan | yes | ✅ 8 Dec (Claude, Kaggle T4): val_full.csv 1.6 h, stress_val.csv 5.1 h | `val_full.csv`, same columns as `raw_metrics_v2.csv`. Unblocks B1–B3. |
+| B7 | Same inference on 74 **test** patients for DEC-J02 grid | Safwaan | yes | ✅ 8 Dec (Claude, Kaggle T4, 4.4 h, run once) | `stress_grid.csv`. |
 | B6 | Train seeds 3 and 4 for M1 and M4 (4 runs × 20 epochs); rerun stress test | Safwaan | yes | ⬜ | 4 checkpoints; stress CSV rows for seeds 3–4. |
 | B4 | nnU-Net 2D N0 (clean training) | Joshua | yes | ⬜ | Checkpoint + test CSV, all 13 conditions + grid. |
 | B5 | nnU-Net 2D N1 (degraded training, same pipeline) | Joshua | yes | ⬜ | Same as B4. |
