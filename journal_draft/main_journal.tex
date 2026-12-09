@@ -827,12 +827,20 @@ baseline trained on the same degraded data.
 
 \subsection{From Accuracy to Trust}
 Three-seed agreement shows that the augmented models' volumes are both accurate and stable, while M0's reliability
-depends on the seed. Calibrated ranges add a per-patient statement of trust. For models trained on degraded data,
-pooled ranges held their 90\% target even on scans noisier than any calibration scan. For the clean-trained model,
-ranges failed exactly where the model failed. This suggests an order of priority for low-field deployment: first
-match training data to the scanner, then attach calibrated ranges, then add a flag for scans outside the calibration
-range. Our pilot flag shows that simple mask statistics are not enough for the last step.
-\planned{Discuss quality-conditioned ranges, flag performance, and nnU-Net once results exist.}
+depends on the seed. Calibrated ranges add a per-patient statement of trust, but with validation calibration
+the statement is coarse. For the augmented models, WT ranges met their target at every trained condition, yet were
+about as wide as the median tumor. They held on the milder unseen grid but not on the harshest stress conditions,
+and they failed for TC and ET. For the clean-trained model, ranges failed exactly where the model failed.
+
+Our two attempts to make trust follow the scan both failed, and for the same reason. A label-free quality estimate
+recovered the true SNR closely, yet scaling ranges by it barely changed coverage (RQ2), and a flag built on it
+barely beat chance (RQ3, AUC 0.52--0.62). Across patients, large volume errors were common even on clean scans
+(14--17\% above 20\% WT error) and were not confined to small tumors. Most of the error is therefore patient-driven
+rather than scan-driven, and a scan-level signal cannot see it. A useful flag will need a patient-level signal, such
+as disagreement between seeds or test-time augmentations, or a learned error predictor. This suggests an order of
+priority for low-field deployment: first match training data to the scanner, then attach calibrated ranges, and only
+then add a flag, built on the prediction rather than on the image.
+\planned{nnU-Net (RQ4) and five-seed M1 vs M4 (RQ5) once results exist.}
 
 \subsection{Clinical Reading}
 Part of M0's failure, tumor drawn outside the brain, would be removed by brain masking; the rest would not. Augmented
@@ -852,11 +860,13 @@ internal dated log, not a public registry. Predictions were evaluated without po
 \section{Conclusion}
 Under simulated low-field degradation, training on degraded scans made a U-Net far more robust, kept tumor volumes
 about as reliable as on clean scans over three seeds, and held on harsher unseen degradations. Frequency-band
-decomposition added nothing measurable. Calibrated 90\% volume ranges kept their coverage for augmented models even
-when scans were noisier than any calibration scan, but failed for the clean-trained model. For segmentation on
-low-field scanners, effort is better spent on realistic degradation during training and on calibrated uncertainty
-than on frequency-specific architectures.
-\planned{Update with RQ1--RQ5 outcomes.}
+decomposition added nothing measurable, also on a pre-registered grid of unseen degradations. Validation-calibrated
+90\% whole-tumor ranges met their coverage target for augmented models at every trained condition (RQ1) but were
+wide, missed the target for TC and ET, and lost coverage on the harshest unseen scans. Scaling ranges by a label-free
+scan-quality estimate (RQ2) and flagging scans by it (RQ3) did not work, because most large volume errors come from
+the patient, not the scan. For segmentation on low-field scanners, effort is better spent on realistic degradation
+during training and on calibrated uncertainty than on frequency-specific architectures.
+\planned{Add RQ4 (nnU-Net) and RQ5 (five seeds).}
 
 \section*{Compliance with Ethical Standards}
 This is a retrospective study of the public, de-identified BraTS 2020
