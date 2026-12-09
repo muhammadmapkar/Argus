@@ -1,0 +1,2710 @@
+{
+    "foreground_mean": {
+        "Dice": 0.8084025724017146,
+        "FN": 7671.648648648649,
+        "FP": 3707.95045045045,
+        "IoU": 0.7084249490499684,
+        "TN": 5659335.788288288,
+        "TP": 43204.61261261261,
+        "n_pred": 46912.56306306307,
+        "n_ref": 50876.261261261265
+    },
+    "mean": {
+        "(1, 2, 3)": {
+            "Dice": 0.863485105545302,
+            "FN": 13211.864864864865,
+            "FP": 5045.054054054054,
+            "IoU": 0.7776926050868933,
+            "TN": 5616623.162162162,
+            "TP": 79039.91891891892,
+            "n_pred": 84084.97297297297,
+            "n_ref": 92251.78378378379
+        },
+        "(1, 3)": {
+            "Dice": 0.8332493767087401,
+            "FN": 5954.824324324324,
+            "FP": 3267.3513513513512,
+            "IoU": 0.7403789709190959,
+            "TN": 5669423.405405405,
+            "TP": 35274.41891891892,
+            "n_pred": 38541.77027027027,
+            "n_ref": 41229.24324324324
+        },
+        "(3,)": {
+            "Dice": 0.7284732349511018,
+            "FN": 3848.2567567567567,
+            "FP": 2811.445945945946,
+            "IoU": 0.6072032711439163,
+            "TN": 5691960.797297297,
+            "TP": 15299.5,
+            "n_pred": 18110.945945945947,
+            "n_ref": 19147.756756756757
+        }
+    },
+    "metric_per_case": [
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8502129673450071,
+                    "FN": 6900,
+                    "FP": 1962,
+                    "IoU": 0.7394525622556082,
+                    "TN": 5679907,
+                    "TP": 25151,
+                    "n_pred": 27113,
+                    "n_ref": 32051
+                },
+                "(1, 3)": {
+                    "Dice": 0.8899764589270227,
+                    "FN": 1097,
+                    "FP": 679,
+                    "IoU": 0.801763589686349,
+                    "TN": 5704961,
+                    "TP": 7183,
+                    "n_pred": 7862,
+                    "n_ref": 8280
+                },
+                "(3,)": {
+                    "Dice": 0.7641599444878133,
+                    "FN": 1568,
+                    "FP": 1151,
+                    "IoU": 0.6183323975294778,
+                    "TN": 5706796,
+                    "TP": 4405,
+                    "n_pred": 5556,
+                    "n_ref": 5973
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_012_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_012_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8567012585559726,
+                    "FN": 6831,
+                    "FP": 1606,
+                    "IoU": 0.7493240633449209,
+                    "TN": 5680263,
+                    "TP": 25220,
+                    "n_pred": 26826,
+                    "n_ref": 32051
+                },
+                "(1, 3)": {
+                    "Dice": 0.9073971250539824,
+                    "FN": 926,
+                    "FP": 575,
+                    "IoU": 0.8304912478825522,
+                    "TN": 5705065,
+                    "TP": 7354,
+                    "n_pred": 7929,
+                    "n_ref": 8280
+                },
+                "(3,)": {
+                    "Dice": 0.796186549858284,
+                    "FN": 1338,
+                    "FP": 1035,
+                    "IoU": 0.6613869863013698,
+                    "TN": 5706912,
+                    "TP": 4635,
+                    "n_pred": 5670,
+                    "n_ref": 5973
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_012_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_012_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8777248187219047,
+                    "FN": 7483,
+                    "FP": 3343,
+                    "IoU": 0.7820941185942595,
+                    "TN": 5664238,
+                    "TP": 38856,
+                    "n_pred": 42199,
+                    "n_ref": 46339
+                },
+                "(1, 3)": {
+                    "Dice": 0.9044041727489586,
+                    "FN": 1834,
+                    "FP": 851,
+                    "IoU": 0.8254907058364748,
+                    "TN": 5698534,
+                    "TP": 12701,
+                    "n_pred": 13552,
+                    "n_ref": 14535
+                },
+                "(3,)": {
+                    "Dice": 0.5983756877128635,
+                    "FN": 1755,
+                    "FP": 1311,
+                    "IoU": 0.4269158878504673,
+                    "TN": 5708570,
+                    "TP": 2284,
+                    "n_pred": 3595,
+                    "n_ref": 4039
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_013_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_013_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8838053905893102,
+                    "FN": 7646,
+                    "FP": 2528,
+                    "IoU": 0.7918022387296131,
+                    "TN": 5665053,
+                    "TP": 38693,
+                    "n_pred": 41221,
+                    "n_ref": 46339
+                },
+                "(1, 3)": {
+                    "Dice": 0.922690833042872,
+                    "FN": 1299,
+                    "FP": 919,
+                    "IoU": 0.8564772874336741,
+                    "TN": 5698466,
+                    "TP": 13236,
+                    "n_pred": 14155,
+                    "n_ref": 14535
+                },
+                "(3,)": {
+                    "Dice": 0.7069254732806135,
+                    "FN": 1089,
+                    "FP": 1357,
+                    "IoU": 0.5467012601927353,
+                    "TN": 5708524,
+                    "TP": 2950,
+                    "n_pred": 4307,
+                    "n_ref": 4039
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_013_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_013_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8890257117525368,
+                    "FN": 31283,
+                    "FP": 4765,
+                    "IoU": 0.8002216803369541,
+                    "TN": 5533480,
+                    "TP": 144392,
+                    "n_pred": 149157,
+                    "n_ref": 175675
+                },
+                "(1, 3)": {
+                    "Dice": 0.8411325626316454,
+                    "FN": 32053,
+                    "FP": 681,
+                    "IoU": 0.7258229332439903,
+                    "TN": 5594530,
+                    "TP": 86656,
+                    "n_pred": 87337,
+                    "n_ref": 118709
+                },
+                "(3,)": {
+                    "Dice": 0.6770429316570817,
+                    "FN": 7161,
+                    "FP": 12157,
+                    "IoU": 0.5117648545505092,
+                    "TN": 5674353,
+                    "TP": 20249,
+                    "n_pred": 32406,
+                    "n_ref": 27410
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_020_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_020_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8821653982812631,
+                    "FN": 33039,
+                    "FP": 5066,
+                    "IoU": 0.7891734581528265,
+                    "TN": 5533179,
+                    "TP": 142636,
+                    "n_pred": 147702,
+                    "n_ref": 175675
+                },
+                "(1, 3)": {
+                    "Dice": 0.7872779591048206,
+                    "FN": 41281,
+                    "FP": 561,
+                    "IoU": 0.6491825270394902,
+                    "TN": 5594650,
+                    "TP": 77428,
+                    "n_pred": 77989,
+                    "n_ref": 118709
+                },
+                "(3,)": {
+                    "Dice": 0.5978527379448696,
+                    "FN": 11317,
+                    "FP": 10333,
+                    "IoU": 0.4263837002887953,
+                    "TN": 5676177,
+                    "TP": 16093,
+                    "n_pred": 26426,
+                    "n_ref": 27410
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_020_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_020_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9205899596197804,
+                    "FN": 3561,
+                    "FP": 8494,
+                    "IoU": 0.8528639953131293,
+                    "TN": 5631989,
+                    "TP": 69876,
+                    "n_pred": 78370,
+                    "n_ref": 73437
+                },
+                "(1, 3)": {
+                    "Dice": 0.9655923981659911,
+                    "FN": 581,
+                    "FP": 2008,
+                    "IoU": 0.9334738032222422,
+                    "TN": 5675003,
+                    "TP": 36328,
+                    "n_pred": 38336,
+                    "n_ref": 36909
+                },
+                "(3,)": {
+                    "Dice": 0.8899130965932754,
+                    "FN": 1407,
+                    "FP": 2558,
+                    "IoU": 0.8016607473363013,
+                    "TN": 5693929,
+                    "TP": 16026,
+                    "n_pred": 18584,
+                    "n_ref": 17433
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_025_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_025_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9205213828897364,
+                    "FN": 3557,
+                    "FP": 8510,
+                    "IoU": 0.852746287234432,
+                    "TN": 5631973,
+                    "TP": 69880,
+                    "n_pred": 78390,
+                    "n_ref": 73437
+                },
+                "(1, 3)": {
+                    "Dice": 0.966388006538988,
+                    "FN": 553,
+                    "FP": 1976,
+                    "IoU": 0.934962067635335,
+                    "TN": 5675035,
+                    "TP": 36356,
+                    "n_pred": 38332,
+                    "n_ref": 36909
+                },
+                "(3,)": {
+                    "Dice": 0.8926654243039523,
+                    "FN": 1386,
+                    "FP": 2473,
+                    "IoU": 0.806138852607254,
+                    "TN": 5694014,
+                    "TP": 16047,
+                    "n_pred": 18520,
+                    "n_ref": 17433
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_025_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_025_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8289523769243783,
+                    "FN": 21510,
+                    "FP": 10844,
+                    "IoU": 0.7078724729804159,
+                    "TN": 5603167,
+                    "TP": 78399,
+                    "n_pred": 89243,
+                    "n_ref": 99909
+                },
+                "(1, 3)": {
+                    "Dice": 0.8319419734501163,
+                    "FN": 1818,
+                    "FP": 638,
+                    "IoU": 0.7122437024018746,
+                    "TN": 5705385,
+                    "TP": 6079,
+                    "n_pred": 6717,
+                    "n_ref": 7897
+                },
+                "(3,)": {
+                    "Dice": 0.8032441200324412,
+                    "FN": 1197,
+                    "FP": 1229,
+                    "IoU": 0.6711846028734074,
+                    "TN": 5706542,
+                    "TP": 4952,
+                    "n_pred": 6181,
+                    "n_ref": 6149
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_030_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_030_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8367631082093094,
+                    "FN": 20578,
+                    "FP": 10374,
+                    "IoU": 0.7193402428298106,
+                    "TN": 5603637,
+                    "TP": 79331,
+                    "n_pred": 89705,
+                    "n_ref": 99909
+                },
+                "(1, 3)": {
+                    "Dice": 0.8301531846277882,
+                    "FN": 1719,
+                    "FP": 809,
+                    "IoU": 0.7096255456007351,
+                    "TN": 5705214,
+                    "TP": 6178,
+                    "n_pred": 6987,
+                    "n_ref": 7897
+                },
+                "(3,)": {
+                    "Dice": 0.7944044764188649,
+                    "FN": 1180,
+                    "FP": 1392,
+                    "IoU": 0.6589311762365734,
+                    "TN": 5706379,
+                    "TP": 4969,
+                    "n_pred": 6361,
+                    "n_ref": 6149
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_030_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_030_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9456493767177576,
+                    "FN": 5338,
+                    "FP": 5222,
+                    "IoU": 0.8969021839944545,
+                    "TN": 5611493,
+                    "TP": 91867,
+                    "n_pred": 97089,
+                    "n_ref": 97205
+                },
+                "(1, 3)": {
+                    "Dice": 0.9580781747559226,
+                    "FN": 1908,
+                    "FP": 2884,
+                    "IoU": 0.9195298068849707,
+                    "TN": 5654370,
+                    "TP": 54758,
+                    "n_pred": 57642,
+                    "n_ref": 56666
+                },
+                "(3,)": {
+                    "Dice": 0.8955467162962693,
+                    "FN": 3297,
+                    "FP": 5290,
+                    "IoU": 0.8108506982686462,
+                    "TN": 5668522,
+                    "TP": 36811,
+                    "n_pred": 42101,
+                    "n_ref": 40108
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_045_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_045_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9407850829151488,
+                    "FN": 4874,
+                    "FP": 6749,
+                    "IoU": 0.888190930603921,
+                    "TN": 5609966,
+                    "TP": 92331,
+                    "n_pred": 99080,
+                    "n_ref": 97205
+                },
+                "(1, 3)": {
+                    "Dice": 0.9433540630900619,
+                    "FN": 2209,
+                    "FP": 4331,
+                    "IoU": 0.8927816122104366,
+                    "TN": 5652923,
+                    "TP": 54457,
+                    "n_pred": 58788,
+                    "n_ref": 56666
+                },
+                "(3,)": {
+                    "Dice": 0.8499565533923581,
+                    "FN": 3916,
+                    "FP": 8862,
+                    "IoU": 0.7390647335103124,
+                    "TN": 5664950,
+                    "TP": 36192,
+                    "n_pred": 45054,
+                    "n_ref": 40108
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_045_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_045_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.340016146393972,
+                    "FN": 28761,
+                    "FP": 669,
+                    "IoU": 0.2048309961903218,
+                    "TN": 5676909,
+                    "TP": 7581,
+                    "n_pred": 8250,
+                    "n_ref": 36342
+                },
+                "(1, 3)": {
+                    "Dice": 0.6661016949152543,
+                    "FN": 734,
+                    "FP": 54,
+                    "IoU": 0.4993646759847522,
+                    "TN": 5712346,
+                    "TP": 786,
+                    "n_pred": 840,
+                    "n_ref": 1520
+                },
+                "(3,)": {
+                    "Dice": 0.5404319437468609,
+                    "FN": 819,
+                    "FP": 96,
+                    "IoU": 0.37026841018582246,
+                    "TN": 5712467,
+                    "TP": 538,
+                    "n_pred": 634,
+                    "n_ref": 1357
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_046_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_046_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.29858418045388835,
+                    "FN": 29836,
+                    "FP": 731,
+                    "IoU": 0.17549159765867342,
+                    "TN": 5676847,
+                    "TP": 6506,
+                    "n_pred": 7237,
+                    "n_ref": 36342
+                },
+                "(1, 3)": {
+                    "Dice": 0.5217006200177148,
+                    "FN": 931,
+                    "FP": 149,
+                    "IoU": 0.3529059316956261,
+                    "TN": 5712251,
+                    "TP": 589,
+                    "n_pred": 738,
+                    "n_ref": 1520
+                },
+                "(3,)": {
+                    "Dice": 0.3969151670951157,
+                    "FN": 971,
+                    "FP": 202,
+                    "IoU": 0.24759461193072482,
+                    "TN": 5712361,
+                    "TP": 386,
+                    "n_pred": 588,
+                    "n_ref": 1357
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_046_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_046_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8899891867281315,
+                    "FN": 23216,
+                    "FP": 3846,
+                    "IoU": 0.8017842493847416,
+                    "TN": 5577392,
+                    "TP": 109466,
+                    "n_pred": 113312,
+                    "n_ref": 132682
+                },
+                "(1, 3)": {
+                    "Dice": 0.9470112876321883,
+                    "FN": 3769,
+                    "FP": 2775,
+                    "IoU": 0.8993555928084772,
+                    "TN": 5648899,
+                    "TP": 58477,
+                    "n_pred": 61252,
+                    "n_ref": 62246
+                },
+                "(3,)": {
+                    "Dice": 0.8568681025140048,
+                    "FN": 3933,
+                    "FP": 5444,
+                    "IoU": 0.7495793830952063,
+                    "TN": 5676475,
+                    "TP": 28068,
+                    "n_pred": 33512,
+                    "n_ref": 32001
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_047_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_047_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8882839078181443,
+                    "FN": 22887,
+                    "FP": 4730,
+                    "IoU": 0.7990204640060548,
+                    "TN": 5576508,
+                    "TP": 109795,
+                    "n_pred": 114525,
+                    "n_ref": 132682
+                },
+                "(1, 3)": {
+                    "Dice": 0.9347550827008991,
+                    "FN": 3556,
+                    "FP": 4637,
+                    "IoU": 0.8775025043733086,
+                    "TN": 5647037,
+                    "TP": 58690,
+                    "n_pred": 63327,
+                    "n_ref": 62246
+                },
+                "(3,)": {
+                    "Dice": 0.7994828016867718,
+                    "FN": 4795,
+                    "FP": 8852,
+                    "IoU": 0.6659486451423396,
+                    "TN": 5673067,
+                    "TP": 27206,
+                    "n_pred": 36058,
+                    "n_ref": 32001
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_047_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_047_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.901187246268607,
+                    "FN": 12980,
+                    "FP": 1843,
+                    "IoU": 0.8201463290340585,
+                    "TN": 5631503,
+                    "TP": 67594,
+                    "n_pred": 69437,
+                    "n_ref": 80574
+                },
+                "(1, 3)": {
+                    "Dice": 0.9387099387099387,
+                    "FN": 2879,
+                    "FP": 1661,
+                    "IoU": 0.8844989442084107,
+                    "TN": 5674613,
+                    "TP": 34767,
+                    "n_pred": 36428,
+                    "n_ref": 37646
+                },
+                "(3,)": {
+                    "Dice": 0.889011632772617,
+                    "FN": 4438,
+                    "FP": 2193,
+                    "IoU": 0.8001988670603832,
+                    "TN": 5680732,
+                    "TP": 26557,
+                    "n_pred": 28750,
+                    "n_ref": 30995
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_054_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_054_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.907315326783086,
+                    "FN": 12147,
+                    "FP": 1833,
+                    "IoU": 0.8303542174815246,
+                    "TN": 5631513,
+                    "TP": 68427,
+                    "n_pred": 70260,
+                    "n_ref": 80574
+                },
+                "(1, 3)": {
+                    "Dice": 0.9430259095180561,
+                    "FN": 2523,
+                    "FP": 1721,
+                    "IoU": 0.8921939695684202,
+                    "TN": 5674553,
+                    "TP": 35123,
+                    "n_pred": 36844,
+                    "n_ref": 37646
+                },
+                "(3,)": {
+                    "Dice": 0.8997678275290215,
+                    "FN": 3867,
+                    "FP": 2177,
+                    "IoU": 0.8177981430121789,
+                    "TN": 5680748,
+                    "TP": 27128,
+                    "n_pred": 29305,
+                    "n_ref": 30995
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_054_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_054_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8158211656262002,
+                    "FN": 14127,
+                    "FP": 14166,
+                    "IoU": 0.6889340882854159,
+                    "TN": 5622965,
+                    "TP": 62662,
+                    "n_pred": 76828,
+                    "n_ref": 76789
+                },
+                "(1, 3)": {
+                    "Dice": 0.5976662499255819,
+                    "FN": 18373,
+                    "FP": 8659,
+                    "IoU": 0.42619401400976437,
+                    "TN": 5666810,
+                    "TP": 20078,
+                    "n_pred": 28737,
+                    "n_ref": 38451
+                },
+                "(3,)": {
+                    "Dice": 0.5458047376577374,
+                    "FN": 10169,
+                    "FP": 10347,
+                    "IoU": 0.37533112078677344,
+                    "TN": 5681077,
+                    "TP": 12327,
+                    "n_pred": 22674,
+                    "n_ref": 22496
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_074_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_074_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8343825764521321,
+                    "FN": 15358,
+                    "FP": 9029,
+                    "IoU": 0.715828847095015,
+                    "TN": 5628102,
+                    "TP": 61431,
+                    "n_pred": 70460,
+                    "n_ref": 76789
+                },
+                "(1, 3)": {
+                    "Dice": 0.6066936892192832,
+                    "FN": 19517,
+                    "FP": 5032,
+                    "IoU": 0.43543453763539774,
+                    "TN": 5670437,
+                    "TP": 18934,
+                    "n_pred": 23966,
+                    "n_ref": 38451
+                },
+                "(3,)": {
+                    "Dice": 0.5792182568584608,
+                    "FN": 10567,
+                    "FP": 6765,
+                    "IoU": 0.40767574587334676,
+                    "TN": 5684659,
+                    "TP": 11929,
+                    "n_pred": 18694,
+                    "n_ref": 22496
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_074_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_074_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.5025062656641605,
+                    "FN": 10148,
+                    "FP": 968,
+                    "IoU": 0.33556485355648535,
+                    "TN": 5697190,
+                    "TP": 5614,
+                    "n_pred": 6582,
+                    "n_ref": 15762
+                },
+                "(1, 3)": {
+                    "Dice": 0.6951267056530215,
+                    "FN": 1089,
+                    "FP": 475,
+                    "IoU": 0.5327158649536898,
+                    "TN": 5710573,
+                    "TP": 1783,
+                    "n_pred": 2258,
+                    "n_ref": 2872
+                },
+                "(3,)": {
+                    "Dice": 0.6769044251363912,
+                    "FN": 1111,
+                    "FP": 488,
+                    "IoU": 0.5116065974343311,
+                    "TN": 5710646,
+                    "TP": 1675,
+                    "n_pred": 2163,
+                    "n_ref": 2786
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_110_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_110_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.5286125607342091,
+                    "FN": 9887,
+                    "FP": 591,
+                    "IoU": 0.3592612976212316,
+                    "TN": 5697567,
+                    "TP": 5875,
+                    "n_pred": 6466,
+                    "n_ref": 15762
+                },
+                "(1, 3)": {
+                    "Dice": 0.7394521095780844,
+                    "FN": 1023,
+                    "FP": 280,
+                    "IoU": 0.5866116751269036,
+                    "TN": 5710768,
+                    "TP": 1849,
+                    "n_pred": 2129,
+                    "n_ref": 2872
+                },
+                "(3,)": {
+                    "Dice": 0.7359271523178808,
+                    "FN": 1008,
+                    "FP": 268,
+                    "IoU": 0.5821872953503602,
+                    "TN": 5710866,
+                    "TP": 1778,
+                    "n_pred": 2046,
+                    "n_ref": 2786
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_110_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_110_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9396380148312685,
+                    "FN": 7701,
+                    "FP": 4582,
+                    "IoU": 0.8861483417681627,
+                    "TN": 5606034,
+                    "TP": 95603,
+                    "n_pred": 100185,
+                    "n_ref": 103304
+                },
+                "(1, 3)": {
+                    "Dice": 0.954248366013072,
+                    "FN": 1148,
+                    "FP": 3724,
+                    "IoU": 0.9125,
+                    "TN": 5658240,
+                    "TP": 50808,
+                    "n_pred": 54532,
+                    "n_ref": 51956
+                },
+                "(3,)": {
+                    "Dice": 0.8353206829616131,
+                    "FN": 3058,
+                    "FP": 5256,
+                    "IoU": 0.7172108843537415,
+                    "TN": 5684520,
+                    "TP": 21086,
+                    "n_pred": 26342,
+                    "n_ref": 24144
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_114_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_114_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9305764472427056,
+                    "FN": 8341,
+                    "FP": 5828,
+                    "IoU": 0.8701664039878313,
+                    "TN": 5604788,
+                    "TP": 94963,
+                    "n_pred": 100791,
+                    "n_ref": 103304
+                },
+                "(1, 3)": {
+                    "Dice": 0.9442811966529538,
+                    "FN": 1343,
+                    "FP": 4630,
+                    "IoU": 0.8944438553705863,
+                    "TN": 5657334,
+                    "TP": 50613,
+                    "n_pred": 55243,
+                    "n_ref": 51956
+                },
+                "(3,)": {
+                    "Dice": 0.8016686945941248,
+                    "FN": 3390,
+                    "FP": 6879,
+                    "IoU": 0.6689875253843922,
+                    "TN": 5682897,
+                    "TP": 20754,
+                    "n_pred": 27633,
+                    "n_ref": 24144
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_114_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_114_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8301137097816256,
+                    "FN": 6493,
+                    "FP": 4025,
+                    "IoU": 0.7095678586221179,
+                    "TN": 5677705,
+                    "TP": 25697,
+                    "n_pred": 29722,
+                    "n_ref": 32190
+                },
+                "(1, 3)": {
+                    "Dice": 0.9258519616053598,
+                    "FN": 559,
+                    "FP": 592,
+                    "IoU": 0.8619407460717284,
+                    "TN": 5705583,
+                    "TP": 7186,
+                    "n_pred": 7778,
+                    "n_ref": 7745
+                },
+                "(3,)": {
+                    "Dice": 0.7448453608247423,
+                    "FN": 1287,
+                    "FP": 891,
+                    "IoU": 0.5934291581108829,
+                    "TN": 5708563,
+                    "TP": 3179,
+                    "n_pred": 4070,
+                    "n_ref": 4466
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_119_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_119_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8459122082791968,
+                    "FN": 6473,
+                    "FP": 2896,
+                    "IoU": 0.732970415550362,
+                    "TN": 5678834,
+                    "TP": 25717,
+                    "n_pred": 28613,
+                    "n_ref": 32190
+                },
+                "(1, 3)": {
+                    "Dice": 0.9553194213288951,
+                    "FN": 283,
+                    "FP": 415,
+                    "IoU": 0.9144607843137255,
+                    "TN": 5705760,
+                    "TP": 7462,
+                    "n_pred": 7877,
+                    "n_ref": 7745
+                },
+                "(3,)": {
+                    "Dice": 0.8722293141464547,
+                    "FN": 708,
+                    "FP": 393,
+                    "IoU": 0.7734101667009673,
+                    "TN": 5709061,
+                    "TP": 3758,
+                    "n_pred": 4151,
+                    "n_ref": 4466
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_119_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_119_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8611886012924185,
+                    "FN": 12309,
+                    "FP": 3415,
+                    "IoU": 0.7562170542635659,
+                    "TN": 5649420,
+                    "TP": 48776,
+                    "n_pred": 52191,
+                    "n_ref": 61085
+                },
+                "(1, 3)": {
+                    "Dice": 0.8340392259073435,
+                    "FN": 6991,
+                    "FP": 650,
+                    "IoU": 0.7153235721470884,
+                    "TN": 5687079,
+                    "TP": 19200,
+                    "n_pred": 19850,
+                    "n_ref": 26191
+                },
+                "(3,)": {
+                    "Dice": 0.8021224738499035,
+                    "FN": 5880,
+                    "FP": 1914,
+                    "IoU": 0.6696197702513671,
+                    "TN": 5690329,
+                    "TP": 15797,
+                    "n_pred": 17711,
+                    "n_ref": 21677
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_136_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_136_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8184046072785198,
+                    "FN": 14332,
+                    "FP": 6416,
+                    "IoU": 0.6926267758996163,
+                    "TN": 5646419,
+                    "TP": 46753,
+                    "n_pred": 53169,
+                    "n_ref": 61085
+                },
+                "(1, 3)": {
+                    "Dice": 0.7991306385970893,
+                    "FN": 7439,
+                    "FP": 1988,
+                    "IoU": 0.6654600943965364,
+                    "TN": 5685741,
+                    "TP": 18752,
+                    "n_pred": 20740,
+                    "n_ref": 26191
+                },
+                "(3,)": {
+                    "Dice": 0.7568026385992143,
+                    "FN": 6074,
+                    "FP": 3954,
+                    "IoU": 0.6087550232140767,
+                    "TN": 5688289,
+                    "TP": 15603,
+                    "n_pred": 19557,
+                    "n_ref": 21677
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_136_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_136_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9239279298507728,
+                    "FN": 4816,
+                    "FP": 8015,
+                    "IoU": 0.8586115702479339,
+                    "TN": 5623170,
+                    "TP": 77919,
+                    "n_pred": 85934,
+                    "n_ref": 82735
+                },
+                "(1, 3)": {
+                    "Dice": 0.9171817058096415,
+                    "FN": 2484,
+                    "FP": 2876,
+                    "IoU": 0.8470319634703196,
+                    "TN": 5678880,
+                    "TP": 29680,
+                    "n_pred": 32556,
+                    "n_ref": 32164
+                },
+                "(3,)": {
+                    "Dice": 0.8117961949313979,
+                    "FN": 3604,
+                    "FP": 4201,
+                    "IoU": 0.6832129231268772,
+                    "TN": 5689282,
+                    "TP": 16833,
+                    "n_pred": 21034,
+                    "n_ref": 20437
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_145_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_145_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.921853944537696,
+                    "FN": 4748,
+                    "FP": 8474,
+                    "IoU": 0.85503623545922,
+                    "TN": 5622711,
+                    "TP": 77987,
+                    "n_pred": 86461,
+                    "n_ref": 82735
+                },
+                "(1, 3)": {
+                    "Dice": 0.9132221115537849,
+                    "FN": 2824,
+                    "FP": 2752,
+                    "IoU": 0.8403024401420552,
+                    "TN": 5679004,
+                    "TP": 29340,
+                    "n_pred": 32092,
+                    "n_ref": 32164
+                },
+                "(3,)": {
+                    "Dice": 0.8037060765856784,
+                    "FN": 4129,
+                    "FP": 3837,
+                    "IoU": 0.6718299415011947,
+                    "TN": 5689646,
+                    "TP": 16308,
+                    "n_pred": 20145,
+                    "n_ref": 20437
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_145_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_145_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9361308691342036,
+                    "FN": 9235,
+                    "FP": 9900,
+                    "IoU": 0.879930474505227,
+                    "TN": 5554554,
+                    "TP": 140231,
+                    "n_pred": 150131,
+                    "n_ref": 149466
+                },
+                "(1, 3)": {
+                    "Dice": 0.948194383961549,
+                    "FN": 4599,
+                    "FP": 1825,
+                    "IoU": 0.9014920337969423,
+                    "TN": 5648707,
+                    "TP": 58789,
+                    "n_pred": 60614,
+                    "n_ref": 63388
+                },
+                "(3,)": {
+                    "Dice": 0.8838930147454526,
+                    "FN": 5254,
+                    "FP": 3376,
+                    "IoU": 0.791942910870561,
+                    "TN": 5672441,
+                    "TP": 32849,
+                    "n_pred": 36225,
+                    "n_ref": 38103
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_151_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_151_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.946994874105785,
+                    "FN": 6564,
+                    "FP": 9433,
+                    "IoU": 0.8993259869476837,
+                    "TN": 5555021,
+                    "TP": 142902,
+                    "n_pred": 152335,
+                    "n_ref": 149466
+                },
+                "(1, 3)": {
+                    "Dice": 0.957701964496282,
+                    "FN": 3693,
+                    "FP": 1580,
+                    "IoU": 0.9188369658909001,
+                    "TN": 5648952,
+                    "TP": 59695,
+                    "n_pred": 61275,
+                    "n_ref": 63388
+                },
+                "(3,)": {
+                    "Dice": 0.9137552245204158,
+                    "FN": 3998,
+                    "FP": 2440,
+                    "IoU": 0.8412056335248995,
+                    "TN": 5673377,
+                    "TP": 34105,
+                    "n_pred": 36545,
+                    "n_ref": 38103
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_151_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_151_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.7908823529411765,
+                    "FN": 8300,
+                    "FP": 232,
+                    "IoU": 0.6540987594259304,
+                    "TN": 5689254,
+                    "TP": 16134,
+                    "n_pred": 16366,
+                    "n_ref": 24434
+                },
+                "(1, 3)": {
+                    "Dice": 0.8436931079323797,
+                    "FN": 2223,
+                    "FP": 181,
+                    "IoU": 0.7296446243814665,
+                    "TN": 5705028,
+                    "TP": 6488,
+                    "n_pred": 6669,
+                    "n_ref": 8711
+                },
+                "(3,)": {
+                    "Dice": 0.7070912793927051,
+                    "FN": 543,
+                    "FP": 2621,
+                    "IoU": 0.5468996133466991,
+                    "TN": 5706937,
+                    "TP": 3819,
+                    "n_pred": 6440,
+                    "n_ref": 4362
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_159_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_159_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.7070953667151465,
+                    "FN": 10821,
+                    "FP": 457,
+                    "IoU": 0.5469045036358523,
+                    "TN": 5689029,
+                    "TP": 13613,
+                    "n_pred": 14070,
+                    "n_ref": 24434
+                },
+                "(1, 3)": {
+                    "Dice": 0.2944369063772049,
+                    "FN": 7192,
+                    "FP": 88,
+                    "IoU": 0.1726332537788385,
+                    "TN": 5705121,
+                    "TP": 1519,
+                    "n_pred": 1607,
+                    "n_ref": 8711
+                },
+                "(3,)": {
+                    "Dice": 0.3126823408271838,
+                    "FN": 3451,
+                    "FP": 554,
+                    "IoU": 0.185313262815297,
+                    "TN": 5709004,
+                    "TP": 911,
+                    "n_pred": 1465,
+                    "n_ref": 4362
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_159_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_159_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9094917702512639,
+                    "FN": 20145,
+                    "FP": 1284,
+                    "IoU": 0.8340072504182934,
+                    "TN": 5584824,
+                    "TP": 107667,
+                    "n_pred": 108951,
+                    "n_ref": 127812
+                },
+                "(1, 3)": {
+                    "Dice": 0.8718554245802229,
+                    "FN": 16668,
+                    "FP": 2541,
+                    "IoU": 0.7728224232747916,
+                    "TN": 5629365,
+                    "TP": 65346,
+                    "n_pred": 67887,
+                    "n_ref": 82014
+                },
+                "(3,)": {
+                    "Dice": 0.5760329375558836,
+                    "FN": 19553,
+                    "FP": 836,
+                    "IoU": 0.4045268691588785,
+                    "TN": 5679680,
+                    "TP": 13851,
+                    "n_pred": 14687,
+                    "n_ref": 33404
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_160_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_160_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9038022943118766,
+                    "FN": 21608,
+                    "FP": 1000,
+                    "IoU": 0.8244884017017048,
+                    "TN": 5585108,
+                    "TP": 106204,
+                    "n_pred": 107204,
+                    "n_ref": 127812
+                },
+                "(1, 3)": {
+                    "Dice": 0.8813816088471443,
+                    "FN": 15107,
+                    "FP": 2902,
+                    "IoU": 0.787919826652221,
+                    "TN": 5629004,
+                    "TP": 66907,
+                    "n_pred": 69809,
+                    "n_ref": 82014
+                },
+                "(3,)": {
+                    "Dice": 0.6384160615799707,
+                    "FN": 17314,
+                    "FP": 912,
+                    "IoU": 0.4688774915491316,
+                    "TN": 5679604,
+                    "TP": 16090,
+                    "n_pred": 17002,
+                    "n_ref": 33404
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_160_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_160_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9176914416061063,
+                    "FN": 4042,
+                    "FP": 7216,
+                    "IoU": 0.8479018617093139,
+                    "TN": 5639902,
+                    "TP": 62760,
+                    "n_pred": 69976,
+                    "n_ref": 66802
+                },
+                "(1, 3)": {
+                    "Dice": 0.8985979450209731,
+                    "FN": 1658,
+                    "FP": 6247,
+                    "IoU": 0.8158673219817847,
+                    "TN": 5670989,
+                    "TP": 35026,
+                    "n_pred": 41273,
+                    "n_ref": 36684
+                },
+                "(3,)": {
+                    "Dice": 0.841176805326353,
+                    "FN": 5455,
+                    "FP": 5709,
+                    "IoU": 0.7258888234138676,
+                    "TN": 5673192,
+                    "TP": 29564,
+                    "n_pred": 35273,
+                    "n_ref": 35019
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_179_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_179_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9338243977326405,
+                    "FN": 3541,
+                    "FP": 5425,
+                    "IoU": 0.8758635967159095,
+                    "TN": 5641693,
+                    "TP": 63261,
+                    "n_pred": 68686,
+                    "n_ref": 66802
+                },
+                "(1, 3)": {
+                    "Dice": 0.9010705989294011,
+                    "FN": 998,
+                    "FP": 6838,
+                    "IoU": 0.819953127154083,
+                    "TN": 5670398,
+                    "TP": 35686,
+                    "n_pred": 42524,
+                    "n_ref": 36684
+                },
+                "(3,)": {
+                    "Dice": 0.863963194578363,
+                    "FN": 3658,
+                    "FP": 6218,
+                    "IoU": 0.7605063413924388,
+                    "TN": 5672683,
+                    "TP": 31361,
+                    "n_pred": 37579,
+                    "n_ref": 35019
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_179_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_179_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9370928081657517,
+                    "FN": 3698,
+                    "FP": 13238,
+                    "IoU": 0.8816318257745721,
+                    "TN": 5570841,
+                    "TP": 126143,
+                    "n_pred": 139381,
+                    "n_ref": 129841
+                },
+                "(1, 3)": {
+                    "Dice": 0.9612808670904412,
+                    "FN": 2436,
+                    "FP": 2108,
+                    "IoU": 0.9254483109382947,
+                    "TN": 5652969,
+                    "TP": 56407,
+                    "n_pred": 58515,
+                    "n_ref": 58843
+                },
+                "(3,)": {
+                    "Dice": 0.9264989567339869,
+                    "FN": 3016,
+                    "FP": 4452,
+                    "IoU": 0.8630629309080241,
+                    "TN": 5659384,
+                    "TP": 47068,
+                    "n_pred": 51520,
+                    "n_ref": 50084
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_186_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_186_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9370167221103459,
+                    "FN": 3511,
+                    "FP": 13472,
+                    "IoU": 0.8814971426179062,
+                    "TN": 5570607,
+                    "TP": 126330,
+                    "n_pred": 139802,
+                    "n_ref": 129841
+                },
+                "(1, 3)": {
+                    "Dice": 0.9601904599948984,
+                    "FN": 2379,
+                    "FP": 2303,
+                    "IoU": 0.923429169528669,
+                    "TN": 5652774,
+                    "TP": 56464,
+                    "n_pred": 58767,
+                    "n_ref": 58843
+                },
+                "(3,)": {
+                    "Dice": 0.9251144603171484,
+                    "FN": 3004,
+                    "FP": 4618,
+                    "IoU": 0.8606632298636248,
+                    "TN": 5659218,
+                    "TP": 47080,
+                    "n_pred": 51698,
+                    "n_ref": 50084
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_186_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_186_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9426476555699767,
+                    "FN": 16030,
+                    "FP": 2485,
+                    "IoU": 0.8915170619668136,
+                    "TN": 5543248,
+                    "TP": 152157,
+                    "n_pred": 154642,
+                    "n_ref": 168187
+                },
+                "(1, 3)": {
+                    "Dice": 0.9420570046015218,
+                    "FN": 3462,
+                    "FP": 1663,
+                    "IoU": 0.8904610254985359,
+                    "TN": 5667133,
+                    "TP": 41662,
+                    "n_pred": 43325,
+                    "n_ref": 45124
+                },
+                "(3,)": {
+                    "Dice": 0.9152040208980887,
+                    "FN": 4243,
+                    "FP": 2168,
+                    "IoU": 0.843664650799844,
+                    "TN": 5672912,
+                    "TP": 34597,
+                    "n_pred": 36765,
+                    "n_ref": 38840
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_196_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_196_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.935662182129248,
+                    "FN": 17791,
+                    "FP": 2892,
+                    "IoU": 0.8791026367935282,
+                    "TN": 5542841,
+                    "TP": 150396,
+                    "n_pred": 153288,
+                    "n_ref": 168187
+                },
+                "(1, 3)": {
+                    "Dice": 0.9536052537526805,
+                    "FN": 2433,
+                    "FP": 1721,
+                    "IoU": 0.9113245810652151,
+                    "TN": 5667075,
+                    "TP": 42691,
+                    "n_pred": 44412,
+                    "n_ref": 45124
+                },
+                "(3,)": {
+                    "Dice": 0.9328507501974204,
+                    "FN": 3401,
+                    "FP": 1701,
+                    "IoU": 0.8741520929429466,
+                    "TN": 5673379,
+                    "TP": 35439,
+                    "n_pred": 37140,
+                    "n_ref": 38840
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_196_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_196_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8829728435093408,
+                    "FN": 17627,
+                    "FP": 1429,
+                    "IoU": 0.7904667656275771,
+                    "TN": 5622975,
+                    "TP": 71889,
+                    "n_pred": 73318,
+                    "n_ref": 89516
+                },
+                "(1, 3)": {
+                    "Dice": 0.9306945481702763,
+                    "FN": 849,
+                    "FP": 1007,
+                    "IoU": 0.8703729571169158,
+                    "TN": 5699602,
+                    "TP": 12462,
+                    "n_pred": 13469,
+                    "n_ref": 13311
+                },
+                "(3,)": {
+                    "Dice": 0.903125,
+                    "FN": 701,
+                    "FP": 1159,
+                    "IoU": 0.8233618233618234,
+                    "TN": 5703390,
+                    "TP": 8670,
+                    "n_pred": 9829,
+                    "n_ref": 9371
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_203_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_203_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8295219819841843,
+                    "FN": 21647,
+                    "FP": 6249,
+                    "IoU": 0.708703597347674,
+                    "TN": 5618155,
+                    "TP": 67869,
+                    "n_pred": 74118,
+                    "n_ref": 89516
+                },
+                "(1, 3)": {
+                    "Dice": 0.9006046305854594,
+                    "FN": 1097,
+                    "FP": 1599,
+                    "IoU": 0.8191817572099263,
+                    "TN": 5699010,
+                    "TP": 12214,
+                    "n_pred": 13813,
+                    "n_ref": 13311
+                },
+                "(3,)": {
+                    "Dice": 0.8301436595913904,
+                    "FN": 1021,
+                    "FP": 2396,
+                    "IoU": 0.7096116257329821,
+                    "TN": 5702153,
+                    "TP": 8350,
+                    "n_pred": 10746,
+                    "n_ref": 9371
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_203_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_203_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9048191227866863,
+                    "FN": 6045,
+                    "FP": 9560,
+                    "IoU": 0.8261823609347502,
+                    "TN": 5624142,
+                    "TP": 74173,
+                    "n_pred": 83733,
+                    "n_ref": 80218
+                },
+                "(1, 3)": {
+                    "Dice": 0.9400133515592713,
+                    "FN": 1093,
+                    "FP": 2681,
+                    "IoU": 0.8868162188099808,
+                    "TN": 5680576,
+                    "TP": 29570,
+                    "n_pred": 32251,
+                    "n_ref": 30663
+                },
+                "(3,)": {
+                    "Dice": 0.8509013219388436,
+                    "FN": 2950,
+                    "FP": 2633,
+                    "IoU": 0.740494561680766,
+                    "TN": 5692406,
+                    "TP": 15931,
+                    "n_pred": 18564,
+                    "n_ref": 18881
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_211_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_211_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9161489550533112,
+                    "FN": 4862,
+                    "FP": 8932,
+                    "IoU": 0.8452720134604599,
+                    "TN": 5624770,
+                    "TP": 75356,
+                    "n_pred": 84288,
+                    "n_ref": 80218
+                },
+                "(1, 3)": {
+                    "Dice": 0.9488333886229721,
+                    "FN": 631,
+                    "FP": 2608,
+                    "IoU": 0.9026479516696222,
+                    "TN": 5680649,
+                    "TP": 30032,
+                    "n_pred": 32640,
+                    "n_ref": 30663
+                },
+                "(3,)": {
+                    "Dice": 0.8681592706797158,
+                    "FN": 2692,
+                    "FP": 2225,
+                    "IoU": 0.7670330711645977,
+                    "TN": 5692814,
+                    "TP": 16189,
+                    "n_pred": 18414,
+                    "n_ref": 18881
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_211_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_211_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8311233012311563,
+                    "FN": 16825,
+                    "FP": 7742,
+                    "IoU": 0.7110444601270289,
+                    "TN": 5628900,
+                    "TP": 60453,
+                    "n_pred": 68195,
+                    "n_ref": 77278
+                },
+                "(1, 3)": {
+                    "Dice": 0.8860400642027807,
+                    "FN": 232,
+                    "FP": 5235,
+                    "IoU": 0.7953967065868264,
+                    "TN": 5687200,
+                    "TP": 21253,
+                    "n_pred": 26488,
+                    "n_ref": 21485
+                },
+                "(3,)": {
+                    "Dice": 0.8254199260202535,
+                    "FN": 545,
+                    "FP": 5213,
+                    "IoU": 0.7027361899845121,
+                    "TN": 5694550,
+                    "TP": 13612,
+                    "n_pred": 18825,
+                    "n_ref": 14157
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_219_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_219_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8298293124952625,
+                    "FN": 17066,
+                    "FP": 7629,
+                    "IoU": 0.709152366707103,
+                    "TN": 5629013,
+                    "TP": 60212,
+                    "n_pred": 67841,
+                    "n_ref": 77278
+                },
+                "(1, 3)": {
+                    "Dice": 0.8876042059402622,
+                    "FN": 297,
+                    "FP": 5069,
+                    "IoU": 0.7979212171424268,
+                    "TN": 5687366,
+                    "TP": 21188,
+                    "n_pred": 26257,
+                    "n_ref": 21485
+                },
+                "(3,)": {
+                    "Dice": 0.8326662796737039,
+                    "FN": 530,
+                    "FP": 4947,
+                    "IoU": 0.7133061139028476,
+                    "TN": 5694816,
+                    "TP": 13627,
+                    "n_pred": 18574,
+                    "n_ref": 14157
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_219_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_219_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9477658080988093,
+                    "FN": 4480,
+                    "FP": 2701,
+                    "IoU": 0.9007175545078737,
+                    "TN": 5641591,
+                    "TP": 65148,
+                    "n_pred": 67849,
+                    "n_ref": 69628
+                },
+                "(1, 3)": {
+                    "Dice": 0.945727093565878,
+                    "FN": 2082,
+                    "FP": 3233,
+                    "IoU": 0.8970420161555895,
+                    "TN": 5662297,
+                    "TP": 46308,
+                    "n_pred": 49541,
+                    "n_ref": 48390
+                },
+                "(3,)": {
+                    "Dice": 0.9179008254503827,
+                    "FN": 2530,
+                    "FP": 4283,
+                    "IoU": 0.8482594267132898,
+                    "TN": 5669021,
+                    "TP": 38086,
+                    "n_pred": 42369,
+                    "n_ref": 40616
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_226_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_226_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9394800885764191,
+                    "FN": 5353,
+                    "FP": 2928,
+                    "IoU": 0.8858674678868735,
+                    "TN": 5641364,
+                    "TP": 64275,
+                    "n_pred": 67203,
+                    "n_ref": 69628
+                },
+                "(1, 3)": {
+                    "Dice": 0.944442164868081,
+                    "FN": 2356,
+                    "FP": 3060,
+                    "IoU": 0.8947327502429543,
+                    "TN": 5662470,
+                    "TP": 46034,
+                    "n_pred": 49094,
+                    "n_ref": 48390
+                },
+                "(3,)": {
+                    "Dice": 0.9078910724448158,
+                    "FN": 3126,
+                    "FP": 4481,
+                    "IoU": 0.8313191564849103,
+                    "TN": 5668823,
+                    "TP": 37490,
+                    "n_pred": 41971,
+                    "n_ref": 40616
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_226_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_226_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.5712898396298944,
+                    "FN": 31720,
+                    "FP": 65,
+                    "IoU": 0.3998640560391217,
+                    "TN": 5660957,
+                    "TP": 21178,
+                    "n_pred": 21243,
+                    "n_ref": 52898
+                },
+                "(1, 3)": {
+                    "Dice": 0.5258973741267164,
+                    "FN": 3935,
+                    "FP": 1,
+                    "IoU": 0.35675764013727734,
+                    "TN": 5707801,
+                    "TP": 2183,
+                    "n_pred": 2184,
+                    "n_ref": 6118
+                },
+                "(3,)": {
+                    "Dice": 0.4842459467727134,
+                    "FN": 3368,
+                    "FP": 4,
+                    "IoU": 0.3194752774974773,
+                    "TN": 5708965,
+                    "TP": 1583,
+                    "n_pred": 1587,
+                    "n_ref": 4951
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_227_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_227_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.593812850640415,
+                    "FN": 30459,
+                    "FP": 239,
+                    "IoU": 0.42228578956282814,
+                    "TN": 5660783,
+                    "TP": 22439,
+                    "n_pred": 22678,
+                    "n_ref": 52898
+                },
+                "(1, 3)": {
+                    "Dice": 0.53858980466889,
+                    "FN": 3857,
+                    "FP": 17,
+                    "IoU": 0.36854115729421355,
+                    "TN": 5707785,
+                    "TP": 2261,
+                    "n_pred": 2278,
+                    "n_ref": 6118
+                },
+                "(3,)": {
+                    "Dice": 0.5210379709719982,
+                    "FN": 3174,
+                    "FP": 93,
+                    "IoU": 0.35229976209357655,
+                    "TN": 5708876,
+                    "TP": 1777,
+                    "n_pred": 1870,
+                    "n_ref": 4951
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_227_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_227_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9013295139645671,
+                    "FN": 2274,
+                    "FP": 895,
+                    "IoU": 0.8203820211982089,
+                    "TN": 5696277,
+                    "TP": 14474,
+                    "n_pred": 15369,
+                    "n_ref": 16748
+                },
+                "(1, 3)": {
+                    "Dice": 0.5702705663270895,
+                    "FN": 99,
+                    "FP": 3824,
+                    "IoU": 0.39886607416487896,
+                    "TN": 5707394,
+                    "TP": 2603,
+                    "n_pred": 6427,
+                    "n_ref": 2702
+                },
+                "(3,)": {
+                    "Dice": 0.6379310344827587,
+                    "FN": 126,
+                    "FP": 2730,
+                    "IoU": 0.46835443037974683,
+                    "TN": 5708548,
+                    "TP": 2516,
+                    "n_pred": 5246,
+                    "n_ref": 2642
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_233_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_233_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9085538385000467,
+                    "FN": 2138,
+                    "FP": 803,
+                    "IoU": 0.832431200501396,
+                    "TN": 5696369,
+                    "TP": 14610,
+                    "n_pred": 15413,
+                    "n_ref": 16748
+                },
+                "(1, 3)": {
+                    "Dice": 0.5723243243243243,
+                    "FN": 55,
+                    "FP": 3901,
+                    "IoU": 0.4008783886112373,
+                    "TN": 5707317,
+                    "TP": 2647,
+                    "n_pred": 6548,
+                    "n_ref": 2702
+                },
+                "(3,)": {
+                    "Dice": 0.6316562614763129,
+                    "FN": 62,
+                    "FP": 2947,
+                    "IoU": 0.46162104133118625,
+                    "TN": 5708331,
+                    "TP": 2580,
+                    "n_pred": 5527,
+                    "n_ref": 2642
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_233_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_233_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.930912850274463,
+                    "FN": 14193,
+                    "FP": 9330,
+                    "IoU": 0.8707548776668517,
+                    "TN": 5531917,
+                    "TP": 158480,
+                    "n_pred": 167810,
+                    "n_ref": 172673
+                },
+                "(1, 3)": {
+                    "Dice": 0.8753167656892182,
+                    "FN": 23956,
+                    "FP": 5319,
+                    "IoU": 0.778278486764873,
+                    "TN": 5581885,
+                    "TP": 102760,
+                    "n_pred": 108079,
+                    "n_ref": 126716
+                },
+                "(3,)": {
+                    "Dice": 0.7395614944514841,
+                    "FN": 29625,
+                    "FP": 4288,
+                    "IoU": 0.5867493663482161,
+                    "TN": 5631856,
+                    "TP": 48151,
+                    "n_pred": 52439,
+                    "n_ref": 77776
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_256_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_256_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9295044394822274,
+                    "FN": 14911,
+                    "FP": 9019,
+                    "IoU": 0.8682935957554543,
+                    "TN": 5532228,
+                    "TP": 157762,
+                    "n_pred": 166781,
+                    "n_ref": 172673
+                },
+                "(1, 3)": {
+                    "Dice": 0.8718357550040718,
+                    "FN": 25012,
+                    "FP": 4890,
+                    "IoU": 0.7727915140647083,
+                    "TN": 5582314,
+                    "TP": 101704,
+                    "n_pred": 106594,
+                    "n_ref": 126716
+                },
+                "(3,)": {
+                    "Dice": 0.759490268974939,
+                    "FN": 26908,
+                    "FP": 5309,
+                    "IoU": 0.6122404766203285,
+                    "TN": 5630835,
+                    "TP": 50868,
+                    "n_pred": 56177,
+                    "n_ref": 77776
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_256_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_256_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9221976965273073,
+                    "FN": 27393,
+                    "FP": 1087,
+                    "IoU": 0.8556278767970477,
+                    "TN": 5516652,
+                    "TP": 168788,
+                    "n_pred": 169875,
+                    "n_ref": 196181
+                },
+                "(1, 3)": {
+                    "Dice": 0.9235647927584564,
+                    "FN": 17656,
+                    "FP": 2880,
+                    "IoU": 0.8579845647423308,
+                    "TN": 5569316,
+                    "TP": 124068,
+                    "n_pred": 126948,
+                    "n_ref": 141724
+                },
+                "(3,)": {
+                    "Dice": 0.6090789944000953,
+                    "FN": 1006,
+                    "FP": 2275,
+                    "IoU": 0.43789617954428645,
+                    "TN": 5708083,
+                    "TP": 2556,
+                    "n_pred": 4831,
+                    "n_ref": 3562
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_284_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_284_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9256268847292781,
+                    "FN": 25824,
+                    "FP": 1552,
+                    "IoU": 0.8615506769229213,
+                    "TN": 5516187,
+                    "TP": 170357,
+                    "n_pred": 171909,
+                    "n_ref": 196181
+                },
+                "(1, 3)": {
+                    "Dice": 0.918023876833885,
+                    "FN": 20112,
+                    "FP": 1607,
+                    "IoU": 0.8484696262497297,
+                    "TN": 5570589,
+                    "TP": 121612,
+                    "n_pred": 123219,
+                    "n_ref": 141724
+                },
+                "(3,)": {
+                    "Dice": 0.5971171171171171,
+                    "FN": 1905,
+                    "FP": 331,
+                    "IoU": 0.4256357564860005,
+                    "TN": 5710027,
+                    "TP": 1657,
+                    "n_pred": 1988,
+                    "n_ref": 3562
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_284_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_284_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9533551127764615,
+                    "FN": 3340,
+                    "FP": 1129,
+                    "IoU": 0.9108677875506093,
+                    "TN": 5663781,
+                    "TP": 45670,
+                    "n_pred": 46799,
+                    "n_ref": 49010
+                },
+                "(1, 3)": {
+                    "Dice": 0.8517774845581627,
+                    "FN": 7240,
+                    "FP": 511,
+                    "IoU": 0.7418226633801879,
+                    "TN": 5683898,
+                    "TP": 22271,
+                    "n_pred": 22782,
+                    "n_ref": 29511
+                },
+                "(3,)": {
+                    "Dice": 0.8641202512097189,
+                    "FN": 6281,
+                    "FP": 318,
+                    "IoU": 0.7607497643390617,
+                    "TN": 5686338,
+                    "TP": 20983,
+                    "n_pred": 21301,
+                    "n_ref": 27264
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_287_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_287_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9609913659233493,
+                    "FN": 2597,
+                    "FP": 1171,
+                    "IoU": 0.9249118192144438,
+                    "TN": 5663739,
+                    "TP": 46413,
+                    "n_pred": 47584,
+                    "n_ref": 49010
+                },
+                "(1, 3)": {
+                    "Dice": 0.8627709211318483,
+                    "FN": 6582,
+                    "FP": 712,
+                    "IoU": 0.7586606227045628,
+                    "TN": 5683697,
+                    "TP": 22929,
+                    "n_pred": 23641,
+                    "n_ref": 29511
+                },
+                "(3,)": {
+                    "Dice": 0.8765971211386059,
+                    "FN": 5584,
+                    "FP": 520,
+                    "IoU": 0.7803052116325943,
+                    "TN": 5686136,
+                    "TP": 21680,
+                    "n_pred": 22200,
+                    "n_ref": 27264
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_287_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_287_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8410488697879226,
+                    "FN": 57073,
+                    "FP": 4618,
+                    "IoU": 0.7256983041502522,
+                    "TN": 5489018,
+                    "TP": 163211,
+                    "n_pred": 167829,
+                    "n_ref": 220284
+                },
+                "(1, 3)": {
+                    "Dice": 0.44554963489244126,
+                    "FN": 677,
+                    "FP": 13370,
+                    "IoU": 0.2866284089177797,
+                    "TN": 5694229,
+                    "TP": 5644,
+                    "n_pred": 19014,
+                    "n_ref": 6321
+                },
+                "(3,)": {
+                    "Dice": 0.8647360266952687,
+                    "FN": 457,
+                    "FP": 678,
+                    "IoU": 0.7617048078941844,
+                    "TN": 5709157,
+                    "TP": 3628,
+                    "n_pred": 4306,
+                    "n_ref": 4085
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_290_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_290_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8388898622118248,
+                    "FN": 57484,
+                    "FP": 5048,
+                    "IoU": 0.7224894821862852,
+                    "TN": 5488588,
+                    "TP": 162800,
+                    "n_pred": 167848,
+                    "n_ref": 220284
+                },
+                "(1, 3)": {
+                    "Dice": 0.5077503886298024,
+                    "FN": 605,
+                    "FP": 10478,
+                    "IoU": 0.34025834871123284,
+                    "TN": 5697121,
+                    "TP": 5716,
+                    "n_pred": 16194,
+                    "n_ref": 6321
+                },
+                "(3,)": {
+                    "Dice": 0.8683440608543007,
+                    "FN": 375,
+                    "FP": 750,
+                    "IoU": 0.7673216132368149,
+                    "TN": 5709085,
+                    "TP": 3710,
+                    "n_pred": 4460,
+                    "n_ref": 4085
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_290_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_290_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9324937708844379,
+                    "FN": 1154,
+                    "FP": 2341,
+                    "IoU": 0.8735253673011507,
+                    "TN": 5686286,
+                    "TP": 24139,
+                    "n_pred": 26480,
+                    "n_ref": 25293
+                },
+                "(1, 3)": {
+                    "Dice": 0.8201237411371539,
+                    "FN": 1688,
+                    "FP": 2295,
+                    "IoU": 0.6950930107938452,
+                    "TN": 5700857,
+                    "TP": 9080,
+                    "n_pred": 11375,
+                    "n_ref": 10768
+                },
+                "(3,)": {
+                    "Dice": 0.0038535645472061657,
+                    "FN": 517,
+                    "FP": 0,
+                    "IoU": 0.0019305019305019305,
+                    "TN": 5713402,
+                    "TP": 1,
+                    "n_pred": 1,
+                    "n_ref": 518
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_295_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_295_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9308653509284129,
+                    "FN": 1380,
+                    "FP": 2172,
+                    "IoU": 0.8706717640633533,
+                    "TN": 5686455,
+                    "TP": 23913,
+                    "n_pred": 26085,
+                    "n_ref": 25293
+                },
+                "(1, 3)": {
+                    "Dice": 0.8242582035283027,
+                    "FN": 1587,
+                    "FP": 2328,
+                    "IoU": 0.7010537568723274,
+                    "TN": 5700824,
+                    "TP": 9181,
+                    "n_pred": 11509,
+                    "n_ref": 10768
+                },
+                "(3,)": {
+                    "Dice": 0.0,
+                    "FN": 518,
+                    "FP": 1,
+                    "IoU": 0.0,
+                    "TN": 5713401,
+                    "TP": 0,
+                    "n_pred": 1,
+                    "n_ref": 518
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_295_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_295_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8553173377677475,
+                    "FN": 29206,
+                    "FP": 28,
+                    "IoU": 0.7472091313934887,
+                    "TN": 5598275,
+                    "TP": 86411,
+                    "n_pred": 86439,
+                    "n_ref": 115617
+                },
+                "(1, 3)": {
+                    "Dice": 0.8367468343672984,
+                    "FN": 28578,
+                    "FP": 237,
+                    "IoU": 0.7193161893629456,
+                    "TN": 5611260,
+                    "TP": 73845,
+                    "n_pred": 74082,
+                    "n_ref": 102423
+                },
+                "(3,)": {
+                    "Dice": 0.72066747783765,
+                    "FN": 89,
+                    "FP": 1518,
+                    "IoU": 0.5633152173913043,
+                    "TN": 5710240,
+                    "TP": 2073,
+                    "n_pred": 3591,
+                    "n_ref": 2162
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_302_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_302_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.8503693267785478,
+                    "FN": 29907,
+                    "FP": 256,
+                    "IoU": 0.7396891424231702,
+                    "TN": 5598047,
+                    "TP": 85710,
+                    "n_pred": 85966,
+                    "n_ref": 115617
+                },
+                "(1, 3)": {
+                    "Dice": 0.8121956726900074,
+                    "FN": 32283,
+                    "FP": 154,
+                    "IoU": 0.6837790147888902,
+                    "TN": 5611343,
+                    "TP": 70140,
+                    "n_pred": 70294,
+                    "n_ref": 102423
+                },
+                "(3,)": {
+                    "Dice": 0.73736984188199,
+                    "FN": 250,
+                    "FP": 1112,
+                    "IoU": 0.5839951130116066,
+                    "TN": 5710646,
+                    "TP": 1912,
+                    "n_pred": 3024,
+                    "n_ref": 2162
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_302_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_302_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9366799961256935,
+                    "FN": 1796,
+                    "FP": 21085,
+                    "IoU": 0.8809013210630966,
+                    "TN": 5521802,
+                    "TP": 169237,
+                    "n_pred": 190322,
+                    "n_ref": 171033
+                },
+                "(1, 3)": {
+                    "Dice": 0.8903778150009306,
+                    "FN": 11852,
+                    "FP": 5818,
+                    "IoU": 0.8024152968802415,
+                    "TN": 5624490,
+                    "TP": 71760,
+                    "n_pred": 77578,
+                    "n_ref": 83612
+                },
+                "(3,)": {
+                    "Dice": 0.5509609784507863,
+                    "FN": 484,
+                    "FP": 287,
+                    "IoU": 0.38022508038585207,
+                    "TN": 5712676,
+                    "TP": 473,
+                    "n_pred": 760,
+                    "n_ref": 957
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_313_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_313_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9451423048667734,
+                    "FN": 1853,
+                    "FP": 17786,
+                    "IoU": 0.8959903399551952,
+                    "TN": 5525101,
+                    "TP": 169180,
+                    "n_pred": 186966,
+                    "n_ref": 171033
+                },
+                "(1, 3)": {
+                    "Dice": 0.8932565063618451,
+                    "FN": 11758,
+                    "FP": 5415,
+                    "IoU": 0.8071034629943725,
+                    "TN": 5624893,
+                    "TP": 71854,
+                    "n_pred": 77269,
+                    "n_ref": 83612
+                },
+                "(3,)": {
+                    "Dice": 0.5763239875389408,
+                    "FN": 402,
+                    "FP": 414,
+                    "IoU": 0.4048140043763676,
+                    "TN": 5712549,
+                    "TP": 555,
+                    "n_pred": 969,
+                    "n_ref": 957
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_313_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_313_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9356417744402725,
+                    "FN": 585,
+                    "FP": 4043,
+                    "IoU": 0.8790666074368287,
+                    "TN": 5675651,
+                    "TP": 33641,
+                    "n_pred": 37684,
+                    "n_ref": 34226
+                },
+                "(1, 3)": {
+                    "Dice": 0.8950842556585901,
+                    "FN": 105,
+                    "FP": 5156,
+                    "IoU": 0.8100927697361296,
+                    "TN": 5686217,
+                    "TP": 22442,
+                    "n_pred": 27598,
+                    "n_ref": 22547
+                },
+                "(3,)": {
+                    "Dice": 0.0,
+                    "FN": 109,
+                    "FP": 0,
+                    "IoU": 0.0,
+                    "TN": 5713811,
+                    "TP": 0,
+                    "n_pred": 0,
+                    "n_ref": 109
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_315_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_315_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9420892368014905,
+                    "FN": 348,
+                    "FP": 3817,
+                    "IoU": 0.8905186236626975,
+                    "TN": 5675877,
+                    "TP": 33878,
+                    "n_pred": 37695,
+                    "n_ref": 34226
+                },
+                "(1, 3)": {
+                    "Dice": 0.9094261630734317,
+                    "FN": 106,
+                    "FP": 4364,
+                    "IoU": 0.8338969194753075,
+                    "TN": 5687009,
+                    "TP": 22441,
+                    "n_pred": 26805,
+                    "n_ref": 22547
+                },
+                "(3,)": {
+                    "Dice": 0.3484848484848485,
+                    "FN": 86,
+                    "FP": 0,
+                    "IoU": 0.21100917431192662,
+                    "TN": 5713811,
+                    "TP": 23,
+                    "n_pred": 23,
+                    "n_ref": 109
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_315_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_315_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9414316130860959,
+                    "FN": 8690,
+                    "FP": 9080,
+                    "IoU": 0.8893441602112238,
+                    "TN": 5553332,
+                    "TP": 142818,
+                    "n_pred": 151898,
+                    "n_ref": 151508
+                },
+                "(1, 3)": {
+                    "Dice": 0.6059806034482759,
+                    "FN": 1522,
+                    "FP": 13104,
+                    "IoU": 0.4347002666872802,
+                    "TN": 5688047,
+                    "TP": 11247,
+                    "n_pred": 24351,
+                    "n_ref": 12769
+                },
+                "(3,)": {
+                    "Dice": 0.8526358365916139,
+                    "FN": 2271,
+                    "FP": 1008,
+                    "IoU": 0.7431257344300822,
+                    "TN": 5701155,
+                    "TP": 9486,
+                    "n_pred": 10494,
+                    "n_ref": 11757
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_334_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_334_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9510257668386224,
+                    "FN": 8080,
+                    "FP": 6692,
+                    "IoU": 0.9066245259165613,
+                    "TN": 5555720,
+                    "TP": 143428,
+                    "n_pred": 150120,
+                    "n_ref": 151508
+                },
+                "(1, 3)": {
+                    "Dice": 0.3881956696070569,
+                    "FN": 667,
+                    "FP": 37479,
+                    "IoU": 0.2408454067823595,
+                    "TN": 5663672,
+                    "TP": 12102,
+                    "n_pred": 49581,
+                    "n_ref": 12769
+                },
+                "(3,)": {
+                    "Dice": 0.8971507067842425,
+                    "FN": 1634,
+                    "FP": 687,
+                    "IoU": 0.8134844101575056,
+                    "TN": 5701476,
+                    "TP": 10123,
+                    "n_pred": 10810,
+                    "n_ref": 11757
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_334_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_334_d1.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9561597652932547,
+                    "FN": 4277,
+                    "FP": 2537,
+                    "IoU": 0.9160020216713305,
+                    "TN": 5632799,
+                    "TP": 74307,
+                    "n_pred": 76844,
+                    "n_ref": 78584
+                },
+                "(1, 3)": {
+                    "Dice": 0.9721047182369472,
+                    "FN": 2147,
+                    "FP": 1625,
+                    "IoU": 0.945723494877403,
+                    "TN": 5644424,
+                    "TP": 65724,
+                    "n_pred": 67349,
+                    "n_ref": 67871
+                },
+                "(3,)": {
+                    "Dice": 0.8965736376635068,
+                    "FN": 2981,
+                    "FP": 2878,
+                    "IoU": 0.8125359953925897,
+                    "TN": 5682666,
+                    "TP": 25395,
+                    "n_pred": 28273,
+                    "n_ref": 28376
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_346_d0.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_346_d0.nii.gz"
+        },
+        {
+            "metrics": {
+                "(1, 2, 3)": {
+                    "Dice": 0.9519634350457062,
+                    "FN": 4645,
+                    "FP": 2817,
+                    "IoU": 0.9083303644918367,
+                    "TN": 5632519,
+                    "TP": 73939,
+                    "n_pred": 76756,
+                    "n_ref": 78584
+                },
+                "(1, 3)": {
+                    "Dice": 0.9691022038160035,
+                    "FN": 2350,
+                    "FP": 1828,
+                    "IoU": 0.9400565287880744,
+                    "TN": 5644221,
+                    "TP": 65521,
+                    "n_pred": 67349,
+                    "n_ref": 67871
+                },
+                "(3,)": {
+                    "Dice": 0.8810983597966777,
+                    "FN": 3155,
+                    "FP": 3652,
+                    "IoU": 0.7874672161858374,
+                    "TN": 5681892,
+                    "TP": 25221,
+                    "n_pred": 28873,
+                    "n_ref": 28376
+                }
+            },
+            "prediction_file": "/kaggle/working/nnUNet_results/Dataset521_BraTS20deg/nnUNetTrainer_100epochs__nnUNetPlans__2d/fold_0/validation/BraTS20_Training_346_d1.nii.gz",
+            "reference_file": "/kaggle/temp/pre/Dataset521_BraTS20deg/gt_segmentations/BraTS20_Training_346_d1.nii.gz"
+        }
+    ]
+}

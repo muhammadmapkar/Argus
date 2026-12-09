@@ -48,8 +48,10 @@ Frequency-band decomposition added nothing beyond training noise at any of the 1
 split-conformal 90\% range to every predicted volume, calibrated on validation patients. For the augmented
 models, whole-tumor ranges covered at least 91.9\% of test patients at every trained condition, but were about as
 wide as the median tumor; the clean-trained model fell to 83.8\%. On unseen degradations pooled coverage dropped
-to 66--75\%. \textcolor{planblue}{[PLANNED: quality-conditioned ranges, a do-not-trust flag, an nnU-Net baseline,
-and five seeds.]}
+to 66--75\%. Scaling ranges by a label-free scan-quality estimate, or flagging scans by it, did not help, because
+most volume error is patient-driven. A self-configuring nnU-Net trained on clean scans collapsed under noise (0.26
+Dice at the worst condition); trained on degraded scans it reached 0.78. \textcolor{planblue}{[PLANNED: five
+seeds for M1 vs M4.]}
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -330,8 +332,8 @@ M1 & U-Net & degraded & 4.37\,M \\
 M4 & dual-stream U-Net (low/high encoders) & degraded & 4.17\,M \\
 M5 & U-Net on low band only & degraded & 4.37\,M \\
 M6 & U-Net, low + high as 8 channels & degraded & 4.37\,M \\
-\textcolor{planblue}{N0} & \textcolor{planblue}{2D nnU-Net} & \textcolor{planblue}{clean} & \TBD \\
-\textcolor{planblue}{N1} & \textcolor{planblue}{2D nnU-Net} & \textcolor{planblue}{degraded} & \TBD \\
+N0 & 2D nnU-Net (self-configured) & clean & auto \\
+N1 & 2D nnU-Net (self-configured) & degraded & auto \\
 \bottomrule
 \end{tabular}}
 \end{table}
@@ -449,20 +451,20 @@ bootstrap CIs over patients.}
 \end{figure}
 
 \begin{table}[t]
-\caption{Mean 3D Dice at selected conditions}
+\caption{Mean 3D Dice at selected conditions (74 test patients). M0--M6: mean of 3 seeds. N0, N1: one seed; -- = not run.}
 \label{tab:dice}
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
-SNR / $r$ / mm & M0 & M1 & M4 & M5 & M6 & \textcolor{planblue}{N0} & \textcolor{planblue}{N1} \\
+SNR / $r$ / mm & M0 & M1 & M4 & M5 & M6 & N0 & N1 \\
 \midrule
-clean & 0.786 & 0.830 & 0.822 & 0.819 & 0.826 & 0.843 & \TBD \\
-8 / 1.0 / 1 & 0.687 & 0.825 & 0.820 & 0.813 & 0.823 & 0.370 & \TBD \\
-5 / 1.0 / 1 & 0.674 & 0.822 & 0.816 & 0.811 & 0.820 & 0.334 & \TBD \\
-3 / 1.0 / 1 & 0.635 & 0.814 & 0.806 & 0.802 & 0.812 & -- & \TBD \\
-3 / 0.5 / 1 & 0.558 & 0.779 & 0.774 & 0.773 & 0.779 & -- & \TBD \\
-3 / 0.5 / 5 & \textbf{0.549} & \textbf{0.768} & \textbf{0.765} & \textbf{0.763} & \textbf{0.769} & 0.260 & \TBD \\
+clean & 0.786 & 0.830 & 0.822 & 0.819 & 0.826 & 0.843 & 0.836 \\
+8 / 1.0 / 1 & 0.687 & 0.825 & 0.820 & 0.813 & 0.823 & 0.370 & 0.831 \\
+5 / 1.0 / 1 & 0.674 & 0.822 & 0.816 & 0.811 & 0.820 & 0.334 & 0.827 \\
+3 / 1.0 / 1 & 0.635 & 0.814 & 0.806 & 0.802 & 0.812 & -- & -- \\
+3 / 0.5 / 1 & 0.558 & 0.779 & 0.774 & 0.773 & 0.779 & -- & -- \\
+3 / 0.5 / 5 & \textbf{0.549} & \textbf{0.768} & \textbf{0.765} & \textbf{0.763} & \textbf{0.769} & 0.260 & 0.776 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -807,8 +809,35 @@ normalisation: it z-scores each image inside the non-zero region, which on clean
 but on a noisy scan is the whole field of view, so the input statistics shift as well as the image. Our models
 normalise inside the brain mask instead. A strong clean-trained baseline is therefore not robust either, and its
 clean-scan advantage is no protection against acquisition shift.
-\planned{\textbf{N1} (nnU-Net trained on degraded copies) is running. Then: N1 $-$ N0 with CI against the
-training-noise threshold (RQ4), and N1 vs M1.}
+RQ4 was met. Trained on degraded copies, the same nnU-Net (N1) kept 0.836 Dice on clean scans and reached 0.776 at
+the worst trained condition and 0.654 under the combined stress (Table~\ref{tab:nnunet}). N1 $-$ N0 at the worst
+condition was $+0.516$ (95\% CI 0.485--0.546), more than 30 times the training-noise threshold, and the gain held on
+every degraded condition ($+0.40$ to $+0.52$). Degradation-aware training therefore helps a strong standard model as
+much as it helps our small U-Nets. N1 was also slightly ahead of M1: $+0.008$ (0.003--0.013) at the worst condition,
+below the 0.014 noise threshold, and $+0.025$ (0.014--0.035) under the combined stress. N1 is a single seed, so the
+second difference is suggestive only. Volume agreement followed Dice: at the worst condition the median WT volume
+error was 8.0\% for N1 and 6.9\% for M1, against 314\% for N0, whose noisy predictions spread far outside the tumor.
+
+\begin{table}[t]
+\caption{RQ4: nnU-Net baseline on the 74 test patients. Mean 3D Dice; N0, N1 one seed, M0, M1 mean of 3 seeds.
+Last two columns: paired difference, 95\% bootstrap CI over patients.}
+\label{tab:nnunet}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lccccc c@{}}
+\toprule
+Condition & N0 & N1 & M0 & M1 & N1 $-$ N0 & N1 $-$ M1 \\
+\midrule
+clean & 0.843 & 0.836 & 0.786 & 0.830 & $-0.007$ ($-0.023$, 0.011) & $+0.007$ ($-0.006$, 0.020) \\
+SNR 8 & 0.370 & 0.831 & 0.687 & 0.825 & $+0.460$ (0.427, 0.494) & $+0.005$ ($-0.003$, 0.013) \\
+SNR 5 & 0.334 & 0.827 & 0.674 & 0.822 & $+0.493$ (0.461, 0.525) & $+0.005$ ($-0.004$, 0.011) \\
+worst trained & 0.260 & 0.776 & 0.549 & 0.768 & $+0.516$ (0.485, 0.546) & $+0.008$ (0.003, 0.013) \\
+SNR 2, $r$ 0.5, 5 mm & 0.270 & 0.731 & 0.454 & 0.720 & $+0.461$ (0.430, 0.491) & $+0.012$ (0.005, 0.018) \\
+grid combined & 0.264 & 0.723 & 0.443 & 0.711 & $+0.459$ (0.428, 0.490) & $+0.012$ (0.003, 0.020) \\
+all combined & 0.250 & 0.654 & 0.376 & 0.629 & $+0.403$ (0.371, 0.434) & $+0.025$ (0.014, 0.035) \\
+\bottomrule
+\end{tabular}}
+\end{table}
 
 \subsection{Real Low-Field Scans}
 A search on 8~Dec~2026 found no public low-field ($<$1~T) brain tumor set with tumor labels. Public low-field brain
@@ -864,7 +893,11 @@ training has already removed most of the scan-driven error, and what is left is 
 as disagreement between seeds or test-time augmentations, or a learned error predictor. This suggests an order of
 priority for low-field deployment: first match training data to the scanner, then attach calibrated ranges, and only
 then add a flag, built on the prediction rather than on the image.
-\planned{nnU-Net (RQ4) and five-seed M1 vs M4 (RQ5) once results exist.}
+The nnU-Net baseline strengthens the main claim. A self-configuring nnU-Net trained on clean scans was the best
+model on clean scans and the worst under noise; the same pipeline trained on degraded copies matched or slightly
+beat our best U-Net (RQ4). What makes a segmenter robust to the simulated low-field shift is the training data, not
+the architecture, whether that architecture is our frequency-band design or a much larger, self-configuring one.
+\planned{Five-seed M1 vs M4 (RQ5) once results exist.}
 
 \subsection{Clinical Reading}
 Part of M0's failure, tumor drawn outside the brain, would be removed by brain masking; the rest would not. Augmented
@@ -895,7 +928,8 @@ wide, missed the target for TC and ET, and lost coverage on the harshest unseen 
 scan-quality estimate (RQ2) and flagging scans by it (RQ3) did not work, because most large volume errors come from
 the patient, not the scan. For segmentation on low-field scanners, effort is better spent on realistic degradation
 during training and on calibrated uncertainty than on frequency-specific architectures.
-\planned{Add RQ4 (nnU-Net) and RQ5 (five seeds).}
+The same holds for a strong standard baseline: degradation-aware training raised a 2D nnU-Net from 0.26 to 0.78
+Dice at the worst condition (RQ4). \planned{Add RQ5 (five seeds).}
 
 \section*{Compliance with Ethical Standards}
 This is a retrospective study of the public, de-identified BraTS 2020
