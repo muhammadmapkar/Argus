@@ -336,10 +336,13 @@ M6 & U-Net, low + high as 8 channels & degraded & 4.37\,M \\
 \end{tabular}}
 \end{table}
 
-\planned{\textbf{nnU-Net baseline (WP4).} 2D nnU-Net (Dataset520), trained once on clean data (N0) and once with the
-same 13-condition degradation (N1), same splits, about 100 epochs on Kaggle T4. Scripts exist
-(\texttt{nnunet\_prepare.py}, \texttt{nnunet\_eval.py}). Tests RQ4. \textbf{Extra seeds (WP5).} Seeds 3 and 4 for
-M1 and M4, then re-run the stress test. Tests RQ5.}
+\textit{nnU-Net baseline (RQ4).} A self-configuring 2D nnU-Net~v2 was trained with its default plans for 100 epochs
+on fold~0, which we set to our exact train/validation split, on the same cropped four-channel volumes. N0 used clean
+scans. N1 used two degraded copies of every training and validation patient, each degraded by one of the 13
+trained conditions drawn with a fixed seed (clean included); this is a volume-level stand-in for M1's per-slice
+augmentation, since nnU-Net has no on-the-fly k-space model. Both were scored on the same degraded test volumes as
+M0--M6 (same seed per patient and condition), at seven conditions chosen before the run. One seed each, on a Kaggle
+T4 GPU. \planned{\textbf{Extra seeds (WP5).} Seeds 3 and 4 for M1 and M4, then re-run the stress test. Tests RQ5.}
 
 \subsection{Hypotheses and Statistics}
 \textit{Conference hypotheses (pre-registered).} Tests use full-volume 3D Dice averaged over WT, TC and ET,
@@ -454,12 +457,12 @@ bootstrap CIs over patients.}
 \toprule
 SNR / $r$ / mm & M0 & M1 & M4 & M5 & M6 & \textcolor{planblue}{N0} & \textcolor{planblue}{N1} \\
 \midrule
-clean & 0.786 & 0.830 & 0.822 & 0.819 & 0.826 & \TBD & \TBD \\
-8 / 1.0 / 1 & 0.687 & 0.825 & 0.820 & 0.813 & 0.823 & \TBD & \TBD \\
-5 / 1.0 / 1 & 0.674 & 0.822 & 0.816 & 0.811 & 0.820 & \TBD & \TBD \\
-3 / 1.0 / 1 & 0.635 & 0.814 & 0.806 & 0.802 & 0.812 & \TBD & \TBD \\
-3 / 0.5 / 1 & 0.558 & 0.779 & 0.774 & 0.773 & 0.779 & \TBD & \TBD \\
-3 / 0.5 / 5 & \textbf{0.549} & \textbf{0.768} & \textbf{0.765} & \textbf{0.763} & \textbf{0.769} & \TBD & \TBD \\
+clean & 0.786 & 0.830 & 0.822 & 0.819 & 0.826 & 0.843 & \TBD \\
+8 / 1.0 / 1 & 0.687 & 0.825 & 0.820 & 0.813 & 0.823 & 0.370 & \TBD \\
+5 / 1.0 / 1 & 0.674 & 0.822 & 0.816 & 0.811 & 0.820 & 0.334 & \TBD \\
+3 / 1.0 / 1 & 0.635 & 0.814 & 0.806 & 0.802 & 0.812 & -- & \TBD \\
+3 / 0.5 / 1 & 0.558 & 0.779 & 0.774 & 0.773 & 0.779 & -- & \TBD \\
+3 / 0.5 / 5 & \textbf{0.549} & \textbf{0.768} & \textbf{0.765} & \textbf{0.763} & \textbf{0.769} & 0.260 & \TBD \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -796,9 +799,16 @@ models, the width of a trustworthy range is set by the patient, not by the scan;
 accurate, can only move ranges within this floor.
 
 \subsection{nnU-Net Baseline}
-\planned{\textbf{Table: N0 vs N1 vs M1}, mean Dice at clean, SNR~5, worst and combined stress; N1 $-$ N0 with CI and
-training-noise threshold (RQ4); WT volume ICC; false tumor. Either outcome is reportable: if N1 beats M1, the
-augmentation finding holds on a stronger model; if not, the fixed backbone is sufficient for the comparison.}
+A 2D nnU-Net trained on clean scans (N0, 100 epochs, fold 0 = our train/validation split, one seed) reached a
+validation Dice of 0.85 and a clean test Dice of 0.843, above every one of our models (M1: 0.830). Under degradation
+it collapsed further than M0: 0.370 at SNR~8, 0.334 at SNR~5, 0.260 at the worst trained condition and 0.250 under
+the combined stress (M0: 0.687, 0.674, 0.549, 0.376; Table~\ref{tab:dice}). Part of this is nnU-Net's own
+normalisation: it z-scores each image inside the non-zero region, which on clean BraTS is the skull-stripped brain
+but on a noisy scan is the whole field of view, so the input statistics shift as well as the image. Our models
+normalise inside the brain mask instead. A strong clean-trained baseline is therefore not robust either, and its
+clean-scan advantage is no protection against acquisition shift.
+\planned{\textbf{N1} (nnU-Net trained on degraded copies) is running. Then: N1 $-$ N0 with CI against the
+training-noise threshold (RQ4), and N1 vs M1.}
 
 \subsection{Real Low-Field Scans}
 A search on 8~Dec~2026 found no public low-field ($<$1~T) brain tumor set with tumor labels. Public low-field brain

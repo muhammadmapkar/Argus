@@ -39,7 +39,7 @@ Status key: ✅ done · 🟡 in progress · ⬜ not started · ⛔ blocked.
 | B0 | Inference of all 15 checkpoints (5 models × 3 seeds) on 37 **validation** patients, 13 trained conditions + DEC-J02 grid | Safwaan | yes | ✅ 8 Dec (Claude, Kaggle T4): val_full.csv 1.6 h, stress_val.csv 5.1 h | `val_full.csv`, same columns as `raw_metrics_v2.csv`. Unblocks B1–B3. |
 | B7 | Same inference on 74 **test** patients for DEC-J02 grid | Safwaan | yes | ✅ 8 Dec (Claude, Kaggle T4, 4.4 h, run once) | `stress_grid.csv`. |
 | B6 | Train seeds 3 and 4 for M1 and M4 (4 runs × 20 epochs); rerun stress test | Safwaan | yes | ⬜ | 4 checkpoints; stress CSV rows for seeds 3–4. |
-| B4 | nnU-Net 2D N0 (clean training) | Joshua | yes | ⬜ | Checkpoint + test CSV, all 13 conditions + grid. |
+| B4 | nnU-Net 2D N0 (clean training) | Joshua | yes | ✅ 9 Dec (Claude, Kaggle T4 6.3 h, 7 test conditions) | Checkpoint + test CSV, all 13 conditions + grid. |
 | B5 | nnU-Net 2D N1 (degraded training, same pipeline) | Joshua | yes | ⬜ | Same as B4. |
 | B1 | Validation-calibrated conformal ranges, WT/TC/ET | Mayank | no | ✅ 8 Dec (Claude), `paper2_scripts/journal_rq.py`, in draft | Coverage + width table, coverage-vs-condition figure. |
 | B2 | Label-free quality score (SNR, blur) + quality-conditioned ranges | Mayank | no | ✅ 8 Dec (Claude): `quality_estimate.py`, Kaggle CPU 3.4 h; RQ2 not met | Quality score can start now on clean/degraded inputs. Ranges need B0. |
