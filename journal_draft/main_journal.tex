@@ -50,8 +50,8 @@ models, whole-tumor ranges covered at least 91.9\% of test patients at every tra
 wide as the median tumor; the clean-trained model fell to 83.8\%. On unseen degradations pooled coverage dropped
 to 66--75\%. Scaling ranges by a label-free scan-quality estimate, or flagging scans by it, did not help, because
 most volume error is patient-driven. A self-configuring nnU-Net trained on clean scans collapsed under noise (0.26
-Dice at the worst condition); trained on degraded scans it reached 0.78. \textcolor{planblue}{[PLANNED: five
-seeds for M1 vs M4.]}
+Dice at the worst condition); trained on degraded scans it reached 0.78. With five seeds, the frequency-band model's
+gain under combined stress (+0.013 Dice) stayed below the training-noise threshold.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -97,9 +97,9 @@ per-patient errors, and that a single seed can misstate a clean-trained model's 
 unnecessary once training data match the target domain.
 \item Calibrated, distribution-free 90\% ranges for each predicted tumor volume using split conformal
 prediction~\cite{vovk2005algorithmic,lei2018distribution}, with a test of coverage when the scan is worse than any
-calibration scan. \textcolor{planblue}{[PLANNED: quality-conditioned ranges and a do-not-trust flag.]}
-\item \textcolor{planblue}{[PLANNED] An nnU-Net~\cite{isensee2021nnunet} baseline trained with and without the same
-degradations, and two extra seeds for the closest architectural comparison.}
+calibration scan. A test of quality-conditioned ranges and a do-not-trust flag, both of which failed for a stated reason.
+\item An nnU-Net~\cite{isensee2021nnunet} baseline trained with and without the same degradations, and two extra
+seeds for the closest architectural comparison.
 \item A reproducible protocol: hypotheses fixed in a dated decision log before each analysis, a pre-specified
 training-noise rule, and an independent MATLAB re-implementation of the physics.
 \end{enumerate}
@@ -344,7 +344,11 @@ scans. N1 used two degraded copies of every training and validation patient, eac
 trained conditions drawn with a fixed seed (clean included); this is a volume-level stand-in for M1's per-slice
 augmentation, since nnU-Net has no on-the-fly k-space model. Both were scored on the same degraded test volumes as
 M0--M6 (same seed per patient and condition), at seven conditions chosen before the run. One seed each, on a Kaggle
-T4 GPU. \planned{\textbf{Extra seeds (WP5).} Seeds 3 and 4 for M1 and M4, then re-run the stress test. Tests RQ5.}
+T4 GPU.
+
+\textit{Extra seeds (RQ5).} Seeds 3 and 4 of M1 and M4 were trained with the same settings as seeds 0--2 (20 epochs,
+validation Dice 0.82 clean and 0.75 at the worst condition, as before) and run once on the test set under the
+stress set and the DEC-J02 grid. RQ5 compares the five-seed means.
 
 \subsection{Hypotheses and Statistics}
 \textit{Conference hypotheses (pre-registered).} Tests use full-volume 3D Dice averaged over WT, TC and ET,
@@ -592,7 +596,12 @@ model (M1: 0.807, 0.796, 0.764 at SNR 2.5, 2, 1.5), and M1 exceeded M0 by $+0.20
 condition. A bias field alone cost little: M1 lost at most 0.008 Dice even at 60\%, and M0 lost 0.007. M0's false
 tumor rose to 16--22~cm$^3$ under grid noise against 0.3--0.5~cm$^3$ for the augmented models. M4 $-$ M1 ranged from
 $-0.009$ to $0.000$; no grid condition favoured the frequency-band model.
-\planned{Five seeds for M1 and M4 under combined stress (RQ5). nnU-Net (N0, N1) on all unseen conditions.}
+\textit{Five seeds (RQ5).} With seeds 3 and 4 added, M4 $-$ M1 under the combined stress was $+0.013$ (95\% CI
+0.007--0.019, Wilcoxon $p<0.001$), below the 0.014 training-noise threshold, so RQ5 was not met. The difference is
+consistent in sign but no larger than the spread between seeds: the five-seed SD of M1's mean Dice under this
+condition was 0.012. Elsewhere five seeds moved M4 $-$ M1 towards zero: $-0.002$ at the worst trained condition,
+$+0.001$ at SNR~2 with 7~mm slices, $+0.003$ on the grid's combined condition and $-0.006$ on clean scans.
+nnU-Net was scored at seven conditions only (Table~\ref{tab:nnunet}).
 
 \begin{table}[t]
 \caption{DEC-J02 unseen grid (pre-registered, run once): mean 3D Dice, 74 test patients, 3 seeds. Last column: M1
@@ -897,7 +906,9 @@ The nnU-Net baseline strengthens the main claim. A self-configuring nnU-Net trai
 model on clean scans and the worst under noise; the same pipeline trained on degraded copies matched or slightly
 beat our best U-Net (RQ4). What makes a segmenter robust to the simulated low-field shift is the training data, not
 the architecture, whether that architecture is our frequency-band design or a much larger, self-configuring one.
-\planned{Five-seed M1 vs M4 (RQ5) once results exist.}
+Five seeds closed the one opening the conference
+paper left for the frequency-band design. Its small gain under combined stress is real in sign but does not clear
+the pre-registered noise rule, and it is smaller than nnU-Net's gain over M1 from the same data.
 
 \subsection{Clinical Reading}
 Part of M0's failure, tumor drawn outside the brain, would be removed by brain masking; the rest would not. Augmented
@@ -929,7 +940,8 @@ scan-quality estimate (RQ2) and flagging scans by it (RQ3) did not work, because
 the patient, not the scan. For segmentation on low-field scanners, effort is better spent on realistic degradation
 during training and on calibrated uncertainty than on frequency-specific architectures.
 The same holds for a strong standard baseline: degradation-aware training raised a 2D nnU-Net from 0.26 to 0.78
-Dice at the worst condition (RQ4). \planned{Add RQ5 (five seeds).}
+Dice at the worst condition (RQ4). With five seeds the frequency-band model's advantage stayed within training noise
+(RQ5).
 
 \section*{Compliance with Ethical Standards}
 This is a retrospective study of the public, de-identified BraTS 2020
