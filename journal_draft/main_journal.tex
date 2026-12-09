@@ -784,6 +784,17 @@ scans already had a WT error above 20\% for the augmented models (24\% for M0). 
 median true volume (85~cm$^3$) matches the rest (81~cm$^3$). A scan-quality signal cannot separate them. The earlier component-count pilot failed for the opposite reason: it flagged almost
 every degraded scan.
 
+\subsection{A Patient-Driven Error Floor (Post Hoc, Validation Only)}
+\label{sec:floor}
+To explain the negative RQ2 and RQ3 results without touching the test set, we split the variance of the log
+conformity score on the 37 validation patients into a patient part, a condition part and a residual (two-way
+means, seeds pooled). For the augmented models, 79--86\% of the variance lay between patients and at most 0.7\%
+between the 13 conditions; for M0 the split was 42\% and 1.9\%, with the rest residual. Even an oracle that knew the
+exact condition of each scan would need a 90\% quantile of 0.33--0.38 (a $\pm$33--38\% range) at the augmented
+models' best condition, and 23--26\% of clean validation scans already had a WT error above 20\%. For degradation-aware
+models, the width of a trustworthy range is set by the patient, not by the scan; any scan-quality signal, however
+accurate, can only move ranges within this floor.
+
 \subsection{nnU-Net Baseline}
 \planned{\textbf{Table: N0 vs N1 vs M1}, mean Dice at clean, SNR~5, worst and combined stress; N1 $-$ N0 with CI and
 training-noise threshold (RQ4); WT volume ICC; false tumor. Either outcome is reportable: if N1 beats M1, the
@@ -836,7 +847,10 @@ Our two attempts to make trust follow the scan both failed, and for the same rea
 recovered the true SNR closely, yet scaling ranges by it barely changed coverage (RQ2), and a flag built on it
 barely beat chance (RQ3, AUC 0.52--0.62). Across patients, large volume errors were common even on clean scans
 (14--17\% above 20\% WT error) and were not confined to small tumors. Most of the error is therefore patient-driven
-rather than scan-driven, and a scan-level signal cannot see it. A useful flag will need a patient-level signal, such
+rather than scan-driven, and a scan-level signal cannot see it. The validation decomposition makes this explicit: for
+the augmented models, under 1\% of the error variance follows the scan condition (Section~\ref{sec:floor}). We read
+the negative RQ2 and RQ3 outcomes as a positive finding: once training matches the scanner, degradation-aware
+training has already removed most of the scan-driven error, and what is left is a patient-driven floor. A useful flag will need a patient-level signal, such
 as disagreement between seeds or test-time augmentations, or a learned error predictor. This suggests an order of
 priority for low-field deployment: first match training data to the scanner, then attach calibrated ranges, and only
 then add a flag, built on the prediction rather than on the image.
@@ -850,8 +864,13 @@ for every model, and every model predicted ET in patients without ET. A near-zer
 per-patient error, so bias, limits of agreement and ICC must be reported together.
 
 \subsection{Limitations}
-The degradation is simulated on magnitude images of high-field data and omits low-field contrast changes and
-realistic field inhomogeneity. No labelled low-field tumor scans were available. Networks were 2D, about 4~M
+The main limitation is that every degradation is simulated. It is applied to magnitude images from 1.5--3~T
+scanners and omits low-field contrast changes (longer T1, weaker T1-contrast enhancement), real coil noise
+correlations, gradient non-linearity and motion. A search on 8~Dec~2026 found no public low-field ($<$1~T) glioma
+set with labels; the public 64~mT sets are healthy volunteers without post-contrast T1. All results are therefore
+claims about robustness to the simulated shift, and the absolute numbers should not be read as low-field
+performance. The relative findings (training data over architecture, the patient-driven error floor) are the ones
+we expect to transfer; testing them on real low-field tumor scans is the most important next step. Networks were 2D, about 4~M
 parameters, 20 epochs, one dataset, one cutoff and three seeds. Conformal ranges assume exchangeability between validation and
 test patients, and rows of one patient under different conditions are not independent. Pre-registration is an
 internal dated log, not a public registry. Predictions were evaluated without post-processing.
